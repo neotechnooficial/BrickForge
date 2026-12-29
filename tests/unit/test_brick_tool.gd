@@ -120,3 +120,20 @@ func test_property_panel_makes_copies() -> void:
 	var info: Dictionary = BFPropertyPanel._element_info({"name": "x", "hint_string": "24/17:BFAbility"})
 	assert_eq(info["type"], TYPE_OBJECT)
 	assert_eq(info["hint_string"], "BFAbility")
+
+
+func test_preview_is_red_only_when_bricks_overlap() -> void:
+	_place("3001", _hit(Vector3.ZERO))
+	_tool.set_part("3001")
+	_tool._last_hit = _hit(Vector3.ZERO)
+	_tool._update_ghost()
+	assert_gt(_count_ghost_lines(), 0, "inside another brick")
+	_tool._last_hit = _hit(Vector3(4.0, 0.0, 4.0))
+	_tool._update_ghost()
+	assert_eq(_count_ghost_lines(), 0, "free place")
+	assert_engine_error_count(0)
+
+
+func _count_ghost_lines() -> int:
+	var node: MeshInstance3D = _view._lines.get(&"ghost")
+	return node.mesh.get_surface_count() if node != null and node.mesh != null else 0

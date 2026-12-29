@@ -337,8 +337,11 @@ func _update_ghost() -> void:
 	var place: Transform3D = BFBrickSnap.place(_get_ghost_body(), turn, _last_hit, bricks, step, use_studs)
 	_ghost_place = place
 	_ghost.transform = place
-	var overlaps: bool = not picker.find_overlaps(place * _get_ghost_body()).is_empty()
-	view.draw_boxes(&"ghost", [[place, _get_ghost_body()]] as Array[Array] if overlaps else [] as Array[Array], Color.RED)
+	# Not in one line with "if … else []": Godot forgets the type of the empty array there.
+	var boxes: Array[Array] = []
+	if not picker.find_overlaps(place * _get_ghost_body()).is_empty():
+		boxes.append([place, _get_ghost_body()])
+	view.draw_boxes(&"ghost", boxes, Color.RED)
 
 
 func _on_input(event: InputEvent) -> void:

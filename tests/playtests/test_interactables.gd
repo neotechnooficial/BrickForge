@@ -344,3 +344,12 @@ func test_shapeshift_and_back() -> void:
 	await _bot.frames(40)
 	await _bot.tap(&"special")
 	assert_eq(_bot.character().def.id, &"t_hero")
+
+
+func test_prop_without_a_damage_type_hurts() -> void:
+	_data.add(&"core.prop", "spikes", Vector3(8, 0, 0), {&"prop": "res://game/props/wooden_crate.tres", &"touch_damage": 1})
+	await _open()
+	var hero: BFCharacter = _bot.character()
+	var health: int = hero.health
+	hero.global_position = _level.find_object(&"spikes").global_position + Vector3(0.0, 0.1, 0.7)
+	assert_true(await _bot.wait_for(func() -> bool: return hero.health < health, 2.0))

@@ -48,7 +48,10 @@ func _physics_process(_delta: float) -> void:
 		var character: BFCharacter = node
 		var offset: Vector3 = global_transform.affine_inverse() * character.global_position
 		if absf(offset.x) < _size.x * 0.5 + 0.5 and absf(offset.z) < _size.z * 0.5 + 0.5 and offset.y > -1.5 and offset.y < _size.y + 0.3:
-			var hit: BFHit = BFHit.make(null, touch_damage, [damage_type] as Array[StringName] if not damage_type.is_empty() else [] as Array[StringName])
+			var tags: Array[StringName] = []
+			if not damage_type.is_empty():
+				tags.append(damage_type)
+			var hit: BFHit = BFHit.make(null, touch_damage, tags)
 			hit.knockback = (character.global_position - global_position).normalized() * 5.0
 			character.take_hit(hit)
 

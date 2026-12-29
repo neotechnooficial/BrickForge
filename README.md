@@ -97,7 +97,8 @@ rules written in GDScript.
   [`CREDITS.txt`](addons/brickforge/ldraw/CREDITS.txt). Games that use the parts must show these credits. The built-in credits screen does it for you.
 - **Tests:** [GUT](https://github.com/bitwes/Gut), MIT license, in `addons/gut`.
 - **`icon.svg`:** the Godot icon by Andrea Calabró, CC BY 4.0.
-- **BrickForge:** no license has been chosen yet. Until then, all rights are reserved.
+- **BrickForge:** [MIT license](LICENSE). You may use, change and share it, also in games you sell. Keep the copyright notice.
+  This covers the engine, the example game and the tutorials. The items above keep their own licenses.
 
 BrickForge is not connected to, sponsored or endorsed by the LEGO Group. LEGO® is a trademark of the LEGO Group. The example game contains only original names and
 characters. You are responsible for the rights to everything in your own game.

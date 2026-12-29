@@ -1,0 +1,10 @@
+{
+	"id": "core.minigames",
+	"name": "Mini-games",
+	"version": "1.0.0",
+	"api_version": "^1.0",
+	"author": "BrickForge",
+	"description": "Hacking, symbols, rhythm and quick-time events.",
+	"depends": ["core.characters", "core.audio"],
+	"entry": "module.gd"
+}

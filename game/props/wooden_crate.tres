@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BFPropData" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_brick_set.gd" id="1_m7r2x"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_emitter.gd" id="2_th1b1"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_group.gd" id="3_1mpf4"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_light.gd" id="4_wdwan"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_data.gd" id="5_y33a5"]
+
+[sub_resource type="Resource" id="Resource_m7r2x"]
+script = ExtResource("1_m7r2x")
+palette = PackedStringArray("3022", "30136", "3068b")
+part_index = PackedInt32Array(0, 1, 1, 1, 1, 2)
+colors = PackedInt32Array(70, 70, 70, 308, 308, 70)
+groups = PackedInt32Array(0, 0, 0, 0, 0, 0)
+transforms = PackedFloat32Array(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, -0.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, -0.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.28, 0)
+clusters = PackedInt32Array()
+
+[resource]
+script = ExtResource("5_y33a5")
+id = &"wooden_crate"
+display_name = "Wooden Crate"
+category = "Town"
+tags = PackedStringArray()
+bricks = SubResource("Resource_m7r2x")
+object_type = &"core.destructible"
+properties = Dictionary[StringName, Variant]({
+&"studs": 90
+})
+steps = PackedInt32Array()

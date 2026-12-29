@@ -1,0 +1,559 @@
+[gd_resource type="Resource" script_class="BFLevelData" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_brick_set.gd" id="1_5wiwn"]
+[ext_resource type="Script" path="res://addons/brickforge/logic_graph/bf_logic_node_data.gd" id="2_353ak"]
+[ext_resource type="Script" path="res://addons/brickforge/logic_graph/bf_logic_graph.gd" id="3_opa2w"]
+[ext_resource type="Script" path="res://addons/brickforge/api/bf_objective_data.gd" id="4_lggyb"]
+[ext_resource type="Script" path="res://addons/brickforge/api/bf_object_data.gd" id="5_t1gcy"]
+[ext_resource type="Script" path="res://addons/brickforge/api/bf_level_data.gd" id="6_8swi8"]
+
+[sub_resource type="Resource" id="Resource_jvlkp"]
+script = ExtResource("1_5wiwn")
+palette = PackedStringArray()
+part_index = PackedInt32Array()
+colors = PackedInt32Array()
+groups = PackedInt32Array()
+transforms = PackedFloat32Array()
+clusters = PackedInt32Array()
+
+[sub_resource type="Resource" id="Resource_4e7vd"]
+script = ExtResource("3_opa2w")
+
+[sub_resource type="Resource" id="Resource_lj67x"]
+script = ExtResource("5_t1gcy")
+name = "ground"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48, 0)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.37254903, 0.68235296, 0.35686275, 1),
+&"size": Vector3(160, 0.48, 160)
+})
+
+[sub_resource type="Resource" id="Resource_xfq82"]
+script = ExtResource("5_t1gcy")
+name = "start"
+type = &"core.start"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+
+[sub_resource type="Resource" id="Resource_eaj54"]
+script = ExtResource("5_t1gcy")
+name = "crate"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 4)
+properties = Dictionary[StringName, Variant]({
+&"studs": 100
+})
+
+[sub_resource type="Resource" id="Resource_nugdg"]
+script = ExtResource("5_t1gcy")
+name = "crate_2"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 4)
+properties = Dictionary[StringName, Variant]({
+&"studs": 100
+})
+
+[sub_resource type="Resource" id="Resource_a73x8"]
+script = ExtResource("5_t1gcy")
+name = "crate_3"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 4)
+properties = Dictionary[StringName, Variant]({
+&"studs": 100
+})
+
+[sub_resource type="Resource" id="Resource_c5rp3"]
+script = ExtResource("5_t1gcy")
+name = "crate_4"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 4)
+properties = Dictionary[StringName, Variant]({
+&"studs": 100
+})
+
+[sub_resource type="Resource" id="Resource_pk4qv"]
+script = ExtResource("5_t1gcy")
+name = "crate_5"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 4)
+properties = Dictionary[StringName, Variant]({
+&"studs": 100
+})
+
+[sub_resource type="Resource" id="Resource_v7kcw"]
+script = ExtResource("5_t1gcy")
+name = "crate_6"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 4)
+properties = Dictionary[StringName, Variant]({
+&"studs": 100
+})
+
+[sub_resource type="Resource" id="Resource_16jie"]
+script = ExtResource("5_t1gcy")
+name = "silver"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -4)
+properties = Dictionary[StringName, Variant]({
+&"kind": "silver",
+&"size": Vector3(1.6, 1.92, 0.8),
+&"studs": 300
+})
+
+[sub_resource type="Resource" id="Resource_vndv1"]
+script = ExtResource("5_t1gcy")
+name = "gold"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -4)
+properties = Dictionary[StringName, Variant]({
+&"kind": "gold",
+&"size": Vector3(1.6, 1.92, 0.8),
+&"studs": 300
+})
+
+[sub_resource type="Resource" id="Resource_r2ht2"]
+script = ExtResource("5_t1gcy")
+name = "magic"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -4)
+properties = Dictionary[StringName, Variant]({
+&"kind": "magic",
+&"size": Vector3(1.6, 1.92, 0.8),
+&"studs": 300
+})
+
+[sub_resource type="Resource" id="Resource_0bmex"]
+script = ExtResource("5_t1gcy")
+name = "ice"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4)
+properties = Dictionary[StringName, Variant]({
+&"kind": "ice",
+&"size": Vector3(1.6, 1.92, 0.8),
+&"studs": 300
+})
+
+[sub_resource type="Resource" id="Resource_rlby7"]
+script = ExtResource("5_t1gcy")
+name = "cracked"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -4)
+properties = Dictionary[StringName, Variant]({
+&"kind": "cracked",
+&"size": Vector3(1.6, 1.92, 0.8),
+&"studs": 300
+})
+
+[sub_resource type="Resource" id="Resource_1c4tb"]
+script = ExtResource("5_t1gcy")
+name = "heavy"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -4)
+properties = Dictionary[StringName, Variant]({
+&"kind": "heavy",
+&"size": Vector3(1.6, 1.92, 0.8),
+&"studs": 300
+})
+
+[sub_resource type="Resource" id="Resource_pbrj7"]
+script = ExtResource("5_t1gcy")
+name = "target"
+type = &"core.shoot_target"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.4, -14)
+
+[sub_resource type="Resource" id="Resource_kbmfk"]
+script = ExtResource("5_t1gcy")
+name = "target_2"
+type = &"core.shoot_target"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -14)
+
+[sub_resource type="Resource" id="Resource_cwknb"]
+script = ExtResource("5_t1gcy")
+name = "target_3"
+type = &"core.shoot_target"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.4, -14)
+
+[sub_resource type="Resource" id="Resource_jikro"]
+script = ExtResource("5_t1gcy")
+name = "step"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 6)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.627451, 0.64705884, 0.6627451, 1),
+&"size": Vector3(4, 0.48, 3.2)
+})
+
+[sub_resource type="Resource" id="Resource_6ghaq"]
+script = ExtResource("5_t1gcy")
+name = "step_2"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 2)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.627451, 0.64705884, 0.6627451, 1),
+&"size": Vector3(4, 1.44, 3.2)
+})
+
+[sub_resource type="Resource" id="Resource_gme57"]
+script = ExtResource("5_t1gcy")
+name = "step_3"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -2)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.627451, 0.64705884, 0.6627451, 1),
+&"size": Vector3(4, 2.4, 3.2)
+})
+
+[sub_resource type="Resource" id="Resource_61dlm"]
+script = ExtResource("5_t1gcy")
+name = "step_4"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -6)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.627451, 0.64705884, 0.6627451, 1),
+&"size": Vector3(4, 3.36, 3.2)
+})
+
+[sub_resource type="Resource" id="Resource_f0dg3"]
+script = ExtResource("5_t1gcy")
+name = "step_5"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -10)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.627451, 0.64705884, 0.6627451, 1),
+&"size": Vector3(4, 4.32, 3.2)
+})
+
+[sub_resource type="Resource" id="Resource_qxp0w"]
+script = ExtResource("5_t1gcy")
+name = "step_6"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -14)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.627451, 0.64705884, 0.6627451, 1),
+&"size": Vector3(4, 5.28, 3.2)
+})
+
+[sub_resource type="Resource" id="Resource_07tfh"]
+script = ExtResource("5_t1gcy")
+name = "climb"
+type = &"core.climb_wall"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.4, 0, 6)
+
+[sub_resource type="Resource" id="Resource_wiyxy"]
+script = ExtResource("5_t1gcy")
+name = "climb_wall_body"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.4, 0, 4.4)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.5411765, 0.47843137, 0.4, 1),
+&"size": Vector3(4, 4.8, 3.2)
+})
+
+[sub_resource type="Resource" id="Resource_qfebo"]
+script = ExtResource("5_t1gcy")
+name = "grapple"
+type = &"core.grapple_point"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.4, 0, -4)
+
+[sub_resource type="Resource" id="Resource_71ylk"]
+script = ExtResource("5_t1gcy")
+name = "pole"
+type = &"core.swing_pole"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.4, -10)
+
+[sub_resource type="Resource" id="Resource_qobyg"]
+script = ExtResource("5_t1gcy")
+name = "terminal"
+type = &"core.terminal"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 8)
+
+[sub_resource type="Resource" id="Resource_011kc"]
+script = ExtResource("5_t1gcy")
+name = "lift"
+type = &"core.lift_object"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 10)
+
+[sub_resource type="Resource" id="Resource_mgm5x"]
+script = ExtResource("5_t1gcy")
+name = "dig"
+type = &"core.dig_spot"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 13)
+
+[sub_resource type="Resource" id="Resource_t4tgg"]
+script = ExtResource("5_t1gcy")
+name = "machine"
+type = &"core.repair_spot"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 13)
+
+[sub_resource type="Resource" id="Resource_srqq6"]
+script = ExtResource("5_t1gcy")
+name = "pillar"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -30)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.7882353, 0.29411766, 0.17254902, 1),
+&"size": Vector3(1.6, 5.76, 1.6)
+})
+
+[sub_resource type="Resource" id="Resource_a3ltf"]
+script = ExtResource("5_t1gcy")
+name = "ring"
+type = &"core.stud_trail"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 5, -42)
+properties = Dictionary[StringName, Variant]({
+&"count": 10,
+&"extent": Vector3(2.4, 0, 0),
+&"kind": "gold",
+&"pattern": "circle"
+})
+
+[sub_resource type="Resource" id="Resource_wmt58"]
+script = ExtResource("5_t1gcy")
+name = "pillar_2"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -30)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.7882353, 0.29411766, 0.17254902, 1),
+&"size": Vector3(1.6, 5.76, 1.6)
+})
+
+[sub_resource type="Resource" id="Resource_edbw6"]
+script = ExtResource("5_t1gcy")
+name = "ring_2"
+type = &"core.stud_trail"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 6.5, -42)
+properties = Dictionary[StringName, Variant]({
+&"count": 10,
+&"extent": Vector3(2.4, 0, 0),
+&"kind": "gold",
+&"pattern": "circle"
+})
+
+[sub_resource type="Resource" id="Resource_2j32f"]
+script = ExtResource("5_t1gcy")
+name = "pillar_3"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.7882353, 0.29411766, 0.17254902, 1),
+&"size": Vector3(1.6, 5.76, 1.6)
+})
+
+[sub_resource type="Resource" id="Resource_djjxt"]
+script = ExtResource("5_t1gcy")
+name = "ring_3"
+type = &"core.stud_trail"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -42)
+properties = Dictionary[StringName, Variant]({
+&"count": 10,
+&"extent": Vector3(2.4, 0, 0),
+&"kind": "gold",
+&"pattern": "circle"
+})
+
+[sub_resource type="Resource" id="Resource_mjkre"]
+script = ExtResource("5_t1gcy")
+name = "pillar_4"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -30)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.7882353, 0.29411766, 0.17254902, 1),
+&"size": Vector3(1.6, 5.76, 1.6)
+})
+
+[sub_resource type="Resource" id="Resource_3eimv"]
+script = ExtResource("5_t1gcy")
+name = "ring_4"
+type = &"core.stud_trail"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 9.5, -42)
+properties = Dictionary[StringName, Variant]({
+&"count": 10,
+&"extent": Vector3(2.4, 0, 0),
+&"kind": "gold",
+&"pattern": "circle"
+})
+
+[sub_resource type="Resource" id="Resource_o0dep"]
+script = ExtResource("5_t1gcy")
+name = "pillar_5"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -30)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.7882353, 0.29411766, 0.17254902, 1),
+&"size": Vector3(1.6, 5.76, 1.6)
+})
+
+[sub_resource type="Resource" id="Resource_0hocu"]
+script = ExtResource("5_t1gcy")
+name = "ring_5"
+type = &"core.stud_trail"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 11, -42)
+properties = Dictionary[StringName, Variant]({
+&"count": 10,
+&"extent": Vector3(2.4, 0, 0),
+&"kind": "gold",
+&"pattern": "circle"
+})
+
+[sub_resource type="Resource" id="Resource_8kboq"]
+script = ExtResource("5_t1gcy")
+name = "ramp"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, -8)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.9098039, 0.7254902, 0.13725491, 1),
+&"size": Vector3(6.4, 0.16, 1.6)
+})
+
+[sub_resource type="Resource" id="Resource_anxyy"]
+script = ExtResource("5_t1gcy")
+name = "ramp_2"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, -9.6)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.9098039, 0.7254902, 0.13725491, 1),
+&"size": Vector3(6.4, 0.32, 1.6)
+})
+
+[sub_resource type="Resource" id="Resource_mv1x4"]
+script = ExtResource("5_t1gcy")
+name = "ramp_3"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, -11.2)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.9098039, 0.7254902, 0.13725491, 1),
+&"size": Vector3(6.4, 0.48, 1.6)
+})
+
+[sub_resource type="Resource" id="Resource_446od"]
+script = ExtResource("5_t1gcy")
+name = "ramp_4"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, -12.8)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.9098039, 0.7254902, 0.13725491, 1),
+&"size": Vector3(6.4, 0.64, 1.6)
+})
+
+[sub_resource type="Resource" id="Resource_we007"]
+script = ExtResource("5_t1gcy")
+name = "ramp_5"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, -14.4)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.9098039, 0.7254902, 0.13725491, 1),
+&"size": Vector3(6.4, 0.8, 1.6)
+})
+
+[sub_resource type="Resource" id="Resource_2ob2d"]
+script = ExtResource("5_t1gcy")
+name = "jump_trail"
+type = &"core.stud_trail"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 2.4, -20)
+properties = Dictionary[StringName, Variant]({
+&"count": 8,
+&"extent": Vector3(0, 0, -8)
+})
+
+[sub_resource type="Resource" id="Resource_7cvol"]
+script = ExtResource("5_t1gcy")
+name = "barrel"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -24)
+properties = Dictionary[StringName, Variant]({
+&"size": Vector3(0.8, 0.96, 0.8),
+&"studs": 100
+})
+
+[sub_resource type="Resource" id="Resource_ga1f5"]
+script = ExtResource("5_t1gcy")
+name = "barrel_2"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -29)
+properties = Dictionary[StringName, Variant]({
+&"size": Vector3(0.8, 0.96, 0.8),
+&"studs": 100
+})
+
+[sub_resource type="Resource" id="Resource_yvkto"]
+script = ExtResource("5_t1gcy")
+name = "barrel_3"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -34)
+properties = Dictionary[StringName, Variant]({
+&"size": Vector3(0.8, 0.96, 0.8),
+&"studs": 100
+})
+
+[sub_resource type="Resource" id="Resource_26sk7"]
+script = ExtResource("5_t1gcy")
+name = "barrel_4"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -39)
+properties = Dictionary[StringName, Variant]({
+&"size": Vector3(0.8, 0.96, 0.8),
+&"studs": 100
+})
+
+[sub_resource type="Resource" id="Resource_dx5ay"]
+script = ExtResource("5_t1gcy")
+name = "pool_edge"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 0, 10)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.627451, 0.64705884, 0.6627451, 1),
+&"size": Vector3(0.8, 1.44, 48)
+})
+
+[sub_resource type="Resource" id="Resource_k3fye"]
+script = ExtResource("5_t1gcy")
+name = "pool_edge_2"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.4, 0, 34.4)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.627451, 0.64705884, 0.6627451, 1),
+&"size": Vector3(64, 1.44, 0.8)
+})
+
+[sub_resource type="Resource" id="Resource_y6hy8"]
+script = ExtResource("5_t1gcy")
+name = "pool_edge_3"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 0, 34)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.627451, 0.64705884, 0.6627451, 1),
+&"size": Vector3(0.8, 1.44, 0.8)
+})
+
+[sub_resource type="Resource" id="Resource_abd8i"]
+script = ExtResource("5_t1gcy")
+name = "pool"
+type = &"core.water"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 1.2, 0)
+properties = Dictionary[StringName, Variant]({
+&"size": Vector3(78, 3.6, 160)
+})
+
+[sub_resource type="Resource" id="Resource_80bm0"]
+script = ExtResource("5_t1gcy")
+name = "pool_floor"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, -2.88, 0)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.7607843, 0.69803923, 0.5019608, 1),
+&"size": Vector3(80, 0.48, 160)
+})
+
+[sub_resource type="Resource" id="Resource_bollg"]
+script = ExtResource("5_t1gcy")
+name = "boat_start"
+type = &"core.prop"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 1.2, 20)
+
+[resource]
+script = ExtResource("6_8swi8")
+id = &"test_course_a"
+objects = Array[ExtResource("5_t1gcy")]([SubResource("Resource_lj67x"), SubResource("Resource_xfq82"), SubResource("Resource_eaj54"), SubResource("Resource_nugdg"), SubResource("Resource_a73x8"), SubResource("Resource_c5rp3"), SubResource("Resource_pk4qv"), SubResource("Resource_v7kcw"), SubResource("Resource_16jie"), SubResource("Resource_vndv1"), SubResource("Resource_r2ht2"), SubResource("Resource_0bmex"), SubResource("Resource_rlby7"), SubResource("Resource_1c4tb"), SubResource("Resource_pbrj7"), SubResource("Resource_kbmfk"), SubResource("Resource_cwknb"), SubResource("Resource_jikro"), SubResource("Resource_6ghaq"), SubResource("Resource_gme57"), SubResource("Resource_61dlm"), SubResource("Resource_f0dg3"), SubResource("Resource_qxp0w"), SubResource("Resource_07tfh"), SubResource("Resource_wiyxy"), SubResource("Resource_qfebo"), SubResource("Resource_71ylk"), SubResource("Resource_qobyg"), SubResource("Resource_011kc"), SubResource("Resource_mgm5x"), SubResource("Resource_t4tgg"), SubResource("Resource_srqq6"), SubResource("Resource_a3ltf"), SubResource("Resource_wmt58"), SubResource("Resource_edbw6"), SubResource("Resource_2j32f"), SubResource("Resource_djjxt"), SubResource("Resource_mjkre"), SubResource("Resource_3eimv"), SubResource("Resource_o0dep"), SubResource("Resource_0hocu"), SubResource("Resource_8kboq"), SubResource("Resource_anxyy"), SubResource("Resource_mv1x4"), SubResource("Resource_446od"), SubResource("Resource_we007"), SubResource("Resource_2ob2d"), SubResource("Resource_7cvol"), SubResource("Resource_ga1f5"), SubResource("Resource_yvkto"), SubResource("Resource_26sk7"), SubResource("Resource_dx5ay"), SubResource("Resource_k3fye"), SubResource("Resource_y6hy8"), SubResource("Resource_abd8i"), SubResource("Resource_80bm0"), SubResource("Resource_bollg")])
+bricks = SubResource("Resource_jvlkp")
+music = &"hub"
+logic = SubResource("Resource_4e7vd")

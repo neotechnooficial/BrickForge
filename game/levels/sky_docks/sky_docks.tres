@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BFLevelDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/api/bf_objective_data.gd" id="1_2djy0"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.progression/bf_level_def.gd" id="2_jmo6s"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="3_jf0vg"]
+
+[sub_resource type="Resource" id="Resource_2djy0"]
+script = ExtResource("3_jf0vg")
+kind = 1
+level = &"ruins_of_rattlebrick"
+
+[resource]
+script = ExtResource("2_jmo6s")
+id = &"sky_docks"
+display_name = "Sky Docks"
+description = "The second piece of the crown flies away with the cloud pirates. After them!"
+order = 1
+sections = PackedStringArray("res://game/levels/sky_docks/section_a.tres", "res://game/levels/sky_docks/section_b.tres", "res://game/levels/sky_docks/section_c.tres")
+story_cast = Array[StringName]([&"inventor", &"wizard"])
+collectible_totals = Dictionary[StringName, int]({
+&"core.minikit": 10,
+&"core.peril": 1,
+&"core.red_brick": 1,
+&"core.token": 1
+})
+unlock = SubResource("Resource_2djy0")

@@ -1,0 +1,10 @@
+{
+  "id": "core.world",
+  "name": "Worlds & Quests",
+  "version": "1.0.0",
+  "api_version": "^1.0",
+  "author": "BrickForge",
+  "description": "Hubs, open worlds, people, side quests, races and fast travel.",
+  "depends": ["core.progression", "core.cinematics", "core.vehicles", "core.enemies", "core.hud"],
+  "entry": "module.gd"
+}

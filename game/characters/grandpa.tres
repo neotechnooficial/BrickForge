@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BFCharacterDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="1_cqdfn"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="2_bcn26"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="3_we6ik"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="4_6dvvb"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="5_w5kdd"]
+
+[sub_resource type="Resource" id="Resource_cqdfn"]
+script = ExtResource("2_bcn26")
+torso = Color(0.13725491, 0.22352941, 0.35686275, 1)
+arms = Color(0.13725491, 0.22352941, 0.35686275, 1)
+hips = Color(0.16470589, 0.17254902, 0.2, 1)
+legs = Color(0.9098039, 0.8862745, 0.8156863, 1)
+hair = Color(0.9411765, 0.9411765, 0.9411765, 1)
+headgear_color = Color(0.13725491, 0.22352941, 0.35686275, 1)
+headgear = "2544"
+face = "beard"
+torso_pattern = "jacket"
+
+[sub_resource type="Resource" id="Resource_bcn26"]
+script = ExtResource("4_6dvvb")
+kind = 6
+
+[resource]
+script = ExtResource("3_we6ik")
+id = &"grandpa"
+display_name = "Grandpa Anchor"
+group = "Town"
+appearance = SubResource("Resource_cqdfn")
+is_playable = false
+unlock = SubResource("Resource_bcn26")

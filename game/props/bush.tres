@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BFPropData" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_brick_set.gd" id="1_ej5jq"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_emitter.gd" id="2_4umng"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_group.gd" id="3_k5nha"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_light.gd" id="4_o2wov"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_data.gd" id="5_ufjme"]
+
+[sub_resource type="Resource" id="Resource_ej5jq"]
+script = ExtResource("1_ej5jq")
+palette = PackedStringArray("3022", "6064")
+part_index = PackedInt32Array(0, 1)
+colors = PackedInt32Array(288, 2)
+groups = PackedInt32Array(0, 0)
+transforms = PackedFloat32Array(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+clusters = PackedInt32Array()
+
+[resource]
+script = ExtResource("5_ufjme")
+id = &"bush"
+display_name = "Bush"
+category = "Nature"
+tags = PackedStringArray()
+bricks = SubResource("Resource_ej5jq")
+object_type = &"core.destructible"
+properties = Dictionary[StringName, Variant]({
+&"studs": 30
+})
+steps = PackedInt32Array()

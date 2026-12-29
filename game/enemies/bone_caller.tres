@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BFEnemyDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_enemy_attack.gd" id="1_52xml"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="2_64dgt"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="3_s0t2i"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="4_vlowp"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="5_p3kkg"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="6_8xfnk"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/bf_enemy_def.gd" id="7_caf7j"]
+
+[sub_resource type="Resource" id="Resource_52xml"]
+script = ExtResource("3_s0t2i")
+skin = Color(0.9372549, 0.9137255, 0.84705883, 1)
+torso = Color(0.22745098, 0.13725491, 0.32156864, 1)
+arms = Color(0.22745098, 0.13725491, 0.32156864, 1)
+hands = Color(0.9372549, 0.9137255, 0.84705883, 1)
+hips = Color(0.8117647, 0.78431374, 0.7058824, 1)
+legs = Color(0.9372549, 0.9137255, 0.84705883, 1)
+accent = Color(0.6039216, 0.76862746, 0.41960785, 1)
+headgear_color = Color(0.22745098, 0.13725491, 0.32156864, 1)
+headgear = "17349"
+right_hand = "6124"
+item_color = Color(0.16470589, 0.17254902, 0.2, 1)
+face = "skull"
+torso_pattern = "robe"
+
+[sub_resource type="Resource" id="Resource_64dgt"]
+script = ExtResource("5_p3kkg")
+
+[sub_resource type="Resource" id="Resource_s0t2i"]
+script = ExtResource("4_vlowp")
+id = &"bone_caller"
+display_name = "Bone Caller"
+appearance = SubResource("Resource_52xml")
+run_speed = 3.6
+animation_style = &"core.spooky"
+voice_pitch = 1.3
+unlock = SubResource("Resource_64dgt")
+
+[resource]
+script = ExtResource("7_caf7j")
+id = &"bone_caller"
+display_name = "Bone Caller"
+group = "Rattlers"
+figure = SubResource("Resource_s0t2i")
+behavior = &"core.spawner"
+minion = &"rattle_runt"
+minion_seconds = 5.0
+studs = 500

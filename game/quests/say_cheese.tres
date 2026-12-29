@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="BFQuest" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/api/bf_objective_data.gd" id="1_bfuy8"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.world/bf_quest.gd" id="2_kq5v6"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.cinematics/bf_dialogue_line.gd" id="3_y30sg"]
+
+[sub_resource type="Resource" id="Resource_bfuy8"]
+script = ExtResource("1_bfuy8")
+id = &"task_1"
+text = "Take a picture on Windy Hill"
+target = &"lookout"
+event = &"photographed"
+
+[sub_resource type="Resource" id="Resource_kq5v6"]
+script = ExtResource("3_y30sg")
+text = "I want to paint the view from Windy Hill, but I am afraid of heights."
+
+[sub_resource type="Resource" id="Resource_y30sg"]
+script = ExtResource("3_y30sg")
+text = "Take a picture for me! It is in the north-east."
+
+[sub_resource type="Resource" id="Resource_tiggd"]
+script = ExtResource("3_y30sg")
+text = "What a view! I will paint it five times."
+
+[sub_resource type="Resource" id="Resource_ufvx1"]
+script = ExtResource("3_y30sg")
+text = "Windy Hill, right at the top."
+
+[resource]
+script = ExtResource("2_kq5v6")
+id = &"say_cheese"
+display_name = "Say Cheese!"
+description = "Pim needs a picture as a model for a painting."
+world = &"crownhaven"
+start_lines = Array[ExtResource("3_y30sg")]([SubResource("Resource_kq5v6"), SubResource("Resource_y30sg")])
+waiting_lines = Array[ExtResource("3_y30sg")]([SubResource("Resource_ufvx1")])
+thanks_lines = Array[ExtResource("3_y30sg")]([SubResource("Resource_tiggd")])
+objectives = Array[ExtResource("1_bfuy8")]([SubResource("Resource_bfuy8")])
+studs = 3000

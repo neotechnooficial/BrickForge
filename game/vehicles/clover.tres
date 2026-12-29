@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="BFVehicleDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="1_57n61"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_brick_set.gd" id="2_5osrf"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_emitter.gd" id="3_ntnk5"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_group.gd" id="4_uplpm"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_light.gd" id="5_enjpb"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_data.gd" id="6_vnmeb"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.vehicles/bf_vehicle_def.gd" id="7_0v6tr"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="8_ganc6"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.vehicles/bf_vehicle_weapon.gd" id="9_2keky"]
+
+[sub_resource type="Resource" id="Resource_57n61"]
+script = ExtResource("1_57n61")
+skin = Color(0.5411765, 0.3529412, 0.16470589, 1)
+torso = Color(0.5411765, 0.3529412, 0.16470589, 1)
+legs = Color(0.41960785, 0.26666668, 0.1254902, 1)
+hair = Color(0.16470589, 0.101960786, 0.0627451, 1)
+
+[sub_resource type="Resource" id="Resource_5osrf"]
+script = ExtResource("2_5osrf")
+palette = PackedStringArray()
+part_index = PackedInt32Array()
+colors = PackedInt32Array()
+groups = PackedInt32Array()
+transforms = PackedFloat32Array()
+clusters = PackedInt32Array()
+
+[sub_resource type="Resource" id="Resource_ntnk5"]
+script = ExtResource("6_vnmeb")
+tags = PackedStringArray()
+bricks = SubResource("Resource_5osrf")
+steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Resource_uplpm"]
+script = ExtResource("8_ganc6")
+
+[resource]
+script = ExtResource("7_0v6tr")
+id = &"clover"
+display_name = "Clover the Horse"
+group = "Animals"
+type = &"core.mount"
+model = SubResource("Resource_ntnk5")
+creature = SubResource("Resource_57n61")
+max_speed = 10.0
+acceleration = 22.0
+turn_speed = 260.0
+grip = 1.0
+jump_height = 2.2
+max_hearts = 3
+chase_camera = false
+engine_sound = &""
+unlock = SubResource("Resource_uplpm")

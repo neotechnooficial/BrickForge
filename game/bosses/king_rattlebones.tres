@@ -1,0 +1,146 @@
+[gd_resource type="Resource" script_class="BFBossDefinition" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="1_oe5ad"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="2_4bnma"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="3_81ulk"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="4_d15cv"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="5_sn28f"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.bosses/bf_boss_phase.gd" id="6_l7441"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_enemy_attack.gd" id="7_fgjw6"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_melee_attack.gd" id="8_3sycl"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_slam_attack.gd" id="9_huwlv"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_volley_attack.gd" id="10_jcdvm"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.bosses/bf_arena_change.gd" id="11_0kbfh"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_charge_attack.gd" id="12_x2x2k"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_hazard_attack.gd" id="13_50yos"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_jump_attack.gd" id="14_shiws"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_beam_sweep_attack.gd" id="15_yd6x0"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.bosses/bf_boss_definition.gd" id="16_1dqul"]
+
+[sub_resource type="Resource" id="Resource_oe5ad"]
+script = ExtResource("2_4bnma")
+skin = Color(0.9372549, 0.9137255, 0.84705883, 1)
+torso = Color(0.9372549, 0.9137255, 0.84705883, 1)
+arms = Color(0.9372549, 0.9137255, 0.84705883, 1)
+hands = Color(0.9372549, 0.9137255, 0.84705883, 1)
+hips = Color(0.8117647, 0.78431374, 0.7058824, 1)
+legs = Color(0.9372549, 0.9137255, 0.84705883, 1)
+accent = Color(0.16470589, 0.17254902, 0.2, 1)
+headgear_color = Color(0.9490196, 0.7176471, 0.019607844, 1)
+headgear = "39262"
+right_hand = "3847"
+item_color = Color(0.9490196, 0.7176471, 0.019607844, 1)
+cape = true
+extra_color = Color(0.41568628, 0.105882354, 0.47843137, 1)
+face = "skull"
+torso_pattern = "bones"
+scale = 1.6
+
+[sub_resource type="Resource" id="Resource_4bnma"]
+script = ExtResource("4_d15cv")
+
+[sub_resource type="Resource" id="Resource_81ulk"]
+script = ExtResource("3_81ulk")
+id = &"king_rattlebones"
+display_name = "King Rattlebones"
+appearance = SubResource("Resource_oe5ad")
+run_speed = 4.0
+height = 3.0
+radius = 0.65
+melee_damage = 2
+melee_reach = 2.2
+animation_style = &"core.spooky"
+voice_sound = &"voice_monster"
+footstep_sound = &"step_heavy"
+unlock = SubResource("Resource_4bnma")
+
+[sub_resource type="Resource" id="Resource_d15cv"]
+script = ExtResource("8_3sycl")
+blows = 2
+
+[sub_resource type="Resource" id="Resource_sn28f"]
+script = ExtResource("9_huwlv")
+radius = 8.0
+
+[sub_resource type="Resource" id="Resource_l7441"]
+script = ExtResource("8_3sycl")
+
+[sub_resource type="Resource" id="Resource_fgjw6"]
+script = ExtResource("10_jcdvm")
+spread = 60.0
+color = Color(0.9372549, 0.9137255, 0.84705883, 1)
+
+[sub_resource type="Resource" id="Resource_3sycl"]
+script = ExtResource("6_l7441")
+display_name = "The King"
+attacks = Array[ExtResource("7_fgjw6")]([SubResource("Resource_d15cv"), SubResource("Resource_sn28f"), SubResource("Resource_l7441"), SubResource("Resource_fgjw6")])
+weak_points = PackedVector3Array()
+lines = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_huwlv"]
+script = ExtResource("12_x2x2k")
+speed = 14.0
+rest_seconds = 2.0
+
+[sub_resource type="Resource" id="Resource_jcdvm"]
+script = ExtResource("9_huwlv")
+waves = 2
+rest_seconds = 2.0
+
+[sub_resource type="Resource" id="Resource_0kbfh"]
+script = ExtResource("6_l7441")
+display_name = "Royal Guard"
+at_health = 0.65
+attacks = Array[ExtResource("7_fgjw6")]([SubResource("Resource_huwlv"), SubResource("Resource_jcdvm")])
+vulnerable = 1
+weak_points = PackedVector3Array()
+helper = &"rattle_guard"
+helper_count = 2
+helpers_every = 15.0
+lines = PackedStringArray("Guards! Do something!")
+
+[sub_resource type="Resource" id="Resource_x2x2k"]
+script = ExtResource("13_50yos")
+places = 7
+
+[sub_resource type="Resource" id="Resource_50yos"]
+script = ExtResource("14_shiws")
+
+[sub_resource type="Resource" id="Resource_shiws"]
+script = ExtResource("15_yd6x0")
+length = 9.0
+color = Color(0.6039216, 0.76862746, 0.41960785, 1)
+
+[sub_resource type="Resource" id="Resource_yd6x0"]
+script = ExtResource("14_shiws")
+goal = "random place"
+
+[sub_resource type="Resource" id="Resource_1dqul"]
+script = ExtResource("11_0kbfh")
+kind = "shake"
+seconds = 0.8
+
+[sub_resource type="Resource" id="Resource_c4hny"]
+script = ExtResource("6_l7441")
+display_name = "Falling Temple"
+at_health = 0.3
+changes = Array[ExtResource("11_0kbfh")]([SubResource("Resource_1dqul")])
+attacks = Array[ExtResource("7_fgjw6")]([SubResource("Resource_x2x2k"), SubResource("Resource_50yos"), SubResource("Resource_shiws"), SubResource("Resource_yd6x0")])
+pause = 0.8
+speed_factor = 1.3
+weak_points = PackedVector3Array()
+lines = PackedStringArray("If I fall, everything falls!")
+
+[resource]
+script = ExtResource("16_1dqul")
+id = &"king_rattlebones"
+display_name = "King Rattlebones"
+figure = SubResource("Resource_81ulk")
+health = 48
+phases = Array[ExtResource("6_l7441")]([SubResource("Resource_3sycl"), SubResource("Resource_0kbfh"), SubResource("Resource_c4hny")])
+arena_radius = 9.0
+intro_line = "Who rattles at my door? I rattle here!"
+defeat_line = "Now I really fell apart…"
+finisher = &"core.quick_time"
+finisher_difficulty = 1
+studs = 8000

@@ -1,0 +1,12 @@
+@tool
+extends BFEditorExtension
+## Adds things to the BrickForge editors.
+
+
+func _register(_api: BFApi) -> void:
+	add_project_check(_check)
+
+
+## Lines returned here appear in Validate Project.
+func _check() -> PackedStringArray:
+	return PackedStringArray()

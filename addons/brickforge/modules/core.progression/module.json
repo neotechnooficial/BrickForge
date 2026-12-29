@@ -1,0 +1,10 @@
+{
+  "id": "core.progression",
+  "name": "Progression",
+  "version": "1.0.0",
+  "api_version": "^1.0",
+  "author": "BrickForge",
+  "description": "Levels, results, unlocks and completion.",
+  "depends": ["core.characters", "core.collectibles", "core.interactables"],
+  "entry": "module.gd"
+}

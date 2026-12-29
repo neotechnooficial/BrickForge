@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BFEnemyDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_enemy_attack.gd" id="1_6nb2f"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="2_1p0qj"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="3_un3dn"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="4_8fo6w"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="5_g71uk"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="6_s1y4q"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/bf_enemy_def.gd" id="7_gsbru"]
+
+[sub_resource type="Resource" id="Resource_6nb2f"]
+script = ExtResource("3_un3dn")
+skin = Color(0.6627451, 0.6901961, 0.72156864, 1)
+torso = Color(0.6901961, 0.41568628, 0.1882353, 1)
+arms = Color(0.6627451, 0.6901961, 0.72156864, 1)
+hands = Color(0.16470589, 0.17254902, 0.2, 1)
+hips = Color(0.16470589, 0.17254902, 0.2, 1)
+legs = Color(0.6627451, 0.6901961, 0.72156864, 1)
+accent = Color(0.9490196, 0.7176471, 0.019607844, 1)
+wings = "machine"
+extra_color = Color(0.9490196, 0.7176471, 0.019607844, 1)
+short_legs = true
+face = "robot"
+torso_pattern = "gear"
+scale = 0.8
+
+[sub_resource type="Resource" id="Resource_1p0qj"]
+script = ExtResource("5_g71uk")
+
+[sub_resource type="Resource" id="Resource_un3dn"]
+script = ExtResource("4_8fo6w")
+id = &"buzz_drone"
+display_name = "Buzz Drone"
+appearance = SubResource("Resource_6nb2f")
+height = 1.3
+radius = 0.3
+max_hearts = 2
+immunities = Array[StringName]([&"toxic"])
+weaknesses = Array[StringName]([&"electric"])
+animation_style = &"core.robot"
+voice_sound = &"voice_robot"
+footstep_sound = &"step_metal"
+unlock = SubResource("Resource_1p0qj")
+
+[resource]
+script = ExtResource("7_gsbru")
+id = &"buzz_drone"
+display_name = "Buzz Drone"
+group = "Machines"
+figure = SubResource("Resource_un3dn")
+behavior = &"core.flying"
+attack_pause = 2.5
+studs = 180

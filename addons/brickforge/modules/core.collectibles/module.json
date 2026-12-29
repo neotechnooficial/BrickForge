@@ -1,0 +1,10 @@
+{
+  "id": "core.collectibles",
+  "name": "Collectibles",
+  "version": "1.0.0",
+  "api_version": "^1.0",
+  "author": "BrickForge",
+  "description": "Studs, minikits, bricks, tokens and custom collectibles.",
+  "depends": ["core.characters"],
+  "entry": "module.gd"
+}

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BFHudTheme" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/hud/bf_hud_theme.gd" id="1_rk523"]
+
+[resource]
+script = ExtResource("1_rk523")
+id = &"crown"
+display_name = "Crown"
+text_color = Color(1, 0.9647059, 0.8784314, 1)
+button_text_color = Color(1, 0.9647059, 0.8784314, 1)
+outline_color = Color(0.10980392, 0.05882353, 0.15686275, 1)
+accent = Color(1, 0.7882353, 0.23529412, 1)
+panel_color = Color(0.16, 0.09, 0.22, 0.92)
+button_color = Color(0.35686275, 0.16470589, 0.5254902, 1)
+button_focus_color = Color(0.8784314, 0.5882353, 0.18039216, 1)
+corner_radius = 14

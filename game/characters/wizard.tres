@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="BFCharacterDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="1_jab6s"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_projectile_ability.gd" id="2_cl4j6"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_push_ability.gd" id="3_fx0au"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_scan_ability.gd" id="4_d7wqx"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="5_dtp5c"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_print_layer.gd" id="6_0ey25"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_print_art.gd" id="7_un20j"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="8_nrwk8"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="9_nj8xt"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="10_0kpeq"]
+
+[sub_resource type="Resource" id="Resource_jab6s"]
+script = ExtResource("2_cl4j6")
+color = Color(0.7529412, 0.42352942, 1, 1)
+sound = &"magic"
+id = &"magic_bolt"
+display_name = "Magic bolt"
+grants_tags = Array[StringName]([&"magic"])
+cooldown = 0.35
+
+[sub_resource type="Resource" id="Resource_cl4j6"]
+script = ExtResource("3_fx0au")
+id = &"telekinetic_push"
+display_name = "Telekinetic push"
+grants_tags = Array[StringName]([&"telekinesis"])
+cooldown = 0.7
+
+[sub_resource type="Resource" id="Resource_fx0au"]
+script = ExtResource("4_d7wqx")
+id = &"true_sight"
+display_name = "True sight"
+grants_tags = Array[StringName]([&"see_invisible"])
+input_action = &"special_alt"
+activation = 2
+
+[sub_resource type="Resource" id="Resource_d7wqx"]
+script = ExtResource("6_0ey25")
+shape = "star"
+position = Vector2(0.24, 0.3)
+size = Vector2(0.16, 0.16)
+fill = Color(0.9490196, 0.7176471, 0.019607844, 1)
+mirror = true
+
+[sub_resource type="Resource" id="Resource_dtp5c"]
+script = ExtResource("7_un20j")
+layers = Array[ExtResource("6_0ey25")]([SubResource("Resource_d7wqx")])
+
+[sub_resource type="Resource" id="Resource_0ey25"]
+script = ExtResource("5_dtp5c")
+torso = Color(0.29411766, 0.18039216, 0.5137255, 1)
+arms = Color(0.29411766, 0.18039216, 0.5137255, 1)
+hips = Color(0.20784314, 0.1254902, 0.37254903, 1)
+legs = Color(0.20784314, 0.1254902, 0.37254903, 1)
+hair = Color(0.9411765, 0.9411765, 0.9411765, 1)
+accent = Color(0.9490196, 0.7176471, 0.019607844, 1)
+headgear_color = Color(0.29411766, 0.18039216, 0.5137255, 1)
+headgear = "17349"
+right_hand = "6124"
+item_color = Color(0.41960785, 0.2901961, 0.16862746, 1)
+neck = "6132"
+face = "serious"
+torso_pattern = "robe"
+torso_art = SubResource("Resource_dtp5c")
+
+[sub_resource type="Resource" id="Resource_un20j"]
+script = ExtResource("9_nj8xt")
+kind = 1
+level = &"ruins_of_rattlebrick"
+
+[resource]
+script = ExtResource("8_nrwk8")
+id = &"wizard"
+display_name = "Mumblecap"
+group = "Magic"
+appearance = SubResource("Resource_0ey25")
+tags = Array[StringName]([&"scholar", &"magic"])
+abilities = Array[ExtResource("1_jab6s")]([SubResource("Resource_jab6s"), SubResource("Resource_cl4j6"), SubResource("Resource_fx0au")])
+max_hearts = 3
+animation_style = &"core.sneaky"
+voice_sound = &"voice_low"
+unlock = SubResource("Resource_un20j")

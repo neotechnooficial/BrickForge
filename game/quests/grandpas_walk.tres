@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="BFQuest" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/api/bf_objective_data.gd" id="1_ub7tq"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.world/bf_quest.gd" id="2_00fry"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.cinematics/bf_dialogue_line.gd" id="3_2nteo"]
+
+[sub_resource type="Resource" id="Resource_ub7tq"]
+script = ExtResource("1_ub7tq")
+id = &"task_1"
+text = "Bring Grandpa Anchor to the harbor"
+kind = &"core.escort"
+target = &"grandpa"
+event = &"harbor"
+
+[sub_resource type="Resource" id="Resource_00fry"]
+script = ExtResource("3_2nteo")
+text = "My old legs forgot the way to the harbor."
+
+[sub_resource type="Resource" id="Resource_2nteo"]
+script = ExtResource("3_2nteo")
+text = "Would you walk with me?"
+
+[sub_resource type="Resource" id="Resource_5ett7"]
+script = ExtResource("3_2nteo")
+text = "There she is. Thank you, my friends."
+
+[sub_resource type="Resource" id="Resource_m2mju"]
+script = ExtResource("3_2nteo")
+text = "To the harbor, please. Not so fast!"
+
+[resource]
+script = ExtResource("2_00fry")
+id = &"grandpas_walk"
+display_name = "Grandpa's Walk"
+description = "Grandpa Anchor wants to see the sea."
+world = &"crownhaven"
+start_lines = Array[ExtResource("3_2nteo")]([SubResource("Resource_00fry"), SubResource("Resource_2nteo")])
+waiting_lines = Array[ExtResource("3_2nteo")]([SubResource("Resource_m2mju")])
+thanks_lines = Array[ExtResource("3_2nteo")]([SubResource("Resource_5ett7")])
+objectives = Array[ExtResource("1_ub7tq")]([SubResource("Resource_ub7tq")])
+returns_to_giver = false
+studs = 3000

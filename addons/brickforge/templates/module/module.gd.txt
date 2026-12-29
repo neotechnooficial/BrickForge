@@ -1,0 +1,32 @@
+@tool
+extends BFModule
+## Counts defeated enemies. Replace this with your own idea.
+
+var _api: BFApi
+var _settings: <<class>>Settings
+
+
+func _register(api: BFApi) -> void:
+	_api = api
+	_settings = api.get_module_settings(self) as <<class>>Settings
+	# Saved with the game. The number is the version of the data.
+	api.save.register_section(&"<<id>>", 1, {"defeated": 0})
+	api.events.subscribe(&"character_defeated", _on_character_defeated)
+?editor 	# Every enemy gets this property in the Level Editor. Read it with character.get_meta(&"bonus").
+?editor 	api.objects.add_property(&"BFEnemySpawn", &"bonus", 1)
+?widget 	# Makes "<<id>>" available to bindings in the HUD Creator.
+?widget 	api.hud.register_source(&"<<id>>", func(_player: int) -> Variant: return get_count())
+?widget 	api.hud.register_widget_script(&"<<id>>.counter", preload("hud/<<file>>_widget.gd"))
+
+
+func get_count() -> int:
+	return int(_api.save.get_section(&"<<id>>").get("defeated", 0))
+
+
+func _on_character_defeated(event: BFEvent) -> void:
+	var character: BFCharacter = event.data[&"character"]
+	if character.team != &"enemy":
+		return
+	_api.save.get_section(&"<<id>>")["defeated"] = get_count() + 1
+	if get_count() % _settings.message_every == 0:
+		BFLog.info(manifest.id, "%d enemies defeated" % get_count())

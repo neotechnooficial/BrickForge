@@ -1,0 +1,10 @@
+{
+  "id": "core.combat",
+  "name": "Combat",
+  "version": "1.0.0",
+  "api_version": "^1.0",
+  "author": "BrickForge",
+  "description": "Hits, attacks, hearts and the death policy.",
+  "depends": ["core.abilities"],
+  "entry": "module.gd"
+}

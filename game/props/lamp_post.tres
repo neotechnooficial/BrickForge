@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="BFPropData" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_brick_set.gd" id="1_31ovo"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_emitter.gd" id="2_ckq43"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_group.gd" id="3_yi6v8"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_light.gd" id="4_nciue"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_data.gd" id="5_smhli"]
+
+[sub_resource type="Resource" id="Resource_31ovo"]
+script = ExtResource("1_31ovo")
+palette = PackedStringArray("3022", "3062b", "3003", "3688")
+part_index = PackedInt32Array(0, 1, 1, 1, 1, 0, 2, 3)
+colors = PackedInt32Array(0, 0, 0, 0, 0, 0, 46, 0)
+groups = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0)
+transforms = PackedFloat32Array(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.08, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.24, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.72, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.68, 0)
+clusters = PackedInt32Array()
+
+[sub_resource type="Resource" id="Resource_ckq43"]
+script = ExtResource("4_nciue")
+position = Vector3(0, 2.48, 0)
+color = Color(0.9607843, 0.8039216, 0.18431373, 1)
+pattern = "flicker"
+
+[resource]
+script = ExtResource("5_smhli")
+id = &"lamp_post"
+display_name = "Lamp Post"
+category = "Town"
+tags = PackedStringArray()
+bricks = SubResource("Resource_31ovo")
+lights = Array[ExtResource("4_nciue")]([SubResource("Resource_ckq43")])
+object_type = &"core.destructible"
+properties = Dictionary[StringName, Variant]({
+&"hits": 2,
+&"studs": 50
+})
+steps = PackedInt32Array()

@@ -1,0 +1,10 @@
+{
+  "id": "core.cinematics",
+  "name": "Cutscenes & Dialogue",
+  "version": "1.0.0",
+  "api_version": "^1.0",
+  "author": "BrickForge",
+  "description": "Cutscene timeline, camera shots and conversations.",
+  "depends": ["core.audio", "core.vfx", "core.characters", "core.logic", "core.hud"],
+  "entry": "module.gd"
+}

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BFEnemyDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_enemy_attack.gd" id="1_c3rhh"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="2_2ov3u"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="3_q1ls2"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="4_671bd"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="5_8t3ow"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="6_fp5fe"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/bf_enemy_def.gd" id="7_4d0jd"]
+
+[sub_resource type="Resource" id="Resource_c3rhh"]
+script = ExtResource("3_q1ls2")
+skin = Color(0.9372549, 0.9137255, 0.84705883, 1)
+torso = Color(0.9372549, 0.9137255, 0.84705883, 1)
+arms = Color(0.9372549, 0.9137255, 0.84705883, 1)
+hands = Color(0.9372549, 0.9137255, 0.84705883, 1)
+hips = Color(0.8117647, 0.78431374, 0.7058824, 1)
+legs = Color(0.9372549, 0.9137255, 0.84705883, 1)
+accent = Color(0.16470589, 0.17254902, 0.2, 1)
+short_legs = true
+face = "skull"
+torso_pattern = "bones"
+scale = 0.62
+
+[sub_resource type="Resource" id="Resource_2ov3u"]
+script = ExtResource("5_8t3ow")
+
+[sub_resource type="Resource" id="Resource_q1ls2"]
+script = ExtResource("4_671bd")
+id = &"rattle_runt"
+display_name = "Rattle Runt"
+appearance = SubResource("Resource_c3rhh")
+run_speed = 4.6
+height = 1.1
+radius = 0.25
+max_hearts = 1
+melee_reach = 0.9
+animation_style = &"core.spooky"
+voice_pitch = 1.8
+unlock = SubResource("Resource_2ov3u")
+
+[resource]
+script = ExtResource("7_4d0jd")
+id = &"rattle_runt"
+display_name = "Rattle Runt"
+group = "Rattlers"
+figure = SubResource("Resource_q1ls2")
+behavior = &"core.swarm"
+attack_pause = 1.4
+studs = 40
+heart_chance = 0.05

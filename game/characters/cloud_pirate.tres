@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="BFCharacterDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="1_1do8t"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_beam_ability.gd" id="2_x8udw"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_gadget_ability.gd" id="3_ioe2g"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_summon_ability.gd" id="4_o1nbk"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="5_s61n3"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="6_hx7k2"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="7_r8n2r"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="8_ja4pl"]
+
+[sub_resource type="Resource" id="Resource_1do8t"]
+script = ExtResource("2_x8udw")
+color = Color(1, 0.1882353, 0.1882353, 1)
+id = &"laser_cutter"
+display_name = "Laser cutter"
+grants_tags = Array[StringName]([&"laser"])
+activation = 1
+
+[sub_resource type="Resource" id="Resource_x8udw"]
+script = ExtResource("3_ioe2g")
+id = &"jet_pack_fly"
+display_name = "Jet pack (fly)"
+grants_tags = Array[StringName]([&"fly"])
+activation = 3
+
+[sub_resource type="Resource" id="Resource_ioe2g"]
+script = ExtResource("4_o1nbk")
+id = &"summon_vehicle"
+display_name = "Summon vehicle"
+grants_tags = Array[StringName]([&"summon_vehicle"])
+input_action = &"special_alt"
+cooldown = 3.0
+
+[sub_resource type="Resource" id="Resource_o1nbk"]
+script = ExtResource("5_s61n3")
+torso = Color(0.16862746, 0.35686275, 0.5411765, 1)
+arms = Color(0.16862746, 0.35686275, 0.5411765, 1)
+hips = Color(0.41960785, 0.2901961, 0.16862746, 1)
+legs = Color(0.9098039, 0.8862745, 0.8156863, 1)
+hair = Color(0.2901961, 0.2, 0.1254902, 1)
+accent = Color(0.9490196, 0.7176471, 0.019607844, 1)
+headgear_color = Color(0.2901961, 0.2, 0.1254902, 1)
+headgear = "2544"
+right_hand = "2530"
+wings = "machine"
+extra_color = Color(0.7882353, 0.5411765, 0.23921569, 1)
+face = "beard"
+torso_pattern = "jacket"
+
+[sub_resource type="Resource" id="Resource_s61n3"]
+script = ExtResource("7_r8n2r")
+kind = 1
+level = &"sky_docks"
+
+[resource]
+script = ExtResource("6_hx7k2")
+id = &"cloud_pirate"
+display_name = "Captain Gust"
+appearance = SubResource("Resource_o1nbk")
+tags = Array[StringName]([&"glide", &"access_villain"])
+abilities = Array[ExtResource("1_1do8t")]([SubResource("Resource_1do8t"), SubResource("Resource_x8udw"), SubResource("Resource_ioe2g")])
+melee_damage = 2
+unlock = SubResource("Resource_s61n3")

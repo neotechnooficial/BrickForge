@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="BFCharacterDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="1_pxtfx"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_beam_ability.gd" id="2_5anbk"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_projectile_ability.gd" id="3_eufg8"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="4_nrxvg"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="5_ax4mo"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="6_2555w"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="7_2ks7g"]
+
+[sub_resource type="Resource" id="Resource_pxtfx"]
+script = ExtResource("2_5anbk")
+color = Color(1, 0.9137255, 0.3529412, 1)
+id = &"lightning"
+display_name = "Lightning"
+grants_tags = Array[StringName]([&"electric"])
+activation = 1
+
+[sub_resource type="Resource" id="Resource_5anbk"]
+script = ExtResource("3_eufg8")
+damage = 2
+speed = 9.0
+gravity_scale = 1.0
+blast_radius = 2.2
+color = Color(0.1882353, 0.20392157, 0.23529412, 1)
+size = 0.2
+id = &"bomb"
+display_name = "Bomb"
+grants_tags = Array[StringName]([&"explosive"])
+input_action = &"special_alt"
+cooldown = 0.8
+
+[sub_resource type="Resource" id="Resource_eufg8"]
+script = ExtResource("4_nrxvg")
+torso = Color(0.16470589, 0.17254902, 0.2, 1)
+arms = Color(0.16470589, 0.17254902, 0.2, 1)
+hips = Color(0.22745098, 0.23921569, 0.27450982, 1)
+legs = Color(0.22745098, 0.23921569, 0.27450982, 1)
+accent = Color(0.8156863, 0.5411765, 0.16470589, 1)
+headgear_color = Color(0.16470589, 0.17254902, 0.2, 1)
+headgear = "3878"
+right_hand = "55295"
+item_color = Color(0.8156863, 0.5411765, 0.16470589, 1)
+cape = true
+extra_color = Color(0.35686275, 0.101960786, 0.41960785, 1)
+face = "moustache"
+torso_pattern = "gear"
+
+[sub_resource type="Resource" id="Resource_nrxvg"]
+script = ExtResource("6_2555w")
+kind = 3
+price = 60000
+
+[resource]
+script = ExtResource("5_ax4mo")
+id = &"tinker_baron"
+display_name = "Baron Cogsworth"
+group = "Villains"
+appearance = SubResource("Resource_eufg8")
+tags = Array[StringName]([&"access_villain", &"hack_terminal", &"stealth"])
+abilities = Array[ExtResource("1_pxtfx")]([SubResource("Resource_pxtfx"), SubResource("Resource_5anbk")])
+melee_damage = 2
+melee_style = &"core.hammer"
+victory = &"dance"
+voice_sound = &"voice_low"
+unlock = SubResource("Resource_nrxvg")

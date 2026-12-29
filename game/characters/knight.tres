@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="BFCharacterDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="1_moh5p"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="2_ylkje"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="3_8lpvd"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_print_layer.gd" id="3_pxeww"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_print_art.gd" id="4_gj2iq"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="4_pxeww"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="5_gj2iq"]
+
+[sub_resource type="Resource" id="Resource_8lpvd"]
+script = ExtResource("3_pxeww")
+size = Vector2(0.62, 0.9)
+fill = Color(0.23137255, 0.2901961, 0.5411765, 1)
+outline = Color(0.9490196, 0.7176471, 0.019607844, 1)
+outline_width = 0.03
+roundness = 0.2
+
+[sub_resource type="Resource" id="Resource_pxeww"]
+script = ExtResource("3_pxeww")
+shape = "star"
+position = Vector2(0.5, 0.42)
+size = Vector2(0.42, 0.42)
+fill = Color(0.9490196, 0.7176471, 0.019607844, 1)
+
+[sub_resource type="Resource" id="Resource_gj2iq"]
+script = ExtResource("4_gj2iq")
+layers = Array[ExtResource("3_pxeww")]([SubResource("Resource_8lpvd"), SubResource("Resource_pxeww")])
+
+[sub_resource type="Resource" id="Resource_e1hcq"]
+script = ExtResource("2_ylkje")
+torso = Color(0.6627451, 0.6901961, 0.72156864, 1)
+arms = Color(0.6627451, 0.6901961, 0.72156864, 1)
+hands = Color(0.6627451, 0.6901961, 0.72156864, 1)
+hips = Color(0.16470589, 0.17254902, 0.2, 1)
+legs = Color(0.23137255, 0.2901961, 0.5411765, 1)
+accent = Color(0.9490196, 0.7176471, 0.019607844, 1)
+headgear_color = Color(0.56078434, 0.59607846, 0.6392157, 1)
+headgear = "48493"
+right_hand = "3847"
+left_hand = "3846"
+cape = true
+extra_color = Color(0.7019608, 0.1254902, 0.16470589, 1)
+face = "moustache"
+torso_art = SubResource("Resource_gj2iq")
+
+[sub_resource type="Resource" id="Resource_wsw5m"]
+script = ExtResource("4_pxeww")
+
+[sub_resource type="Resource" id="Resource_agv0i"]
+script = ExtResource("3_pxeww")
+size = Vector2(0.62, 0.9)
+fill = Color(0.23137255, 0.2901961, 0.5411765, 1)
+outline = Color(0.9490196, 0.7176471, 0.019607844, 1)
+outline_width = 0.03
+roundness = 0.2
+
+[sub_resource type="Resource" id="Resource_chngl"]
+script = ExtResource("3_pxeww")
+shape = "star"
+position = Vector2(0.5, 0.42)
+size = Vector2(0.42, 0.42)
+fill = Color(0.9490196, 0.7176471, 0.019607844, 1)
+
+[sub_resource type="Resource" id="Resource_vs1it"]
+script = ExtResource("4_gj2iq")
+layers = Array[ExtResource("3_pxeww")]([SubResource("Resource_agv0i"), SubResource("Resource_chngl")])
+
+[sub_resource type="Resource" id="Resource_06tpv"]
+script = ExtResource("2_ylkje")
+torso = Color(0.41568628, 0.105882354, 0.47843137, 1)
+arms = Color(0.41568628, 0.105882354, 0.47843137, 1)
+hands = Color(0.6627451, 0.6901961, 0.72156864, 1)
+hips = Color(0.16470589, 0.17254902, 0.2, 1)
+legs = Color(0.95686275, 0.95686275, 0.95686275, 1)
+accent = Color(0.9490196, 0.7176471, 0.019607844, 1)
+headgear_color = Color(0.16470589, 0.17254902, 0.2, 1)
+headgear = "3878"
+right_hand = "3847"
+left_hand = "3846"
+cape = true
+extra_color = Color(0.7019608, 0.1254902, 0.16470589, 1)
+face = "moustache"
+torso_art = SubResource("Resource_vs1it")
+
+[sub_resource type="Resource" id="Resource_epsec"]
+script = ExtResource("5_gj2iq")
+id = &"royal_parade"
+display_name = "Royal Parade"
+appearance = SubResource("Resource_06tpv")
+
+[resource]
+script = ExtResource("3_8lpvd")
+id = &"knight"
+display_name = "Sir Clatter"
+appearance = SubResource("Resource_e1hcq")
+tags = Array[StringName]([&"access_hero"])
+variants = Array[ExtResource("5_gj2iq")]([SubResource("Resource_epsec")])
+melee_damage = 2
+can_block = true
+can_deflect = true
+fidgets = Array[StringName]([&"yawn", &"tap", &"wave"])
+voice_pitch = 0.85
+unlock = SubResource("Resource_wsw5m")

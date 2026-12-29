@@ -1,0 +1,224 @@
+[gd_resource type="Resource" script_class="BFCutscene" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.cinematics/bf_cutscene.gd" id="1_wu2dg"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.cinematics/bf_cutscene_track.gd" id="2_owi7h"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.cinematics/bf_cutscene_clip.gd" id="3_4jqho"]
+
+[sub_resource type="Resource" id="Resource_wu2dg"]
+script = ExtResource("3_4jqho")
+seconds = 4.5
+from = Vector3(0, 16, 32)
+to = Vector3(0, 7, 15)
+look_from = Vector3(0, 0, -10)
+
+[sub_resource type="Resource" id="Resource_owi7h"]
+script = ExtResource("3_4jqho")
+start = 4.5
+seconds = 4.0
+from = Vector3(3.6, 2.4, 9.6)
+to = Vector3(2.4, 2.2, 8.2)
+look_from = Vector3(1.4, 1.4, 5)
+look_to = Vector3(1.4, 1.4, 5)
+
+[sub_resource type="Resource" id="Resource_4jqho"]
+script = ExtResource("3_4jqho")
+start = 8.5
+seconds = 4.5
+from = Vector3(5, 3, 11)
+to = Vector3(3, 4, 12)
+look_from = Vector3(1.4, 3, 3.4)
+look_to = Vector3(1.4, 6, 0)
+
+[sub_resource type="Resource" id="Resource_mtjx4"]
+script = ExtResource("3_4jqho")
+start = 13.0
+seconds = 4.0
+from = Vector3(0, 2.2, 10.5)
+to = Vector3(0, 2, 9.6)
+look_from = Vector3(0, 1.2, 5)
+look_to = Vector3(0, 1.2, 5)
+
+[sub_resource type="Resource" id="Resource_4o2qi"]
+script = ExtResource("2_owi7h")
+clips = Array[ExtResource("3_4jqho")]([SubResource("Resource_wu2dg"), SubResource("Resource_owi7h"), SubResource("Resource_4jqho"), SubResource("Resource_mtjx4")])
+
+[sub_resource type="Resource" id="Resource_3fsdx"]
+script = ExtResource("3_4jqho")
+seconds = 13.0
+from = Vector3(1.4, 0.08, 4.4)
+to = Vector3(1.4, 0.08, 4.4)
+animation = &"wave"
+
+[sub_resource type="Resource" id="Resource_ub223"]
+script = ExtResource("3_4jqho")
+start = 13.0
+seconds = 4.0
+from = Vector3(1.4, 0.08, 4.4)
+to = Vector3(1.4, 0.08, 4.4)
+yaw = -70.0
+yaw_to = -70.0
+animation = &"talk"
+
+[sub_resource type="Resource" id="Resource_g23sc"]
+script = ExtResource("2_owi7h")
+kind = "actor"
+title = "Mayor"
+character = &"mayor"
+clips = Array[ExtResource("3_4jqho")]([SubResource("Resource_3fsdx"), SubResource("Resource_ub223")])
+
+[sub_resource type="Resource" id="Resource_2mvpj"]
+script = ExtResource("3_4jqho")
+seconds = 10.0
+from = Vector3(-1.4, 0.08, 6)
+to = Vector3(-1.4, 0.08, 6)
+yaw = 120.0
+yaw_to = 120.0
+
+[sub_resource type="Resource" id="Resource_1xsyn"]
+script = ExtResource("3_4jqho")
+start = 10.0
+seconds = 3.0
+from = Vector3(-1.4, 0.08, 6)
+to = Vector3(-1, 0.08, 5)
+animation = &"scratch"
+
+[sub_resource type="Resource" id="Resource_hskv2"]
+script = ExtResource("2_owi7h")
+kind = "actor"
+title = "Clatter"
+character = &"knight"
+clips = Array[ExtResource("3_4jqho")]([SubResource("Resource_2mvpj"), SubResource("Resource_1xsyn")])
+
+[sub_resource type="Resource" id="Resource_rdbta"]
+script = ExtResource("3_4jqho")
+seconds = 17.0
+from = Vector3(-2.6, 0.08, 5)
+to = Vector3(-2.6, 0.08, 5)
+yaw = 90.0
+yaw_to = 90.0
+
+[sub_resource type="Resource" id="Resource_h5smj"]
+script = ExtResource("2_owi7h")
+kind = "actor"
+title = "Tilda"
+character = &"inventor"
+clips = Array[ExtResource("3_4jqho")]([SubResource("Resource_rdbta")])
+
+[sub_resource type="Resource" id="Resource_i0u6y"]
+script = ExtResource("3_4jqho")
+seconds = 9.0
+from = Vector3(1.4, 2.6, 4.4)
+to = Vector3(1.4, 2.6, 4.4)
+yaw_to = 180.0
+
+[sub_resource type="Resource" id="Resource_05mvj"]
+script = ExtResource("3_4jqho")
+start = 9.0
+seconds = 1.6
+from = Vector3(1.4, 2.6, 4.4)
+to = Vector3(4, 26, -20)
+yaw_to = 180.0
+
+[sub_resource type="Resource" id="Resource_w7tiv"]
+script = ExtResource("2_owi7h")
+kind = "prop"
+title = "Crown"
+prop = "res://game/props/lost_crown.tres"
+clips = Array[ExtResource("3_4jqho")]([SubResource("Resource_i0u6y"), SubResource("Resource_05mvj")])
+
+[sub_resource type="Resource" id="Resource_ms2o2"]
+script = ExtResource("3_4jqho")
+start = 8.8
+seconds = 0.5
+from = Vector3(1.4, 2.4, 4.4)
+effect = "explosion"
+strength = 1.5
+
+[sub_resource type="Resource" id="Resource_xvn6f"]
+script = ExtResource("3_4jqho")
+start = 9.0
+seconds = 0.5
+from = Vector3(1.4, 2.4, 4.4)
+color = Color(0.9490196, 0.7176471, 0.019607844, 1)
+effect = "bricks"
+
+[sub_resource type="Resource" id="Resource_rpabf"]
+script = ExtResource("3_4jqho")
+start = 9.0
+seconds = 0.5
+effect = "shake"
+
+[sub_resource type="Resource" id="Resource_m1nkd"]
+script = ExtResource("2_owi7h")
+kind = "effect"
+title = "Effects"
+clips = Array[ExtResource("3_4jqho")]([SubResource("Resource_ms2o2"), SubResource("Resource_xvn6f"), SubResource("Resource_rpabf")])
+
+[sub_resource type="Resource" id="Resource_6k3ay"]
+script = ExtResource("3_4jqho")
+start = 8.8
+seconds = 1.0
+sound = &"explosion"
+
+[sub_resource type="Resource" id="Resource_y4a7w"]
+script = ExtResource("2_owi7h")
+kind = "sound"
+title = "Sounds"
+clips = Array[ExtResource("3_4jqho")]([SubResource("Resource_6k3ay")])
+
+[sub_resource type="Resource" id="Resource_i0jgk"]
+script = ExtResource("3_4jqho")
+start = 0.6
+seconds = 3.6
+text = "Once a year, Crownhaven shows its greatest treasure."
+
+[sub_resource type="Resource" id="Resource_whupl"]
+script = ExtResource("3_4jqho")
+start = 4.6
+seconds = 3.8
+text = "Behold! The crown of the first builder!"
+speaker = "Mayor Mortar"
+
+[sub_resource type="Resource" id="Resource_06i5c"]
+script = ExtResource("3_4jqho")
+start = 9.4
+seconds = 3.2
+text = "Three pieces! It flew away in three pieces!"
+speaker = "Mayor Mortar"
+
+[sub_resource type="Resource" id="Resource_4oe4m"]
+script = ExtResource("3_4jqho")
+start = 13.2
+seconds = 3.6
+text = "Heroes! Please bring our crown back!"
+speaker = "Mayor Mortar"
+
+[sub_resource type="Resource" id="Resource_wkvei"]
+script = ExtResource("2_owi7h")
+kind = "subtitle"
+title = "Text"
+clips = Array[ExtResource("3_4jqho")]([SubResource("Resource_i0jgk"), SubResource("Resource_whupl"), SubResource("Resource_06i5c"), SubResource("Resource_4oe4m")])
+
+[sub_resource type="Resource" id="Resource_nu3qh"]
+script = ExtResource("3_4jqho")
+seconds = 1.0
+cover_from = 1.0
+cover_to = 0.0
+
+[sub_resource type="Resource" id="Resource_pvolw"]
+script = ExtResource("3_4jqho")
+start = 16.2
+seconds = 0.8
+
+[sub_resource type="Resource" id="Resource_ad7lx"]
+script = ExtResource("2_owi7h")
+kind = "fade"
+title = "Fade"
+clips = Array[ExtResource("3_4jqho")]([SubResource("Resource_nu3qh"), SubResource("Resource_pvolw")])
+
+[resource]
+script = ExtResource("1_wu2dg")
+id = &"crown_breaks"
+display_name = "The Crown Breaks"
+tracks = Array[ExtResource("2_owi7h")]([SubResource("Resource_4o2qi"), SubResource("Resource_g23sc"), SubResource("Resource_hskv2"), SubResource("Resource_h5smj"), SubResource("Resource_w7tiv"), SubResource("Resource_m1nkd"), SubResource("Resource_y4a7w"), SubResource("Resource_wkvei"), SubResource("Resource_ad7lx")])
+stage_level = &"crownhaven"

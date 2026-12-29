@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BFLevelDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/api/bf_objective_data.gd" id="1_1foal"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.progression/bf_level_def.gd" id="2_4m4ba"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="3_3qj4k"]
+
+[sub_resource type="Resource" id="Resource_lfjhj"]
+script = ExtResource("3_3qj4k")
+kind = 6
+
+[resource]
+script = ExtResource("2_4m4ba")
+id = &"test_course"
+display_name = "Test Course"
+sections = PackedStringArray("res://addons/brickforge/runtime/test_course/section_a.tres")
+stud_target = 0
+minikit_total = 0
+unlock = SubResource("Resource_lfjhj")

@@ -1,0 +1,107 @@
+[gd_resource type="Resource" script_class="BFBossDefinition" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="1_ucu8t"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="2_5vntm"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="3_ddeb3"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="4_cb123"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="5_tp0d2"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.bosses/bf_boss_phase.gd" id="6_epclv"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_enemy_attack.gd" id="7_mveu1"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_slam_attack.gd" id="8_ls4nc"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_volley_attack.gd" id="9_kmtf7"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_melee_attack.gd" id="10_3rgbh"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.bosses/bf_arena_change.gd" id="11_y0umn"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_charge_attack.gd" id="12_30myh"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_hazard_attack.gd" id="13_6rfq6"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_jump_attack.gd" id="14_rj2mr"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.bosses/bf_boss_definition.gd" id="15_rrxr0"]
+
+[sub_resource type="Resource" id="Resource_pllsf"]
+script = ExtResource("2_5vntm")
+skin = Color(0.8156863, 0.5411765, 0.16470589, 1)
+torso = Color(0.22745098, 0.23921569, 0.27450982, 1)
+arms = Color(0.8156863, 0.5411765, 0.16470589, 1)
+hands = Color(0.16470589, 0.17254902, 0.2, 1)
+hips = Color(0.16470589, 0.17254902, 0.2, 1)
+legs = Color(0.6627451, 0.6901961, 0.72156864, 1)
+accent = Color(0.9490196, 0.7176471, 0.019607844, 1)
+headgear_color = Color(0.9490196, 0.7176471, 0.019607844, 1)
+headgear = "39262"
+cape = true
+extra_color = Color(0.35686275, 0.101960786, 0.41960785, 1)
+face = "robot"
+torso_pattern = "gear"
+
+[sub_resource type="Resource" id="Resource_n6roc"]
+script = ExtResource("4_cb123")
+
+[sub_resource type="Resource" id="Resource_b5d7r"]
+script = ExtResource("3_ddeb3")
+id = &"clockwork_king"
+body_type = &"core.big_fig"
+appearance = SubResource("Resource_pllsf")
+run_speed = 4.0
+height = 3.2
+radius = 0.8
+melee_damage = 2
+melee_style = &"core.fists"
+melee_reach = 2.2
+animation_style = &"core.robot"
+voice_sound = &"voice_robot"
+footstep_sound = &"step_metal"
+unlock = SubResource("Resource_n6roc")
+
+[sub_resource type="Resource" id="Resource_xh260"]
+script = ExtResource("8_ls4nc")
+rest_seconds = 2.0
+
+[sub_resource type="Resource" id="Resource_eu5yx"]
+script = ExtResource("9_kmtf7")
+color = Color(0.9490196, 0.7176471, 0.019607844, 1)
+
+[sub_resource type="Resource" id="Resource_8i36x"]
+script = ExtResource("10_3rgbh")
+blows = 2
+
+[sub_resource type="Resource" id="Resource_dbq1p"]
+script = ExtResource("6_epclv")
+display_name = "The Gears"
+attacks = Array[ExtResource("7_mveu1")]([SubResource("Resource_xh260"), SubResource("Resource_eu5yx"), SubResource("Resource_8i36x")])
+pause = 1.8
+weak_points = PackedVector3Array()
+lines = PackedStringArray("You cannot stop my gears!")
+
+[sub_resource type="Resource" id="Resource_psa3f"]
+script = ExtResource("12_30myh")
+rest_seconds = 2.5
+
+[sub_resource type="Resource" id="Resource_402lo"]
+script = ExtResource("13_6rfq6")
+
+[sub_resource type="Resource" id="Resource_a82tr"]
+script = ExtResource("14_rj2mr")
+
+[sub_resource type="Resource" id="Resource_8upky"]
+script = ExtResource("6_epclv")
+display_name = "The Cannon"
+trigger = 3
+trigger_name = "clockwork_gears_stopped"
+attacks = Array[ExtResource("7_mveu1")]([SubResource("Resource_psa3f"), SubResource("Resource_402lo"), SubResource("Resource_a82tr")])
+pause = 1.6
+speed_factor = 1.15
+vulnerable = 3
+weak_points = PackedVector3Array()
+lines = PackedStringArray("Who needs gears? I have muscles made of iron!")
+
+[resource]
+script = ExtResource("15_rrxr0")
+id = &"clockwork_king"
+display_name = "The Clockwork King"
+figure = SubResource("Resource_b5d7r")
+health = 44
+phases = Array[ExtResource("6_epclv")]([SubResource("Resource_dbq1p"), SubResource("Resource_8upky")])
+behavior = &"example.clockwork_boss"
+intro_line = "Tick! Tock! The crown is mine, and so is the time!"
+defeat_line = "My spring… it is… unwound…"
+finisher = &"core.quick_time"
+studs = 20000

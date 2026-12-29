@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="BFVehicleDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_brick_set.gd" id="1_8jpcg"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_emitter.gd" id="2_pqvuh"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_group.gd" id="3_c8itt"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_light.gd" id="4_d5fkd"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_data.gd" id="5_iy4kj"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.vehicles/bf_vehicle_def.gd" id="6_ipq70"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="7_xa0ku"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.vehicles/bf_vehicle_weapon.gd" id="8_gup4p"]
+
+[sub_resource type="Resource" id="Resource_8jpcg"]
+script = ExtResource("1_8jpcg")
+palette = PackedStringArray("2479", "3941", "3795", "3003", "3022", "3823", "3001", "3039", "3034", "3020", "3479", "3062b", "6141")
+part_index = PackedInt32Array(0, 1, 2, 2, 3, 3, 4, 5, 3, 6, 7, 8, 8, 8, 8, 8, 9, 9, 10, 11, 11, 12, 12)
+colors = PackedInt32Array(14, 72, 1, 1, 1, 1, 0, 40, 1, 1, 15, 15, 15, 14, 14, 14, 15, 15, 1, 80, 80, 36, 34)
+groups = PackedInt32Array(1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+transforms = PackedFloat32Array(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.72, 2.64, 1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.72, 2.4, -4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.48, 1.2, -4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.48, -1.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 1.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0.396, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.92, 1.4, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, -0.4, -4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.96, -1.6, -1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 1.4399999, -0.4, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.64, 1.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.64, 1.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.48, 0.4, 1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.48, 0.4, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 1.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.64, -2, 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.64, -2, -1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 1.92, -1.6, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.48, 1.4, 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.48, 1.4, 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.8, 1.4, 1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.8, 1.4)
+clusters = PackedInt32Array()
+
+[sub_resource type="Resource" id="Resource_pqvuh"]
+script = ExtResource("3_c8itt")
+name = &"propeller_1"
+motion = "spin"
+pivot = Vector3(0, 0.7200001, 2.4)
+axis = Vector3(0, 0, 1)
+amount = 0.0
+
+[sub_resource type="Resource" id="Resource_c8itt"]
+script = ExtResource("5_iy4kj")
+tags = PackedStringArray()
+bricks = SubResource("Resource_8jpcg")
+groups = Array[ExtResource("3_c8itt")]([SubResource("Resource_pqvuh")])
+sockets = Dictionary[StringName, Transform3D]({
+&"muzzle_1": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.24, 1.5999999),
+&"muzzle_2": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.24, 1.5999999),
+&"seat": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0.396)
+})
+steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Resource_d5fkd"]
+script = ExtResource("7_xa0ku")
+kind = 3
+price = 35000
+
+[sub_resource type="Resource" id="Resource_iy4kj"]
+script = ExtResource("8_gup4p")
+display_name = "Blaster"
+muzzles = Array[StringName]([&"muzzle_1", &"muzzle_2"])
+
+[sub_resource type="Resource" id="Resource_ipq70"]
+script = ExtResource("8_gup4p")
+display_name = "Missiles"
+tags = Array[StringName]([&"explosive"])
+damage = 4
+cooldown = 1.0
+speed = 20.0
+blast_radius = 2.5
+is_homing = true
+color = Color(1, 0.6901961, 0.2509804, 1)
+size = 0.22
+muzzles = Array[StringName]([&"muzzle_1", &"muzzle_2"])
+
+[resource]
+script = ExtResource("6_ipq70")
+id = &"skyhopper"
+display_name = "Skyhopper"
+group = "Planes"
+type = &"core.air"
+model = SubResource("Resource_c8itt")
+max_speed = 18.0
+acceleration = 14.0
+turn_speed = 120.0
+grip = 0.6
+grants_tags = Array[StringName]([&"fly"])
+weapons = Array[ExtResource("8_gup4p")]([SubResource("Resource_iy4kj"), SubResource("Resource_ipq70")])
+camera_distance = 10.0
+alternate = &"rattle_racer"
+unlock = SubResource("Resource_d5fkd")

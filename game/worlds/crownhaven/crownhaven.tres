@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BFWorldDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/api/bf_objective_data.gd" id="1_ntrf6"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.world/bf_world_def.gd" id="2_dth2d"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="3_pcgqc"]
+
+[sub_resource type="Resource" id="Resource_ntrf6"]
+script = ExtResource("3_pcgqc")
+
+[resource]
+script = ExtResource("2_dth2d")
+is_open_world = true
+view_distance = 70.0
+day_minutes = 14.0
+map_color = Color(0.37254903, 0.68235296, 0.35686275, 1)
+id = &"crownhaven"
+display_name = "Crownhaven"
+description = "A little town by the sea that lost its crown."
+sections = PackedStringArray("res://game/worlds/crownhaven/section_a.tres")
+story_cast = Array[StringName]([&"knight", &"inventor"])
+has_free_play = false
+stud_target = 0
+minikit_total = 0
+collectible_totals = Dictionary[StringName, int]({
+&"core.gold_brick": 3
+})
+unlock = SubResource("Resource_ntrf6")
+intro = &"crown_breaks"

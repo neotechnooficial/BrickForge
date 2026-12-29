@@ -1,0 +1,205 @@
+[gd_resource type="Resource" script_class="BFHudLayout" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/hud/bf_hud_layout.gd" id="1_xfwlr"]
+[ext_resource type="Script" path="res://addons/brickforge/hud/bf_widget_data.gd" id="2_ui6n5"]
+[ext_resource type="Script" path="res://addons/brickforge/hud/bf_widget_animation.gd" id="3_38rbb"]
+
+[sub_resource type="Resource" id="Resource_xfwlr"]
+script = ExtResource("2_ui6n5")
+name = "Race"
+anchor = 1
+offset = Vector2(0, 112)
+size = Vector2(560, 40)
+properties = Dictionary[StringName, Variant]({
+&"align": "center",
+&"font_size": 28,
+&"text": "{race.gate} / {race.gates}    {race.left|time}"
+})
+visible_if = "race.active"
+
+[sub_resource type="Resource" id="Resource_ui6n5"]
+script = ExtResource("2_ui6n5")
+name = "Arena"
+anchor = 1
+offset = Vector2(0, 76)
+size = Vector2(560, 40)
+properties = Dictionary[StringName, Variant]({
+&"align": "center",
+&"font_size": 28,
+&"text": "{arena.score_1}  :  {arena.score_2}    {arena.time|time}"
+})
+visible_if = "arena.active"
+
+[sub_resource type="Resource" id="Resource_38rbb"]
+script = ExtResource("3_38rbb")
+seconds = 0.25
+keys = Array[Dictionary]([{
+"t": 0.0
+}, {
+"scale": Vector2(1.3, 1.3),
+"t": 0.35
+}, {
+"t": 1.0
+}])
+
+[sub_resource type="Resource" id="Resource_u30ub"]
+script = ExtResource("2_ui6n5")
+type = &"core.portrait"
+name = "Portrait"
+offset = Vector2(16, 14)
+size = Vector2(72, 72)
+bindings = Dictionary[StringName, String]({
+&"hair": "player.hair",
+&"picture": "player.portrait",
+&"skin": "player.skin",
+&"value": "player.id"
+})
+animations = Array[ExtResource("3_38rbb")]([SubResource("Resource_38rbb")])
+
+[sub_resource type="Resource" id="Resource_5jser"]
+script = ExtResource("3_38rbb")
+state = "decrease"
+seconds = 0.25
+keys = Array[Dictionary]([{
+"t": 0.0
+}, {
+"scale": Vector2(1.25, 1.25),
+"t": 0.35
+}, {
+"t": 1.0
+}])
+
+[sub_resource type="Resource" id="Resource_swiwg"]
+script = ExtResource("2_ui6n5")
+type = &"core.hearts"
+name = "Hearts"
+offset = Vector2(98, 18)
+size = Vector2(160, 28)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.43529412, 0.7058824, 1, 1),
+&"shape": "shield"
+})
+bindings = Dictionary[StringName, String]({
+&"maximum": "player.max_health",
+&"value": "player.health"
+})
+animations = Array[ExtResource("3_38rbb")]([SubResource("Resource_5jser")])
+
+[sub_resource type="Resource" id="Resource_7g70m"]
+script = ExtResource("3_38rbb")
+state = "increase"
+seconds = 0.12
+keys = Array[Dictionary]([{
+"t": 0.0
+}, {
+"scale": Vector2(1.06, 1.06),
+"t": 0.35
+}, {
+"t": 1.0
+}])
+
+[sub_resource type="Resource" id="Resource_co4jp"]
+script = ExtResource("2_ui6n5")
+type = &"core.stud_counter"
+name = "Studs"
+offset = Vector2(98, 52)
+size = Vector2(200, 34)
+bindings = Dictionary[StringName, String]({
+&"value": "game.studs"
+})
+animations = Array[ExtResource("3_38rbb")]([SubResource("Resource_7g70m")])
+
+[sub_resource type="Resource" id="Resource_imgpr"]
+script = ExtResource("2_ui6n5")
+name = "Objective"
+anchor = 1
+offset = Vector2(0, 38)
+size = Vector2(560, 44)
+properties = Dictionary[StringName, Variant]({
+&"align": "center",
+&"font_size": 18,
+&"text": "{level.objective}"
+})
+
+[sub_resource type="Resource" id="Resource_jxt3f"]
+script = ExtResource("2_ui6n5")
+type = &"core.message"
+name = "Message"
+anchor = 7
+offset = Vector2(0, 142)
+size = Vector2(760, 80)
+
+[sub_resource type="Resource" id="Resource_383bj"]
+script = ExtResource("2_ui6n5")
+name = "Boss Name"
+anchor = 7
+offset = Vector2(0, 40)
+size = Vector2(520, 28)
+properties = Dictionary[StringName, Variant]({
+&"align": "center",
+&"font_size": 20,
+&"text": "{boss.name}"
+})
+visible_if = "boss.active"
+
+[sub_resource type="Resource" id="Resource_5a34v"]
+script = ExtResource("3_38rbb")
+state = "decrease"
+seconds = 0.15
+keys = Array[Dictionary]([{
+"t": 0.0
+}, {
+"scale": Vector2(1.05, 1.05),
+"t": 0.35
+}, {
+"t": 1.0
+}])
+
+[sub_resource type="Resource" id="Resource_d81gs"]
+script = ExtResource("2_ui6n5")
+type = &"core.bar"
+name = "Boss Health"
+anchor = 7
+offset = Vector2(0, 16)
+size = Vector2(520, 22)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.9098039, 0.20392157, 0.2901961, 1)
+})
+bindings = Dictionary[StringName, String]({
+&"pips": "boss.pips",
+&"value": "boss.share"
+})
+visible_if = "boss.active"
+animations = Array[ExtResource("3_38rbb")]([SubResource("Resource_5a34v")])
+
+[sub_resource type="Resource" id="Resource_uu1x5"]
+script = ExtResource("2_ui6n5")
+type = &"core.subtitle"
+name = "Subtitle"
+anchor = 7
+offset = Vector2(0, 74)
+size = Vector2(820, 64)
+
+[sub_resource type="Resource" id="Resource_q7hq1"]
+script = ExtResource("2_ui6n5")
+name = "Gold Bricks"
+offset = Vector2(98, 88)
+size = Vector2(260, 28)
+properties = Dictionary[StringName, Variant]({
+&"font_size": 18,
+&"text": "{collectibles[core.gold_brick].plural}: {game.gold_bricks}"
+})
+
+[sub_resource type="Resource" id="Resource_85wuk"]
+script = ExtResource("2_ui6n5")
+type = &"core.minimap"
+name = "Map"
+anchor = 2
+size = Vector2(150, 150)
+
+[resource]
+script = ExtResource("1_xfwlr")
+id = &"hud_hub"
+display_name = "Hub"
+context = &"hub"
+widgets = Array[ExtResource("2_ui6n5")]([SubResource("Resource_xfwlr"), SubResource("Resource_ui6n5"), SubResource("Resource_u30ub"), SubResource("Resource_swiwg"), SubResource("Resource_co4jp"), SubResource("Resource_imgpr"), SubResource("Resource_jxt3f"), SubResource("Resource_383bj"), SubResource("Resource_d81gs"), SubResource("Resource_uu1x5"), SubResource("Resource_q7hq1"), SubResource("Resource_85wuk")])

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BFEnemyDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_enemy_attack.gd" id="1_fw557"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="2_s5jew"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="3_hagyd"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="4_8wnsh"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="5_8tijp"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="6_a4c7c"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/bf_enemy_def.gd" id="7_10vhs"]
+
+[sub_resource type="Resource" id="Resource_fw557"]
+script = ExtResource("3_hagyd")
+skin = Color(0.6627451, 0.6901961, 0.72156864, 1)
+torso = Color(0.16470589, 0.17254902, 0.2, 1)
+arms = Color(0.6627451, 0.6901961, 0.72156864, 1)
+hands = Color(0.16470589, 0.17254902, 0.2, 1)
+hips = Color(0.16470589, 0.17254902, 0.2, 1)
+legs = Color(0.6627451, 0.6901961, 0.72156864, 1)
+accent = Color(0.9490196, 0.7176471, 0.019607844, 1)
+right_hand = "4006"
+short_legs = true
+face = "robot"
+torso_pattern = "gear"
+
+[sub_resource type="Resource" id="Resource_s5jew"]
+script = ExtResource("5_8tijp")
+
+[sub_resource type="Resource" id="Resource_hagyd"]
+script = ExtResource("4_8wnsh")
+id = &"gear_turret"
+display_name = "Gear Turret"
+appearance = SubResource("Resource_fw557")
+max_hearts = 3
+immunities = Array[StringName]([&"toxic"])
+weaknesses = Array[StringName]([&"electric"])
+animation_style = &"core.robot"
+voice_sound = &"voice_robot"
+footstep_sound = &"step_metal"
+unlock = SubResource("Resource_s5jew")
+
+[resource]
+script = ExtResource("7_10vhs")
+id = &"gear_turret"
+display_name = "Gear Turret"
+group = "Machines"
+figure = SubResource("Resource_hagyd")
+behavior = &"core.turret"
+sight = 13.0
+knockback = 0.0
+can_be_carried = false
+studs = 300

@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="BFScreenData" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/hud/bf_screen_data.gd" id="1_wa65q"]
+[ext_resource type="Script" path="res://addons/brickforge/hud/bf_widget_data.gd" id="2_pkoyv"]
+[ext_resource type="Script" path="res://addons/brickforge/hud/bf_widget_animation.gd" id="3_82dcn"]
+
+[sub_resource type="Resource" id="Resource_wa65q"]
+script = ExtResource("2_pkoyv")
+name = "Heading"
+anchor = 1
+offset = Vector2(0, 70)
+size = Vector2(900, 96)
+properties = Dictionary[StringName, Variant]({
+&"align": "center",
+&"color": Color(1, 0.7882353, 0.23529412, 1),
+&"font_size": 72,
+&"text": "Brick Heroes"
+})
+
+[sub_resource type="Resource" id="Resource_pkoyv"]
+script = ExtResource("2_pkoyv")
+type = &"core.button"
+name = "Play"
+anchor = 1
+offset = Vector2(0, 290)
+size = Vector2(320, 54)
+properties = Dictionary[StringName, Variant]({
+&"action": "goto:save_select",
+&"text": "Play"
+})
+
+[sub_resource type="Resource" id="Resource_82dcn"]
+script = ExtResource("2_pkoyv")
+type = &"core.button"
+name = "Options"
+anchor = 1
+offset = Vector2(0, 354)
+size = Vector2(320, 54)
+properties = Dictionary[StringName, Variant]({
+&"action": "goto:options",
+&"text": "Options"
+})
+
+[sub_resource type="Resource" id="Resource_dfhuc"]
+script = ExtResource("2_pkoyv")
+type = &"core.button"
+name = "Credits"
+anchor = 1
+offset = Vector2(0, 418)
+size = Vector2(320, 54)
+properties = Dictionary[StringName, Variant]({
+&"action": "goto:credits",
+&"text": "Credits"
+})
+
+[sub_resource type="Resource" id="Resource_sbcv2"]
+script = ExtResource("2_pkoyv")
+type = &"core.button"
+name = "Quit"
+anchor = 1
+offset = Vector2(0, 482)
+size = Vector2(320, 54)
+properties = Dictionary[StringName, Variant]({
+&"action": "quit",
+&"text": "Quit"
+})
+
+[sub_resource type="Resource" id="Resource_qkkjf"]
+script = ExtResource("2_pkoyv")
+name = "Subtitle"
+anchor = 1
+offset = Vector2(0, 160)
+size = Vector2(900, 54.4)
+properties = Dictionary[StringName, Variant]({
+&"align": "center",
+&"font_size": 34,
+&"text": "The Lost Crown"
+})
+
+[resource]
+script = ExtResource("1_wa65q")
+id = &"title"
+display_name = "Title"
+widgets = Array[ExtResource("2_pkoyv")]([SubResource("Resource_wa65q"), SubResource("Resource_pkoyv"), SubResource("Resource_82dcn"), SubResource("Resource_dfhuc"), SubResource("Resource_sbcv2"), SubResource("Resource_qkkjf")])
+background = Color(0.1, 0.04, 0.16, 0.2)
+transition = "bricks"
+back_action = ""
+first_focus = "Play"
+background_level = &"ruins_of_rattlebrick"

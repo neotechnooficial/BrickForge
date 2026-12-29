@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="BFVehicleDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_brick_set.gd" id="1_0yayn"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_emitter.gd" id="2_4s73r"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_group.gd" id="3_5dkr8"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_light.gd" id="4_a2lyy"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_data.gd" id="5_hmp2v"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.vehicles/bf_vehicle_def.gd" id="6_hwapd"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="7_gb042"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.vehicles/bf_vehicle_weapon.gd" id="8_r0kuw"]
+
+[sub_resource type="Resource" id="Resource_0yayn"]
+script = ExtResource("1_0yayn")
+palette = PackedStringArray("3035", "3001", "3022", "3037", "3020", "3823", "3034", "3942c", "3479", "4589")
+part_index = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 6, 4, 4, 7, 7, 8, 8, 9, 9)
+colors = PackedInt32Array(15, 15, 0, 15, 15, 40, 5, 5, 85, 85, 72, 72, 5, 5, 46, 46)
+groups = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+transforms = PackedFloat32Array(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.48, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, -1.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, -0.4, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 1.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4399999, 0.56, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.64, -1.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.64, -1.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.48, -0.4, 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.48, -0.4, 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.6, -1.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 1.6, -1.2, -1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.4, 1.92, -1.2, -1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.4, 1.92, -1.2, 1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.4, 0.56, -1.76, 1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.4, 0.56, -1.76)
+clusters = PackedInt32Array()
+
+[sub_resource type="Resource" id="Resource_4s73r"]
+script = ExtResource("5_hmp2v")
+tags = PackedStringArray()
+bricks = SubResource("Resource_0yayn")
+sockets = Dictionary[StringName, Transform3D]({
+&"exhaust": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, -1.52),
+&"muzzle_1": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.12, -0.8000001),
+&"muzzle_2": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 1.12, -0.8000001),
+&"seat": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, -0.39999998)
+})
+steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Resource_5dkr8"]
+script = ExtResource("7_gb042")
+kind = 5
+amount = 10
+
+[sub_resource type="Resource" id="Resource_a2lyy"]
+script = ExtResource("8_r0kuw")
+display_name = "Laser"
+tags = Array[StringName]([&"laser"])
+damage = 1
+cooldown = 0.15
+speed = 60.0
+color = Color(1, 0.1882353, 0.1882353, 1)
+muzzles = Array[StringName]([&"muzzle_1", &"muzzle_2"])
+
+[sub_resource type="Resource" id="Resource_hmp2v"]
+script = ExtResource("8_r0kuw")
+display_name = "Missiles"
+tags = Array[StringName]([&"explosive"])
+damage = 4
+cooldown = 1.0
+speed = 20.0
+blast_radius = 2.5
+is_homing = true
+color = Color(1, 0.6901961, 0.2509804, 1)
+size = 0.22
+muzzles = Array[StringName]([&"muzzle_1", &"muzzle_2"])
+
+[resource]
+script = ExtResource("6_hwapd")
+id = &"comet"
+display_name = "Little Comet"
+group = "Spaceships"
+type = &"core.space"
+model = SubResource("Resource_4s73r")
+max_speed = 22.0
+acceleration = 20.0
+turn_speed = 140.0
+grip = 0.35
+grants_tags = Array[StringName]([&"fly"])
+weapons = Array[ExtResource("8_r0kuw")]([SubResource("Resource_a2lyy"), SubResource("Resource_hmp2v")])
+camera_distance = 10.0
+unlock = SubResource("Resource_5dkr8")

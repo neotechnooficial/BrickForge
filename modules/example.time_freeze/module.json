@@ -1,0 +1,11 @@
+{
+  "id": "example.time_freeze",
+  "name": "Time Freeze",
+  "version": "1.0.0",
+  "api_version": "^1.0",
+  "author": "BrickForge",
+  "description": "A new power that stops enemies, platforms and clockwork around the character.",
+  "depends": ["core.abilities", "core.characters", "core.interactables"],
+  "conflicts": [],
+  "entry": "module.gd"
+}

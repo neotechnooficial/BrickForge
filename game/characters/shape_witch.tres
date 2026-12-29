@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="BFCharacterDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="1_m5nvl"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_blast_ability.gd" id="2_eh8yy"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_shapeshift_ability.gd" id="3_3rfbn"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="4_3f27x"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="5_x7wro"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="6_kp3f1"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="7_oyubf"]
+
+[sub_resource type="Resource" id="Resource_m5nvl"]
+script = ExtResource("2_eh8yy")
+color = Color(0.7529412, 0.42352942, 1, 1)
+animation = &"cast"
+id = &"magic_burst"
+display_name = "Magic burst"
+grants_tags = Array[StringName]([&"magic"])
+cooldown = 1.0
+
+[sub_resource type="Resource" id="Resource_eh8yy"]
+script = ExtResource("3_3rfbn")
+target = &"robot"
+id = &"shapeshift"
+display_name = "Shapeshift"
+grants_tags = Array[StringName]([&"shapeshift"])
+input_action = &"special_alt"
+
+[sub_resource type="Resource" id="Resource_3rfbn"]
+script = ExtResource("4_3f27x")
+skin = Color(0.6039216, 0.76862746, 0.41960785, 1)
+torso = Color(0.22745098, 0.13725491, 0.32156864, 1)
+arms = Color(0.22745098, 0.13725491, 0.32156864, 1)
+hands = Color(0.6039216, 0.76862746, 0.41960785, 1)
+hips = Color(0.16470589, 0.17254902, 0.2, 1)
+legs = Color(0.16470589, 0.17254902, 0.2, 1)
+hair = Color(0.16470589, 0.17254902, 0.2, 1)
+accent = Color(0.6039216, 0.76862746, 0.41960785, 1)
+headgear_color = Color(0.16470589, 0.17254902, 0.2, 1)
+headgear = "2338"
+face = "lips"
+torso_pattern = "robe"
+
+[sub_resource type="Resource" id="Resource_3f27x"]
+script = ExtResource("6_kp3f1")
+kind = 3
+price = 50000
+
+[resource]
+script = ExtResource("5_x7wro")
+id = &"shape_witch"
+display_name = "Madame Morph"
+group = "Villains"
+appearance = SubResource("Resource_3rfbn")
+tags = Array[StringName]([&"access_villain", &"magic", &"telekinesis"])
+abilities = Array[ExtResource("1_m5nvl")]([SubResource("Resource_m5nvl"), SubResource("Resource_eh8yy")])
+animation_style = &"core.sneaky"
+unlock = SubResource("Resource_3f27x")

@@ -1,0 +1,11 @@
+{
+	"id": "core.logic",
+	"name": "Logic Graph Nodes",
+	"version": "1.0.0",
+	"api_version": "^1.0",
+	"author": "BrickForge",
+	"description": "Built-in events, conditions, actions and flow nodes.",
+	"depends": ["core.characters", "core.audio", "core.collectibles", "core.progression", "core.minigames", "core.hud"],
+	"conflicts": [],
+	"entry": "module.gd"
+}

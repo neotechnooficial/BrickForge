@@ -1,0 +1,10 @@
+{
+  "id": "core.vehicles",
+  "name": "Vehicles",
+  "version": "1.0.0",
+  "api_version": "^1.0",
+  "author": "BrickForge",
+  "description": "Cars, planes, spaceships, boats and mounts.",
+  "depends": ["core.interactables", "core.progression", "core.combat"],
+  "entry": "module.gd"
+}

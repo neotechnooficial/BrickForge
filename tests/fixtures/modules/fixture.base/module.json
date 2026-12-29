@@ -1,0 +1,8 @@
+{
+  "id": "fixture.base",
+  "name": "fixture.base",
+  "version": "1.0.0",
+  "api_version": "^1.0",
+  "depends": [],
+  "entry": "module.gd"
+}

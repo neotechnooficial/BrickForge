@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BFLevelDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/api/bf_objective_data.gd" id="1_yr86i"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.progression/bf_level_def.gd" id="2_afpgx"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="3_5c18i"]
+
+[sub_resource type="Resource" id="Resource_yr86i"]
+script = ExtResource("3_5c18i")
+
+[resource]
+script = ExtResource("2_afpgx")
+id = &"ruins_of_rattlebrick"
+display_name = "Ruins of Rattlebrick"
+description = "Sir Clatter and Tilda search the old ruins for the first piece of the Lost Crown."
+sections = PackedStringArray("res://game/levels/ruins_of_rattlebrick/section_a.tres", "res://game/levels/ruins_of_rattlebrick/section_b.tres", "res://game/levels/ruins_of_rattlebrick/section_c.tres")
+story_cast = Array[StringName]([&"knight", &"inventor"])
+stud_target = 9000
+collectible_totals = Dictionary[StringName, int]({
+&"core.minikit": 10,
+&"core.red_brick": 1,
+&"core.token": 1
+})
+unlock = SubResource("Resource_yr86i")

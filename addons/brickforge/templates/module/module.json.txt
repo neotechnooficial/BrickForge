@@ -1,0 +1,13 @@
+{
+  "id": "<<id>>",
+  "name": "<<name>>",
+  "version": "1.0.0",
+  "api_version": "^1.0",
+  "author": "<<author>>",
+  "description": "Describe in one sentence what your module does.",
+  "depends": ["core.characters", "core.combat"],
+  "conflicts": [],
+  "entry": "module.gd",
+?editor   "editor_entry": "editor/editor_ext.gd",
+  "settings_schema": "data/settings.tres"
+}

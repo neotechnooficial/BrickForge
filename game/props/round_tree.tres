@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BFPropData" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_brick_set.gd" id="1_04dir"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_emitter.gd" id="2_ui3eh"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_group.gd" id="3_806wd"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_light.gd" id="4_qmjpy"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_data.gd" id="5_5qgt0"]
+
+[sub_resource type="Resource" id="Resource_04dir"]
+script = ExtResource("1_04dir")
+palette = PackedStringArray("4032a", "3470")
+part_index = PackedInt32Array(0, 1)
+colors = PackedInt32Array(288, 2)
+groups = PackedInt32Array(0, 0)
+transforms = PackedFloat32Array(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+clusters = PackedInt32Array()
+
+[resource]
+script = ExtResource("5_5qgt0")
+id = &"round_tree"
+display_name = "Round Tree"
+category = "Nature"
+tags = PackedStringArray()
+bricks = SubResource("Resource_04dir")
+object_type = &"core.destructible"
+properties = Dictionary[StringName, Variant]({
+&"hits": 2,
+&"studs": 40
+})
+steps = PackedInt32Array()

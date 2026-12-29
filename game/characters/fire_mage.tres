@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="BFCharacterDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="1_x0lai"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_projectile_ability.gd" id="2_fis5b"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_beam_ability.gd" id="3_o10si"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="4_f4gqo"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="5_4l2ne"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="6_1wcq7"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="7_102he"]
+
+[sub_resource type="Resource" id="Resource_x0lai"]
+script = ExtResource("2_fis5b")
+color = Color(1, 0.5411765, 0.1254902, 1)
+size = 0.22
+id = &"fire_ball"
+display_name = "Fire ball"
+grants_tags = Array[StringName]([&"heat"])
+cooldown = 0.35
+
+[sub_resource type="Resource" id="Resource_fis5b"]
+script = ExtResource("3_o10si")
+color = Color(1, 0.47843137, 0.101960786, 1)
+id = &"heat_beam"
+display_name = "Heat beam"
+grants_tags = Array[StringName]([&"heat"])
+input_action = &"special_alt"
+activation = 1
+
+[sub_resource type="Resource" id="Resource_o10si"]
+script = ExtResource("4_f4gqo")
+torso = Color(0.8509804, 0.28235295, 0.10980392, 1)
+arms = Color(0.7019608, 0.1254902, 0.16470589, 1)
+hips = Color(0.16470589, 0.17254902, 0.2, 1)
+legs = Color(0.16470589, 0.17254902, 0.2, 1)
+hair = Color(1, 0.47843137, 0.101960786, 1)
+accent = Color(0.9490196, 0.7176471, 0.019607844, 1)
+headgear = "98385"
+cape = true
+extra_color = Color(1, 0.6039216, 0.1882353, 1)
+face = "lips"
+torso_pattern = "belt"
+
+[sub_resource type="Resource" id="Resource_f4gqo"]
+script = ExtResource("6_1wcq7")
+kind = 2
+price = 30000
+
+[sub_resource type="Resource" id="Resource_4l2ne"]
+script = ExtResource("2_fis5b")
+color = Color(0.62352943, 0.9098039, 1, 1)
+size = 0.2
+id = &"ice_ball"
+display_name = "Ice ball"
+grants_tags = Array[StringName]([&"ice"])
+cooldown = 0.35
+
+[sub_resource type="Resource" id="Resource_1wcq7"]
+script = ExtResource("3_o10si")
+color = Color(0.627451, 0.9411765, 1, 1)
+id = &"freeze_beam"
+display_name = "Freeze beam"
+grants_tags = Array[StringName]([&"ice"])
+activation = 1
+
+[sub_resource type="Resource" id="Resource_102he"]
+script = ExtResource("4_f4gqo")
+torso = Color(0.43529412, 0.78431374, 0.9098039, 1)
+arms = Color(0.22745098, 0.5411765, 0.72156864, 1)
+hips = Color(0.16470589, 0.17254902, 0.2, 1)
+legs = Color(0.16470589, 0.17254902, 0.2, 1)
+hair = Color(0.9098039, 0.972549, 1, 1)
+accent = Color(0.9490196, 0.7176471, 0.019607844, 1)
+headgear = "98385"
+cape = true
+extra_color = Color(0.8156863, 0.9411765, 1, 1)
+face = "lips"
+torso_pattern = "belt"
+
+[sub_resource type="Resource" id="Resource_jkowg"]
+script = ExtResource("7_102he")
+id = &"frost_ember"
+display_name = "Frost Ember"
+appearance = SubResource("Resource_102he")
+tags = Array[StringName]([&"double_jump"])
+abilities = Array[ExtResource("1_x0lai")]([SubResource("Resource_4l2ne"), SubResource("Resource_1wcq7")])
+
+[resource]
+script = ExtResource("5_4l2ne")
+id = &"fire_mage"
+display_name = "Ember"
+group = "Magic"
+appearance = SubResource("Resource_o10si")
+tags = Array[StringName]([&"immune_fire", &"double_jump"])
+abilities = Array[ExtResource("1_x0lai")]([SubResource("Resource_x0lai"), SubResource("Resource_fis5b")])
+variants = Array[ExtResource("7_102he")]([SubResource("Resource_jkowg")])
+melee_style = &"core.kicks"
+immunities = Array[StringName]([&"heat"])
+weaknesses = Array[StringName]([&"ice"])
+voice_sound = &"voice_high"
+unlock = SubResource("Resource_f4gqo")

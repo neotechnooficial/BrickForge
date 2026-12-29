@@ -1,0 +1,10 @@
+{
+  "id": "core.coop",
+  "name": "Co-op",
+  "version": "1.0.0",
+  "api_version": "^1.0",
+  "author": "BrickForge",
+  "description": "Dynamic split-screen for local co-op.",
+  "depends": ["core.progression"],
+  "entry": "module.gd"
+}

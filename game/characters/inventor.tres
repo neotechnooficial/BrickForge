@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="BFCharacterDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="1_jf1n1"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_projectile_ability.gd" id="2_s83ir"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_gadget_ability.gd" id="3_xp2in"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="4_wrpnk"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="5_gk4nh"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="6_x8lb8"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="7_reigr"]
+
+[sub_resource type="Resource" id="Resource_jf1n1"]
+script = ExtResource("2_s83ir")
+damage = 2
+speed = 9.0
+gravity_scale = 1.0
+blast_radius = 2.2
+color = Color(0.1882353, 0.20392157, 0.23529412, 1)
+size = 0.2
+id = &"bomb"
+display_name = "Bomb"
+grants_tags = Array[StringName]([&"explosive"])
+cooldown = 0.8
+
+[sub_resource type="Resource" id="Resource_s83ir"]
+script = ExtResource("3_xp2in")
+id = &"grapple_hook"
+display_name = "Grapple hook"
+grants_tags = Array[StringName]([&"grapple"])
+activation = 3
+
+[sub_resource type="Resource" id="Resource_xp2in"]
+script = ExtResource("4_wrpnk")
+torso = Color(0.18039216, 0.49019608, 0.35686275, 1)
+arms = Color(0.18039216, 0.49019608, 0.35686275, 1)
+hips = Color(0.41960785, 0.2901961, 0.16862746, 1)
+legs = Color(0.41960785, 0.2901961, 0.16862746, 1)
+hair = Color(0.627451, 0.2901961, 0.1254902, 1)
+accent = Color(0.9490196, 0.7176471, 0.019607844, 1)
+headgear = "15427"
+right_hand = "4006"
+item_color = Color(0.6627451, 0.6901961, 0.72156864, 1)
+back = "2524"
+face = "glasses"
+torso_pattern = "overalls"
+
+[sub_resource type="Resource" id="Resource_wrpnk"]
+script = ExtResource("6_x8lb8")
+
+[sub_resource type="Resource" id="Resource_gk4nh"]
+script = ExtResource("4_wrpnk")
+torso = Color(0.9607843, 0.49019608, 0.1254902, 1)
+arms = Color(0.16470589, 0.17254902, 0.2, 1)
+hips = Color(0.16470589, 0.17254902, 0.2, 1)
+legs = Color(0.16470589, 0.17254902, 0.2, 1)
+hair = Color(0.627451, 0.2901961, 0.1254902, 1)
+accent = Color(0.9490196, 0.7176471, 0.019607844, 1)
+headgear_color = Color(0.9607843, 0.49019608, 0.1254902, 1)
+headgear = "3842b"
+right_hand = "4006"
+item_color = Color(0.6627451, 0.6901961, 0.72156864, 1)
+neck = "3838"
+face = "glasses"
+torso_pattern = "overalls"
+
+[sub_resource type="Resource" id="Resource_x8lb8"]
+script = ExtResource("7_reigr")
+id = &"diver"
+display_name = "Diver"
+appearance = SubResource("Resource_gk4nh")
+tags = Array[StringName]([&"dive", &"swim"])
+
+[resource]
+script = ExtResource("5_gk4nh")
+id = &"inventor"
+display_name = "Tilda Sprocket"
+appearance = SubResource("Resource_xp2in")
+tags = Array[StringName]([&"fix", &"hack_terminal"])
+abilities = Array[ExtResource("1_jf1n1")]([SubResource("Resource_jf1n1"), SubResource("Resource_s83ir")])
+variants = Array[ExtResource("7_reigr")]([SubResource("Resource_x8lb8")])
+melee_style = &"core.hammer"
+animation_style = &"core.bouncy"
+fidgets = Array[StringName]([&"scratch", &"dance", &"wave"])
+voice_sound = &"voice_high"
+unlock = SubResource("Resource_wrpnk")

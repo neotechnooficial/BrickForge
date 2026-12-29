@@ -1,0 +1,99 @@
+[gd_resource type="Resource" script_class="BFScreenData" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/hud/bf_screen_data.gd" id="1_1nerr"]
+[ext_resource type="Script" path="res://addons/brickforge/hud/bf_widget_data.gd" id="2_rbho2"]
+[ext_resource type="Script" path="res://addons/brickforge/hud/bf_widget_animation.gd" id="3_s5qon"]
+
+[sub_resource type="Resource" id="Resource_1nerr"]
+script = ExtResource("2_rbho2")
+name = "Heading"
+anchor = 1
+offset = Vector2(-330, 90)
+size = Vector2(900, 76.8)
+properties = Dictionary[StringName, Variant]({
+&"align": "center",
+&"font_size": 48,
+&"text": "Paused"
+})
+
+[sub_resource type="Resource" id="Resource_rbho2"]
+script = ExtResource("2_rbho2")
+type = &"core.button"
+name = "Resume"
+anchor = 1
+offset = Vector2(-330, 200)
+size = Vector2(320, 54)
+properties = Dictionary[StringName, Variant]({
+&"action": "back",
+&"text": "Resume"
+})
+
+[sub_resource type="Resource" id="Resource_s5qon"]
+script = ExtResource("2_rbho2")
+type = &"core.button"
+name = "Extras"
+anchor = 1
+offset = Vector2(-330, 324)
+size = Vector2(320, 54)
+properties = Dictionary[StringName, Variant]({
+&"action": "goto:extras",
+&"text": "Extras"
+})
+
+[sub_resource type="Resource" id="Resource_ejrir"]
+script = ExtResource("2_rbho2")
+type = &"core.button"
+name = "Options"
+anchor = 1
+offset = Vector2(-330, 386)
+size = Vector2(320, 54)
+properties = Dictionary[StringName, Variant]({
+&"action": "goto:options",
+&"text": "Options"
+})
+
+[sub_resource type="Resource" id="Resource_anrl6"]
+script = ExtResource("2_rbho2")
+type = &"core.button"
+name = "Leave"
+anchor = 1
+offset = Vector2(-330, 448)
+size = Vector2(320, 54)
+properties = Dictionary[StringName, Variant]({
+&"action": "leave_level",
+&"text": "Leave"
+})
+
+[sub_resource type="Resource" id="Resource_2fmxp"]
+script = ExtResource("2_rbho2")
+type = &"core.button"
+name = "Drop out"
+anchor = 1
+offset = Vector2(-330, 510)
+size = Vector2(320, 54)
+properties = Dictionary[StringName, Variant]({
+&"action": "leave_player",
+&"text": "Drop out"
+})
+visible_if = "menu.values[can_leave]"
+
+[sub_resource type="Resource" id="Resource_frl6a"]
+script = ExtResource("2_rbho2")
+type = &"core.button"
+name = "Collection"
+anchor = 1
+offset = Vector2(-330, 262)
+size = Vector2(320, 54)
+properties = Dictionary[StringName, Variant]({
+&"action": "goto:collection",
+&"text": "Collection"
+})
+
+[resource]
+script = ExtResource("1_1nerr")
+id = &"pause"
+display_name = "Pause"
+widgets = Array[ExtResource("2_rbho2")]([SubResource("Resource_1nerr"), SubResource("Resource_rbho2"), SubResource("Resource_s5qon"), SubResource("Resource_ejrir"), SubResource("Resource_anrl6"), SubResource("Resource_2fmxp"), SubResource("Resource_frl6a")])
+background = Color(0.1, 0.04, 0.16, 0.55)
+pauses_game = true
+first_focus = "Resume"

@@ -1,0 +1,12 @@
+{
+  "id": "example.hello",
+  "name": "Hello Module",
+  "version": "1.0.0",
+  "api_version": "^1.0",
+  "author": "BrickForge",
+  "description": "The smallest useful module. It logs a greeting when the game starts.",
+  "depends": [],
+  "conflicts": [],
+  "entry": "module.gd",
+  "settings_schema": "data/settings.tres"
+}

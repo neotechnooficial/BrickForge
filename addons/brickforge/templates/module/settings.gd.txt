@@ -1,0 +1,7 @@
+@tool
+class_name <<class>>Settings
+extends Resource
+## Settings of the module. They appear in the Module Manager.
+
+## Writes a message after this many enemies.
+@export_range(1, 100) var message_every: int = 10

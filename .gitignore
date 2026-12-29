@@ -1,0 +1,17 @@
+# Godot
+.godot/
+*.translation
+
+# Exported games and signing data
+build/
+export_credentials.cfg
+*.keystore
+*.pfx
+*.p12
+*.pem
+*.key
+.env
+
+# System
+Thumbs.db
+.DS_Store

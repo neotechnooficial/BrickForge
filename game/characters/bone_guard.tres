@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="BFCharacterDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="1_q142s"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="2_d553a"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="3_ge0km"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="4_jloo3"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="5_l08p3"]
+
+[sub_resource type="Resource" id="Resource_q142s"]
+script = ExtResource("2_d553a")
+skin = Color(0.9372549, 0.9137255, 0.84705883, 1)
+torso = Color(0.9372549, 0.9137255, 0.84705883, 1)
+arms = Color(0.9372549, 0.9137255, 0.84705883, 1)
+hands = Color(0.9372549, 0.9137255, 0.84705883, 1)
+hips = Color(0.8117647, 0.78431374, 0.7058824, 1)
+legs = Color(0.9372549, 0.9137255, 0.84705883, 1)
+accent = Color(0.16470589, 0.17254902, 0.2, 1)
+headgear_color = Color(0.42745098, 0.41568628, 0.3764706, 1)
+headgear = "3896"
+right_hand = "3848"
+left_hand = "3876"
+item_color = Color(0.47843137, 0.45490196, 0.40784314, 1)
+face = "skull"
+torso_pattern = "bones"
+
+[sub_resource type="Resource" id="Resource_d553a"]
+script = ExtResource("4_jloo3")
+kind = 3
+price = 15000
+
+[resource]
+script = ExtResource("3_ge0km")
+id = &"bone_guard"
+display_name = "Rattlebones"
+group = "Villains"
+appearance = SubResource("Resource_q142s")
+tags = Array[StringName]([&"access_villain", &"immune_toxic", &"fearless"])
+can_block = true
+animation_style = &"core.spooky"
+unlock = SubResource("Resource_d553a")

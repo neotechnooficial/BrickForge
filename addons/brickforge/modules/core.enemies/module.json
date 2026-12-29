@@ -1,0 +1,10 @@
+{
+  "id": "core.enemies",
+  "name": "Enemies",
+  "version": "1.0.0",
+  "api_version": "^1.0",
+  "author": "BrickForge",
+  "description": "Enemies with ready-made behaviors and attacks.",
+  "depends": ["core.combat", "core.progression", "core.vehicles"],
+  "entry": "module.gd"
+}

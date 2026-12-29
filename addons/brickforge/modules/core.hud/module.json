@@ -1,0 +1,10 @@
+{
+  "id": "core.hud",
+  "name": "HUD",
+  "version": "1.0.0",
+  "api_version": "^1.0",
+  "author": "BrickForge",
+  "description": "Widgets, layouts and menu screens.",
+  "depends": ["core.progression", "core.minigames", "core.vehicles"],
+  "entry": "module.gd"
+}

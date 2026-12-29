@@ -1,0 +1,8 @@
+{
+  "id": "fixture.needs_broken",
+  "name": "fixture.needs_broken",
+  "version": "1.0.0",
+  "api_version": "^1.0",
+  "depends": ["fixture.not_a_module"],
+  "entry": "module.gd"
+}

@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="BFVehicleDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_brick_set.gd" id="1_ven0w"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_emitter.gd" id="2_vfxfd"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_group.gd" id="3_xos43"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_light.gd" id="4_4ihm7"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_data.gd" id="5_x7pj8"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.vehicles/bf_vehicle_def.gd" id="6_rocaw"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="7_o7n6b"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.vehicles/bf_vehicle_weapon.gd" id="8_neqdn"]
+
+[sub_resource type="Resource" id="Resource_ven0w"]
+script = ExtResource("1_ven0w")
+palette = PackedStringArray("3021", "3003", "3032", "3022", "3009", "3004", "3823", "3062b", "4589")
+part_index = PackedInt32Array(0, 1, 1, 1, 0, 1, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 7, 7, 8, 8)
+colors = PackedInt32Array(72, 72, 71, 72, 72, 72, 71, 72, 28, 28, 0, 25, 25, 25, 25, 40, 80, 80, 4, 4)
+groups = PackedInt32Array(1, 1, 1, 1, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+transforms = PackedFloat32Array(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.8, 0.16, 0.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.64, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.12, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.6, 0, -4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.8, 0.16, 0.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.64, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.12, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.6, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.76, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.92, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.08, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0.6, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -0.6, -4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, 2.4, 0, -4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, 2.4, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.36, 0.56, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.8799999, 0.6, 1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.8799999, 0.6, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.36, 0.6, 1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3.36, 0.6)
+clusters = PackedInt32Array()
+
+[sub_resource type="Resource" id="Resource_vfxfd"]
+script = ExtResource("3_xos43")
+name = &"leg_1"
+pivot = Vector3(-0.8000001, 1.6, 0.19999996)
+amount = 0.0
+
+[sub_resource type="Resource" id="Resource_xos43"]
+script = ExtResource("3_xos43")
+name = &"leg_2"
+pivot = Vector3(0.8000001, 1.6, 0.19999996)
+amount = 0.0
+
+[sub_resource type="Resource" id="Resource_4ihm7"]
+script = ExtResource("5_x7pj8")
+tags = PackedStringArray()
+bricks = SubResource("Resource_ven0w")
+groups = Array[ExtResource("3_xos43")]([SubResource("Resource_vfxfd"), SubResource("Resource_xos43")])
+sockets = Dictionary[StringName, Transform3D]({
+&"muzzle_1": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.6399999, 0.8),
+&"muzzle_2": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.6399999, 0.8),
+&"seat": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.08, 0)
+})
+steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Resource_x7pj8"]
+script = ExtResource("7_o7n6b")
+kind = 4
+level = &"clockwork_castle"
+
+[sub_resource type="Resource" id="Resource_rocaw"]
+script = ExtResource("8_neqdn")
+display_name = "Missiles"
+tags = Array[StringName]([&"explosive"])
+damage = 4
+cooldown = 1.0
+speed = 20.0
+blast_radius = 2.5
+is_homing = true
+color = Color(1, 0.6901961, 0.2509804, 1)
+size = 0.22
+muzzles = Array[StringName]([&"muzzle_1", &"muzzle_2"])
+
+[resource]
+script = ExtResource("6_rocaw")
+id = &"clank_walker"
+display_name = "Clank Walker"
+group = "Walkers"
+type = &"core.walker"
+model = SubResource("Resource_4ihm7")
+max_speed = 7.0
+acceleration = 16.0
+turn_speed = 140.0
+grip = 1.0
+grants_tags = Array[StringName]([&"super_strength"])
+max_hearts = 8
+weapons = Array[ExtResource("8_neqdn")]([SubResource("Resource_rocaw")])
+unlock = SubResource("Resource_x7pj8")

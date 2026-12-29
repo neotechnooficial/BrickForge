@@ -1,0 +1,199 @@
+[gd_resource type="Resource" script_class="BFLevelData" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_brick_set.gd" id="1_uo8wb"]
+[ext_resource type="Script" path="res://addons/brickforge/logic_graph/bf_logic_node_data.gd" id="2_q8o51"]
+[ext_resource type="Script" path="res://addons/brickforge/logic_graph/bf_logic_graph.gd" id="3_c5ts1"]
+[ext_resource type="Script" path="res://addons/brickforge/api/bf_objective_data.gd" id="4_khm3v"]
+[ext_resource type="Script" path="res://addons/brickforge/api/bf_object_data.gd" id="5_hnk6t"]
+[ext_resource type="Script" path="res://addons/brickforge/api/bf_level_data.gd" id="6_0stjt"]
+
+[sub_resource type="Resource" id="Resource_2ym6w"]
+script = ExtResource("1_uo8wb")
+palette = PackedStringArray()
+part_index = PackedInt32Array()
+colors = PackedInt32Array()
+groups = PackedInt32Array()
+transforms = PackedFloat32Array()
+clusters = PackedInt32Array()
+
+[sub_resource type="Resource" id="Resource_3q51x"]
+script = ExtResource("3_c5ts1")
+
+[sub_resource type="Resource" id="Resource_pmvhe"]
+script = ExtResource("4_khm3v")
+id = &"build_crank"
+text = "Build the crank to open the gate"
+target = &"crank"
+event = &"built"
+
+[sub_resource type="Resource" id="Resource_ga3ig"]
+script = ExtResource("4_khm3v")
+id = &"blast_wall"
+text = "Blow up the silver wall"
+target = &"silver_wall"
+event = &"destroyed"
+step = 1
+
+[sub_resource type="Resource" id="Resource_n0sus"]
+script = ExtResource("5_hnk6t")
+name = "ground"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48, -10)
+properties = Dictionary[StringName, Variant]({
+&"size": Vector3(16, 0.48, 32)
+})
+
+[sub_resource type="Resource" id="Resource_4a0xq"]
+script = ExtResource("5_hnk6t")
+name = "wall_left"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 0, -10)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.5411765, 0.56078434, 0.59607846, 1),
+&"size": Vector3(0.4, 1.44, 32)
+})
+
+[sub_resource type="Resource" id="Resource_w71ue"]
+script = ExtResource("5_hnk6t")
+name = "wall_right"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2, 0, -10)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.5411765, 0.56078434, 0.59607846, 1),
+&"size": Vector3(0.4, 1.44, 32)
+})
+
+[sub_resource type="Resource" id="Resource_wk4ia"]
+script = ExtResource("5_hnk6t")
+name = "start"
+type = &"core.start"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+
+[sub_resource type="Resource" id="Resource_uuqy1"]
+script = ExtResource("5_hnk6t")
+name = "crate"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -1)
+properties = Dictionary[StringName, Variant]({
+&"studs": 120
+})
+
+[sub_resource type="Resource" id="Resource_jxa1n"]
+script = ExtResource("5_hnk6t")
+name = "crate_2"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -2)
+properties = Dictionary[StringName, Variant]({
+&"studs": 120
+})
+
+[sub_resource type="Resource" id="Resource_adfmg"]
+script = ExtResource("5_hnk6t")
+name = "crate_3"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
+properties = Dictionary[StringName, Variant]({
+&"studs": 120
+})
+
+[sub_resource type="Resource" id="Resource_myiwc"]
+script = ExtResource("5_hnk6t")
+name = "crate_4"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -2)
+properties = Dictionary[StringName, Variant]({
+&"studs": 120
+})
+
+[sub_resource type="Resource" id="Resource_wn2xf"]
+script = ExtResource("5_hnk6t")
+name = "crate_5"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -1)
+properties = Dictionary[StringName, Variant]({
+&"studs": 120
+})
+
+[sub_resource type="Resource" id="Resource_jrkyy"]
+script = ExtResource("5_hnk6t")
+name = "crate_6"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -2)
+properties = Dictionary[StringName, Variant]({
+&"studs": 120
+})
+
+[sub_resource type="Resource" id="Resource_iv786"]
+script = ExtResource("5_hnk6t")
+name = "trail"
+type = &"core.stud_trail"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -3.6)
+properties = Dictionary[StringName, Variant]({
+&"count": 8,
+&"extent": Vector3(6, 0, 0)
+})
+
+[sub_resource type="Resource" id="Resource_5dklv"]
+script = ExtResource("5_hnk6t")
+name = "gate"
+type = &"core.block"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+properties = Dictionary[StringName, Variant]({
+&"color": Color(0.42745098, 0.45490196, 0.5019608, 1),
+&"move_offset": Vector3(0, -3, 0),
+&"move_seconds": 1.0,
+&"size": Vector3(16, 2.88, 0.8)
+})
+
+[sub_resource type="Resource" id="Resource_v2644"]
+script = ExtResource("5_hnk6t")
+name = "crank"
+type = &"core.build_pile"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -6)
+properties = Dictionary[StringName, Variant]({
+&"build_seconds": 1.5,
+&"opens": Array[StringName]([&"gate"])
+})
+
+[sub_resource type="Resource" id="Resource_qg71m"]
+script = ExtResource("5_hnk6t")
+name = "silver_wall"
+type = &"core.destructible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
+properties = Dictionary[StringName, Variant]({
+&"kind": "silver",
+&"size": Vector3(16, 2.4, 0.8),
+&"studs": 1000
+})
+
+[sub_resource type="Resource" id="Resource_ciewk"]
+script = ExtResource("5_hnk6t")
+name = "minikit_1"
+type = &"core.collectible"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -17)
+
+[sub_resource type="Resource" id="Resource_2l05k"]
+script = ExtResource("5_hnk6t")
+name = "blue_ring"
+type = &"core.stud_trail"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -17)
+properties = Dictionary[StringName, Variant]({
+&"count": 8,
+&"extent": Vector3(1.2, 0, 0),
+&"kind": "gold",
+&"pattern": "circle"
+})
+
+[sub_resource type="Resource" id="Resource_mfryk"]
+script = ExtResource("5_hnk6t")
+name = "exit"
+type = &"core.level_end"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -22)
+
+[resource]
+script = ExtResource("6_0stjt")
+id = &"slice_a"
+objects = Array[ExtResource("5_hnk6t")]([SubResource("Resource_n0sus"), SubResource("Resource_4a0xq"), SubResource("Resource_w71ue"), SubResource("Resource_wk4ia"), SubResource("Resource_uuqy1"), SubResource("Resource_jxa1n"), SubResource("Resource_adfmg"), SubResource("Resource_myiwc"), SubResource("Resource_wn2xf"), SubResource("Resource_jrkyy"), SubResource("Resource_iv786"), SubResource("Resource_5dklv"), SubResource("Resource_v2644"), SubResource("Resource_qg71m"), SubResource("Resource_ciewk"), SubResource("Resource_2l05k"), SubResource("Resource_mfryk")])
+bricks = SubResource("Resource_2ym6w")
+objectives = Array[ExtResource("4_khm3v")]([SubResource("Resource_pmvhe"), SubResource("Resource_ga3ig")])
+logic = SubResource("Resource_3q51x")

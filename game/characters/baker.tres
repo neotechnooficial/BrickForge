@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BFCharacterDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="1_vok6n"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="2_1iq8d"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="3_ph20v"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="4_mkd0a"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="5_rm1mx"]
+
+[sub_resource type="Resource" id="Resource_vok6n"]
+script = ExtResource("2_1iq8d")
+torso = Color(0.95686275, 0.95686275, 0.95686275, 1)
+arms = Color(0.95686275, 0.95686275, 0.95686275, 1)
+hips = Color(0.7607843, 0.29411766, 0.3529412, 1)
+legs = Color(0.7607843, 0.29411766, 0.3529412, 1)
+hair = Color(0.8509804, 0.6431373, 0.25490198, 1)
+accent = Color(0.7607843, 0.29411766, 0.3529412, 1)
+face = "happy"
+torso_pattern = "overalls"
+
+[sub_resource type="Resource" id="Resource_1iq8d"]
+script = ExtResource("4_mkd0a")
+kind = 6
+
+[resource]
+script = ExtResource("3_ph20v")
+id = &"baker"
+display_name = "Berta Bun"
+group = "Town"
+appearance = SubResource("Resource_vok6n")
+is_playable = false
+unlock = SubResource("Resource_1iq8d")

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BFPropData" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_brick_set.gd" id="1_8bvlj"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_emitter.gd" id="2_hrejs"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_group.gd" id="3_g1vq0"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_light.gd" id="4_aijmk"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_data.gd" id="5_ch6qm"]
+
+[sub_resource type="Resource" id="Resource_8bvlj"]
+script = ExtResource("1_8bvlj")
+palette = PackedStringArray("3022", "3062b")
+part_index = PackedInt32Array(0, 1, 1, 1, 1, 1)
+colors = PackedInt32Array(82, 82, 82, 82, 82, 36)
+groups = PackedInt32Array(0, 0, 0, 0, 0, 0)
+transforms = PackedFloat32Array(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.64, -0.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.64, -0.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.64, 0.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.64, 0.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0)
+clusters = PackedInt32Array()
+
+[resource]
+script = ExtResource("5_ch6qm")
+id = &"lost_crown"
+display_name = "Lost Crown"
+category = "Story"
+tags = PackedStringArray()
+bricks = SubResource("Resource_8bvlj")
+steps = PackedInt32Array()

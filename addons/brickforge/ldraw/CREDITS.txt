@@ -1,0 +1,6 @@
+Brick parts are from the LDraw Parts Library (www.ldraw.org), licensed under CC BY 4.0.
+The parts were converted to game meshes. Hidden inner faces were removed.
+LDraw is a trademark owned by the Estate of James Jessiman, which does not sponsor or endorse this product.
+
+Part authors:
+Adam Howard, Alex Taylor, Andrew Ananjev, Andy Westrate, Bernd Broich, Brent Jackson, Chris Böhnke, Chris Dee, Christian M. Angele, Christian Neumann, Damien Roux, Dennis Osborn, Donald Sutter, El'dar Ismagilov, Evert-Jan Boer, Franklin W. Cain, Gerald Lasser, Guy Vivan, Heiko Jelnikar, Howard Lande, Imre Papp, J.C. Tchang, Jaco van der Molen, James Jessiman, Javier Orquera, Jeff Jones, Joerg Sommerer, John Riley, John Van Zwieten, Lars C. Hassing, Leonardo Zide, Lisa Winter, Lutz Uhlmann, Magnus Forsberg, Marc Klein, Mark Chittenden, Mark Kennedy, Martin G Cormier, Massimo Maso, Max Martin Richter, Michael Heidemann, Mikkel Bech Jensen, Niels Bugge, Niels Karsdorp, Nils Schmidt, Orion Pobursky, Owen Burgoyne, Paul Easter, Peter Blomberg, Philippe Hurbain, R. M. Rodinsky, Rene Rechthaler, Rolf Osterthun, Santeri Piippo, Sascha Broich, Stan Isachenko, Steffen, Steve Bliss, Sven Moritz Hein, Takeshi Takahashi, Thomas Burger, Tim Gould, Tore Eriksson, Travis Cobbs, Ulrich Röder, Vincent Messenet, Willy Tschager

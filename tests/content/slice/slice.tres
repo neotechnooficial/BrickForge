@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BFLevelDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/api/bf_objective_data.gd" id="1_gpmtd"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.progression/bf_level_def.gd" id="2_nh40t"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="3_hnww2"]
+
+[sub_resource type="Resource" id="Resource_1owj1"]
+script = ExtResource("3_hnww2")
+
+[resource]
+script = ExtResource("2_nh40t")
+id = &"slice"
+display_name = "Test Slice"
+sections = PackedStringArray("res://tests/content/slice/section_a.tres")
+story_cast = Array[StringName]([&"knight", &"inventor"])
+stud_target = 1500
+minikit_total = 1
+unlock = SubResource("Resource_1owj1")

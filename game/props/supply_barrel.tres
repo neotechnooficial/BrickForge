@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BFPropData" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_brick_set.gd" id="1_qvwvt"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_emitter.gd" id="2_4p12t"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_group.gd" id="3_l7hn6"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_light.gd" id="4_cfsfe"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_data.gd" id="5_2hc76"]
+
+[sub_resource type="Resource" id="Resource_qvwvt"]
+script = ExtResource("1_qvwvt")
+palette = PackedStringArray("2489")
+part_index = PackedInt32Array(0)
+colors = PackedInt32Array(70)
+groups = PackedInt32Array(0)
+transforms = PackedFloat32Array(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+clusters = PackedInt32Array()
+
+[resource]
+script = ExtResource("5_2hc76")
+id = &"supply_barrel"
+display_name = "Supply Barrel"
+category = "Town"
+tags = PackedStringArray()
+bricks = SubResource("Resource_qvwvt")
+object_type = &"core.destructible"
+properties = Dictionary[StringName, Variant]({
+&"studs": 70
+})
+steps = PackedInt32Array()

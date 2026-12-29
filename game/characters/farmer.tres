@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BFCharacterDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="1_diimm"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="2_n51f5"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="3_qtink"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="4_2i34o"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="5_3q7gw"]
+
+[sub_resource type="Resource" id="Resource_diimm"]
+script = ExtResource("2_n51f5")
+torso = Color(0.23137255, 0.43529412, 0.6901961, 1)
+arms = Color(0.7019608, 0.1254902, 0.16470589, 1)
+hips = Color(0.23137255, 0.43529412, 0.6901961, 1)
+legs = Color(0.23137255, 0.43529412, 0.6901961, 1)
+hair = Color(0.84705883, 0.84705883, 0.84705883, 1)
+headgear_color = Color(0.8509804, 0.7607843, 0.49411765, 1)
+headgear = "30167"
+face = "beard"
+torso_pattern = "overalls"
+
+[sub_resource type="Resource" id="Resource_n51f5"]
+script = ExtResource("4_2i34o")
+kind = 6
+
+[resource]
+script = ExtResource("3_qtink")
+id = &"farmer"
+display_name = "Old Barley"
+group = "Town"
+appearance = SubResource("Resource_diimm")
+is_playable = false
+unlock = SubResource("Resource_n51f5")

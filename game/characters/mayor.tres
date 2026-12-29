@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BFCharacterDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="1_ri87x"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="2_qmjv8"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="3_sfpqk"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="4_0761o"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="5_1o6n7"]
+
+[sub_resource type="Resource" id="Resource_ri87x"]
+script = ExtResource("2_qmjv8")
+torso = Color(0.16470589, 0.17254902, 0.2, 1)
+arms = Color(0.16470589, 0.17254902, 0.2, 1)
+hips = Color(0.16470589, 0.17254902, 0.2, 1)
+legs = Color(0.22745098, 0.23921569, 0.27450982, 1)
+accent = Color(0.9490196, 0.7176471, 0.019607844, 1)
+headgear_color = Color(0.16470589, 0.17254902, 0.2, 1)
+headgear = "3878"
+face = "moustache"
+torso_pattern = "jacket"
+
+[sub_resource type="Resource" id="Resource_qmjv8"]
+script = ExtResource("4_0761o")
+kind = 6
+
+[resource]
+script = ExtResource("3_sfpqk")
+id = &"mayor"
+display_name = "Mayor Mortar"
+group = "Town"
+appearance = SubResource("Resource_ri87x")
+is_playable = false
+unlock = SubResource("Resource_qmjv8")

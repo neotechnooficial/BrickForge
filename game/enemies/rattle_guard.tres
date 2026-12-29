@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BFEnemyDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/attacks/bf_enemy_attack.gd" id="1_1vadn"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.abilities/bf_ability.gd" id="2_hcyb0"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_figure_appearance.gd" id="3_uwvhu"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_def.gd" id="4_23a5x"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="5_g03ts"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_character_variant.gd" id="6_1ojii"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.enemies/bf_enemy_def.gd" id="7_jltf3"]
+
+[sub_resource type="Resource" id="Resource_1vadn"]
+script = ExtResource("3_uwvhu")
+skin = Color(0.9372549, 0.9137255, 0.84705883, 1)
+torso = Color(0.9372549, 0.9137255, 0.84705883, 1)
+arms = Color(0.9372549, 0.9137255, 0.84705883, 1)
+hands = Color(0.9372549, 0.9137255, 0.84705883, 1)
+hips = Color(0.8117647, 0.78431374, 0.7058824, 1)
+legs = Color(0.9372549, 0.9137255, 0.84705883, 1)
+accent = Color(0.16470589, 0.17254902, 0.2, 1)
+headgear_color = Color(0.42745098, 0.41568628, 0.3764706, 1)
+headgear = "3896"
+right_hand = "3847"
+item_color = Color(0.47843137, 0.45490196, 0.40784314, 1)
+face = "skull"
+torso_pattern = "bones"
+
+[sub_resource type="Resource" id="Resource_hcyb0"]
+script = ExtResource("5_g03ts")
+
+[sub_resource type="Resource" id="Resource_uwvhu"]
+script = ExtResource("4_23a5x")
+id = &"rattle_guard"
+display_name = "Rattle Guard"
+appearance = SubResource("Resource_1vadn")
+run_speed = 3.6
+max_hearts = 2
+animation_style = &"core.spooky"
+voice_pitch = 1.3
+unlock = SubResource("Resource_hcyb0")
+
+[resource]
+script = ExtResource("7_jltf3")
+id = &"rattle_guard"
+display_name = "Rattle Guard"
+group = "Rattlers"
+figure = SubResource("Resource_uwvhu")

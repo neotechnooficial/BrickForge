@@ -1,0 +1,10 @@
+{
+  "id": "core.bosses",
+  "name": "Bosses",
+  "version": "1.0.0",
+  "api_version": "^1.0",
+  "author": "BrickForge",
+  "description": "Boss battles with phases, built from blocks or code.",
+  "depends": ["core.enemies", "core.minigames"],
+  "entry": "module.gd"
+}

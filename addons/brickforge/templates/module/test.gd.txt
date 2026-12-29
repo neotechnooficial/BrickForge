@@ -1,0 +1,8 @@
+extends GutTest
+## Run the tests of BrickForge with this file, or: godot --headless -s addons/gut/gut_cmdln.gd -gtest=<<folder>>/tests/test_<<file>>.gd
+
+
+func test_module_is_loaded() -> void:
+	var kernel: BFKernelService = BFKernel
+	assert_not_null(kernel.get_module(&"<<id>>"), "Is the module switched on?")
+	assert_false(kernel.module_errors.has(&"<<id>>"))

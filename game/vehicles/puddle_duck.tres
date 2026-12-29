@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="BFVehicleDef" format=3]
+
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_brick_set.gd" id="1_dlwlo"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_emitter.gd" id="2_w2cbv"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_group.gd" id="3_lw2bf"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_light.gd" id="4_xihxy"]
+[ext_resource type="Script" path="res://addons/brickforge/bricks/bf_prop_data.gd" id="5_23i5b"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.vehicles/bf_vehicle_def.gd" id="6_2smt0"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.characters/bf_unlock_rule.gd" id="7_b2lu7"]
+[ext_resource type="Script" path="res://addons/brickforge/modules/core.vehicles/bf_vehicle_weapon.gd" id="8_05dq3"]
+
+[sub_resource type="Resource" id="Resource_dlwlo"]
+script = ExtResource("1_dlwlo")
+palette = PackedStringArray("2479", "3035", "3020", "3034", "3010", "3001", "3039", "3022", "3003", "4070")
+part_index = PackedInt32Array(0, 1, 2, 2, 3, 4, 4, 4, 4, 5, 6, 6, 5, 7, 7, 8, 9, 9)
+colors = PackedInt32Array(80, 14, 14, 14, 70, 14, 14, 14, 14, 14, 14, 14, 14, 4, 4, 14, 0, 0)
+groups = PackedInt32Array(1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+transforms = PackedFloat32Array(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.256, -2.52, -4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.32, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, -2, -4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.16, 0, -4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.6, 0.8, 0.8, -4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.6, 0.8, 0.8, -4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.6, 0.8, -0.8, -4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.6, 0.8, -0.8, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 2, 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.28, 2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.28, 2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, -1.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 1.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.28, 1.4, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1.28, 1.4)
+clusters = PackedInt32Array()
+
+[sub_resource type="Resource" id="Resource_w2cbv"]
+script = ExtResource("3_lw2bf")
+name = &"propeller_1"
+motion = "spin"
+pivot = Vector3(0, 0.25600004, -2.76)
+axis = Vector3(0, 0, 1)
+amount = 0.0
+
+[sub_resource type="Resource" id="Resource_lw2bf"]
+script = ExtResource("5_23i5b")
+tags = PackedStringArray()
+bricks = SubResource("Resource_dlwlo")
+groups = Array[ExtResource("3_lw2bf")]([SubResource("Resource_w2cbv")])
+sockets = Dictionary[StringName, Transform3D]({
+&"seat": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0),
+&"seat_2": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, -1.2)
+})
+steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Resource_xihxy"]
+script = ExtResource("7_b2lu7")
+
+[resource]
+script = ExtResource("6_2smt0")
+id = &"puddle_duck"
+display_name = "Puddle Duck"
+group = "Boats"
+type = &"core.water"
+model = SubResource("Resource_lw2bf")
+max_speed = 12.0
+acceleration = 9.0
+turn_speed = 100.0
+grip = 0.35
+seats = 2
+unlock = SubResource("Resource_xihxy")

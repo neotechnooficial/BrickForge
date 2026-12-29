@@ -1,0 +1,10 @@
+{
+  "id": "core.interactables",
+  "name": "Interactables",
+  "version": "1.0.0",
+  "api_version": "^1.0",
+  "author": "BrickForge",
+  "description": "Destructible objects, build piles and puzzle parts.",
+  "depends": ["core.characters", "core.collectibles", "core.minigames"],
+  "entry": "module.gd"
+}

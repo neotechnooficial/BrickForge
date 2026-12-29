@@ -35,6 +35,7 @@ static func read_player(index: int) -> Variant:
 		"is_down": character.is_down(), "downed_time": character.downed_time if character.is_down() and character.has_downed_limit() else 0.0,
 		"has_downed_limit": character.is_down() and character.has_downed_limit(), "give_up_share": character.give_up_share if character.is_down() else 0.0,
 		"vehicle": vehicle.def.display_name if vehicle != null else "",
+		"can_leave_vehicle": vehicle != null and vehicle.can_leave, "leave_vehicle_text": "Get out" if vehicle != null and vehicle.can_get_out() else "Land to get out",
 		"skin": look.skin, "portrait": BFPortraits.get_character(character.def, look),
 		"party": player.party.filter(func(member: Variant) -> bool: return is_instance_valid(member)).map(func(member: BFCharacter) -> Dictionary:
 			return {"id": member.def.id, "portrait": BFPortraits.get_character(member.def, member.get_appearance())}),

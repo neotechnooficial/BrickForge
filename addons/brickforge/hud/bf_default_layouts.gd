@@ -34,6 +34,12 @@ static func make_themes() -> Array[BFHudTheme]:
 	return result
 
 
+## Shows how to get out of a vehicle.
+static func make_leave_prompt() -> BFWidgetData:
+	var prompt: BFWidgetData = BFWidgetData.make(&"core.prompt", "Get Out", BFWidgetData.Anchor.BOTTOM_LEFT, Vector2(20, 20), Vector2(200, 32), {&"action": &"leave_vehicle"})
+	return prompt.bind(&"text", "player.leave_vehicle_text").show_if("player.can_leave_vehicle")
+
+
 static func make_hud(context: StringName) -> BFHudLayout:
 	var layout: BFHudLayout = BFHudLayout.new()
 	layout.id = StringName("hud_" + String(context))
@@ -77,6 +83,7 @@ static func make_hud(context: StringName) -> BFHudLayout:
 		&"vehicle":
 			layout.widgets.append(BFWidgetData.make(&"core.label", "Vehicle", at.TOP_LEFT, Vector2(98, 88), Vector2(240, 26), {&"text": "{player.vehicle}", &"font_size": 18}))
 			minikits.offset.y = 118.0
+			layout.widgets.append(make_leave_prompt())
 			layout.widgets.append(BFWidgetData.make(&"core.compass", "Compass", at.TOP_RIGHT, Vector2(60, 16), Vector2(110, 48)))
 		&"hub":
 			layout.widgets.erase(meter)

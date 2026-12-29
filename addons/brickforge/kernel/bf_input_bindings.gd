@@ -14,13 +14,17 @@ const TRIGGER_RIGHT: int = 105
 const KEYS: Dictionary[StringName, Key] = {
 	&"move_left": KEY_A, &"move_right": KEY_D, &"move_up": KEY_W, &"move_down": KEY_S,
 	&"jump": KEY_SPACE, &"attack": KEY_J, &"special": KEY_K, &"special_alt": KEY_L, &"guard": KEY_SHIFT,
-	&"swap": KEY_Q, &"character_wheel": KEY_TAB, &"start": KEY_ESCAPE,
+	&"swap": KEY_Q, &"character_wheel": KEY_TAB, &"start": KEY_ESCAPE, &"leave_vehicle": KEY_E,
 }
 const BUTTONS: Dictionary[StringName, int] = {
 	&"jump": JOY_BUTTON_A, &"attack": JOY_BUTTON_X, &"special": JOY_BUTTON_B,
 	&"special_alt": JOY_BUTTON_RIGHT_SHOULDER, &"swap": JOY_BUTTON_Y,
 	&"character_wheel": JOY_BUTTON_LEFT_SHOULDER, &"start": JOY_BUTTON_START, &"guard": TRIGGER_LEFT,
+	&"leave_vehicle": JOY_BUTTON_DPAD_DOWN,
 }
+## Used by "leave_vehicle" when a game made before 1.6 already uses the key or button for something else.
+const SPARE_KEYS: Array[int] = [KEY_F, KEY_X, KEY_C, KEY_V]
+const SPARE_BUTTONS: Array[int] = [JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_BACK]
 ## Action -> [axis, direction].
 const AXES: Dictionary[StringName, Array] = {
 	&"move_left": [JOY_AXIS_LEFT_X, -1.0], &"move_right": [JOY_AXIS_LEFT_X, 1.0],
@@ -64,12 +68,27 @@ static func get_default_button(action: StringName) -> int:
 
 
 static func get_key(action: StringName) -> int:
-	return custom_keys.get(action, project_keys.get(action, get_default_key(action)))
+	if custom_keys.has(action) or project_keys.has(action):
+		return custom_keys.get(action, project_keys.get(action, KEY_NONE))
+	return find_free(action, get_default_key(action), SPARE_KEYS, get_key)
+
+
+## The usual key or button, or a spare one when another action already has it. [param read] returns the key of an action.
+static func find_free(action: StringName, standard: int, spare: Array[int], read: Callable) -> int:
+	if action != &"leave_vehicle":
+		return standard
+	var taken: Array = get_actions().filter(func(other: StringName) -> bool: return other != action).map(read)
+	for code: int in [standard] + spare:
+		if code not in taken:
+			return code
+	return standard
 
 
 ## -1 when the action uses a stick, or nothing.
 static func get_button(action: StringName) -> int:
-	return custom_buttons.get(action, project_buttons.get(action, get_default_button(action)))
+	if custom_buttons.has(action) or project_buttons.has(action):
+		return custom_buttons.get(action, project_buttons.get(action, -1))
+	return find_free(action, get_default_button(action), SPARE_BUTTONS, get_button)
 
 
 static func is_mouse(key: int) -> bool:

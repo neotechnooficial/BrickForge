@@ -6,7 +6,7 @@ extends RefCounted
 
 ## Classes that may be created from a file.
 const ALLOWED: PackedStringArray = [
-	"BFTagRequirement", "BFPropGroup", "BFPropLight", "BFPropEmitter", "BFFigureAppearance",
+	"BFTagRequirement", "BFPropGroup", "BFPropLight", "BFPropEmitter", "BFFigureAppearance", "BFBrickPaint", "BFPrintArt", "BFPrintLayer",
 ]
 const MAX_ITEMS: int = 200000
 
@@ -41,6 +41,8 @@ static func encode(value: Variant) -> Variant:
 			return {"$pi": Array(value)}
 		TYPE_PACKED_FLOAT32_ARRAY:
 			return {"$pf": Array(value)}
+		TYPE_PACKED_VECTOR2_ARRAY:
+			return {"$pw": Array(value).map(encode)}
 		TYPE_PACKED_VECTOR3_ARRAY:
 			return {"$pv": Array(value).map(encode)}
 		TYPE_OBJECT:
@@ -94,6 +96,13 @@ static func decode(value: Variant) -> Variant:
 		return PackedInt32Array(_array(data["$pi"]).map(func(item: Variant) -> int: return int(str(item).to_float())))
 	if data.has("$pf"):
 		return _numbers(data["$pf"], -1)
+	if data.has("$pw"):
+		var places: PackedVector2Array = PackedVector2Array()
+		for item: Variant in _array(data["$pw"]):
+			var place: Variant = decode(item)
+			if place is Vector2:
+				places.append(place as Vector2)
+		return places
 	if data.has("$pv"):
 		var points: PackedVector3Array = PackedVector3Array()
 		for item: Variant in _array(data["$pv"]):
@@ -139,7 +148,7 @@ static func decode_into(object: Object, values: Dictionary, skip: PackedStringAr
 			typed.clear()
 			for key: Variant in value as Dictionary:
 				if not typed.is_typed_key() or typeof(key) == typed.get_typed_key_builtin():
-					if not typed.is_typed_value() or typed.get_typed_value_builtin() in [TYPE_NIL, typeof(value[key])]:
+					if not typed.is_typed_value() or _fits_value(typed, value[key]):
 						typed[key] = value[key]
 			object.set(name, typed)
 		elif type == TYPE_OBJECT:
@@ -147,6 +156,12 @@ static func decode_into(object: Object, values: Dictionary, skip: PackedStringAr
 				object.set(name, value)
 		elif typeof(value) == type or (type == TYPE_FLOAT and value is int) or (type == TYPE_INT and value is float) or (type == TYPE_STRING and value is StringName):
 			object.set(name, value)
+
+
+static func _fits_value(target: Dictionary, item: Variant) -> bool:
+	if target.get_typed_value_builtin() not in [TYPE_NIL, typeof(item)]:
+		return false
+	return typeof(item) != TYPE_OBJECT or target.get_typed_value_script() == (item as Object).get_script()
 
 
 static func _fits(list: Array, item: Variant) -> bool:

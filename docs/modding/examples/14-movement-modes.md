@@ -1,5 +1,13 @@
 # Movement modes
 
+**You make:** a hero that rolls as a ball while guard is held.  
+**Files:** `module.json`, `module.gd`, `ball_mode.gd`. The `module.json` is the usual one ([how](README.md#how-to-use-a-page)).
+
+**Try it when it is done:**
+1. **Characters → Rules → Move Modes → Add ▾ → Ball**. Save and press **▶ Try**.
+2. Hold Shift (guard) and steer.
+
+## How it works
 A movement mode is a way of moving that a character brings along. It works like an ability: a resource with its own settings.
 While it runs, the classic movement rests.
 

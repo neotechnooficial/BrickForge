@@ -145,6 +145,11 @@ func _fill_overview() -> void:
 
 
 func _fill_catalog() -> void:
+	const PLACES: Array[String] = ["shop", "character_screen", "both", "nowhere"]
+	_catalog.add_child(BFEditorUI.row([
+		BFEditorUI.label("Players buy characters"),
+		BFEditorUI.option(["in the shop", "on the character screen", "in both places", "nowhere"], PLACES.find(settings.buy_characters), func(index: int) -> void: change_setting(&"buy_characters", PLACES[index])),
+	]))
 	_catalog.add_child(BFEditorUI.label("Token: must be found in a level and then paid. Buy: on sale from the beginning.", true))
 	for category: StringName in SELLABLE:
 		_catalog.add_child(BFEditorUI.heading(String(category).capitalize()))

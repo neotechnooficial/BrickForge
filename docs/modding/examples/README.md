@@ -23,5 +23,21 @@ Each page is a complete small module. `tests/integration/test_doc_examples.gd` i
 
 Larger examples: `modules/example.leveling`, `modules/example.time_freeze` and `modules/example.clockwork_boss`.
 
-How to use a page: create `modules/me.<name>/` with a `module.json` (see [Getting started](../GETTING_STARTED.md)) and put each block in the file
-named in its first line. The wizard on the **Modules** page writes the folder for you.
+## How to use a page
+1. **BrickForge → Modules → New module…** writes the folder with a `module.json` for you. Or make `modules/me.<name>/` by hand
+   ([how](../GETTING_STARTED.md#by-hand)).
+2. Every code block begins with its file name, for example `# file: gong.gd`. Put the block into a file with this name in the folder.
+   The block `module.gd` replaces the one from the wizard.
+3. **Modules → Refresh**, then tick the module.
+4. Follow *Try it when it is done* on the page.
+5. Change one number or color in the code, save and look what happens. This is the fastest way to learn.
+
+## When something does not work
+| Problem | What to do |
+|---|---|
+| The module is not in the list | Folder name and `id` in `module.json` must be the same. Press **Refresh** |
+| **Status** shows an error | The *Output* panel at the bottom of Godot names the file and the line |
+| "Identifier not found" | A file is missing, or its name differs from the first line of the block |
+| Indentation errors | GDScript wants tabs. Copy the block as it is |
+| The editor still shows the old version | *Project → Reload Current Project* |
+| A new object, power or page is missing | Every script the editor uses begins with `@tool` |

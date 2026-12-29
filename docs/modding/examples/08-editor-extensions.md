@@ -1,5 +1,14 @@
 # Editor extensions
 
+**You make:** a new page in the editor, a rule for the level checker, a project check, and a new setting for enemies.  
+**Files:** `module.json`, `module.gd`, `editor_ext.gd`.
+
+**Try it when it is done:**
+1. Switch the module on. *My Notes* is in the list of pages.
+2. **Levels**: every *Enemies* object has the new setting *Is Elite*.
+3. **Test & Export → Validate Project** warns about characters without a name.
+
+## How it works
 Add `"editor_entry": "editor_ext.gd"` to `module.json`. This script only runs in the editor.
 
 ```json

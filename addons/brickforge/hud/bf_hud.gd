@@ -96,7 +96,11 @@ func _make_area(layout: BFHudLayout, player_index: int) -> Control:
 	area.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	area.theme = look.make_theme()
 	add_child(area)
-	for widget_data: BFWidgetData in layout.widgets + BF.api.hud.get_extra_widgets(layout):
+	var shown: Array[BFWidgetData] = layout.widgets + BF.api.hud.get_extra_widgets(layout)
+	# Layouts made before 1.6 do not have it, and boss fights can happen in vehicles.
+	if layout.context != &"mini_game" and not shown.any(func(other: BFWidgetData) -> bool: return other.properties.get(&"action", &"") == &"leave_vehicle"):
+		shown.append(BFDefaultLayouts.make_leave_prompt())
+	for widget_data: BFWidgetData in shown:
 		var widget: BFWidget = BFWidget.create(widget_data, player_index, look)
 		if widget != null:
 			area.add_child(widget)

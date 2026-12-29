@@ -74,8 +74,11 @@ static func check_bricks(bricks: BFBrickSet) -> String:
 	var count: int = bricks.part_index.size()
 	if count > MAX_BRICKS:
 		return "The prop has too many bricks."
-	if bricks.colors.size() != count or bricks.groups.size() != count or bricks.transforms.size() != count * 12 or bricks.clusters.size() > count:
+	if bricks.colors.size() != count or bricks.groups.size() != count or bricks.transforms.size() != count * 12 or bricks.clusters.size() > count or bricks.paints.size() > count:
 		return "The brick list is damaged."
+	for number: int in bricks.paints:
+		if number < 0 or number > bricks.paint_list.size():
+			return "The brick list is damaged."
 	for index: int in bricks.part_index:
 		if index < 0 or index >= bricks.palette.size():
 			return "The brick list is damaged."

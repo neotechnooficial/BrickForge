@@ -8,6 +8,7 @@ var layouts: BFLayoutPage = BFLayoutPage.new()
 var screens: BFScreenPage = BFScreenPage.new()
 var flow: BFScreenFlowPage = BFScreenFlowPage.new()
 var themes: BFThemePage = BFThemePage.new()
+var characters: BFCharacterScreenPage = BFCharacterScreenPage.new()
 
 
 func _ready() -> void:
@@ -15,6 +16,7 @@ func _ready() -> void:
 	for page: BFContentPage in [layouts, screens, themes] as Array[BFContentPage]:
 		page.undo_redo = undo_redo
 	flow.undo_redo = undo_redo
+	characters.undo_redo = undo_redo
 	layouts.name = "HUD"
 	screens.name = "Menu screens"
 	flow.name = "Screen flow"
@@ -23,6 +25,8 @@ func _ready() -> void:
 	add_child(screens)
 	add_child(flow)
 	add_child(themes)
+	characters.name = "Character screen"
+	add_child(characters)
 	flow.open_requested.connect(func(id: StringName) -> void:
 		current_tab = 1
 		screens.open_id(id))

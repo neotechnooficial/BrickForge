@@ -4,7 +4,7 @@ extends TabContainer
 ## Game settings, window, and the default controls.
 
 ## Shown on other pages, so they are left out here.
-const HIDDEN: Array[StringName] = [&"enabled_modules", &"disabled_modules", &"module_settings", &"default_keys", &"default_buttons"]
+const HIDDEN: Array[StringName] = [&"character_screen", &"character_screen", &"enabled_modules", &"disabled_modules", &"module_settings", &"default_keys", &"default_buttons"]
 ## Name on this page -> project setting of Godot.
 const WINDOW: Dictionary[StringName, String] = {
 	&"icon": "application/config/icon", &"splash_picture": "application/boot_splash/image", &"splash_color": "application/boot_splash/bg_color",
@@ -138,8 +138,12 @@ func _make_key_button(action: StringName, table: StringName, text: String) -> Bu
 
 func get_control(action: StringName, table: StringName) -> int:
 	var chosen: Dictionary[StringName, int] = config.get(table)
-	var standard: int = BFInputBindings.get_default_key(action) if table == &"default_keys" else BFInputBindings.get_default_button(action)
-	return chosen.get(action, standard)
+	if chosen.has(action):
+		return chosen[action]
+	var read: Callable = get_control.bind(table)
+	if table == &"default_keys":
+		return BFInputBindings.find_free(action, BFInputBindings.get_default_key(action), BFInputBindings.SPARE_KEYS, read)
+	return BFInputBindings.find_free(action, BFInputBindings.get_default_button(action), BFInputBindings.SPARE_BUTTONS, read)
 
 
 ## Two actions never share a key: the other action gets the old one.

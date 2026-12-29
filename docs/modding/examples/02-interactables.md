@@ -1,5 +1,14 @@
 # Interactables
 
+**You make:** a gong that opens a door after three strikes.  
+**Files:** `module.json`, `module.gd`, `gong.gd`. The `module.json` is the usual one ([how](README.md#how-to-use-a-page)).
+
+**Try it when it is done:**
+1. **Levels**: the group *Interactables* has a *Gong*. Place it, and a *Door*.
+2. Choose the door under *Opens* of the gong.
+3. Press **▶ Play** and use the gong three times with the special button (K).
+
+## How it works
 Extend `BFInteractable` for things players use, or `BFLevelObject` for everything else. Exported properties appear in the Level Editor.
 `required` decides which ability tags are needed. `opens` and `reveals` work without code.
 

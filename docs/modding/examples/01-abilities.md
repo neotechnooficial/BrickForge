@@ -1,5 +1,14 @@
 # Abilities
 
+**You make:** a power called *Shock Clap* that pushes enemies away and starts machines from a distance.  
+**Files:** `module.json`, `module.gd`, `shock_clap.gd`. The `module.json` is the usual one ([how](README.md#how-to-use-a-page)).
+
+**Try it when it is done:**
+1. **Characters → Abilities → Powers and weapons → Add ▾** and choose *Shock Clap*. Save.
+2. Press **▶ Try**. The special button (K) throws the enemies back.
+3. In a level, set *Required* of a *Lever* to `shock`: now only this hero can use it.
+
+## How it works
 An ability is a resource. Its exported properties appear in the Character Creator. Override the functions you need:
 `on_activate`, `on_hold`, `on_release` or `on_passive_tick`. `ctx` helps with aiming, hits, sounds and effects.
 

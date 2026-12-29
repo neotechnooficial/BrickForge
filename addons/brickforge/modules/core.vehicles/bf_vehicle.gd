@@ -1,7 +1,8 @@
 @tool
 class_name BFVehicle
 extends BFInteractable
-## A vehicle that characters drive. Special gets in and out, attack shoots, the second special boosts.
+## A vehicle that characters drive. Special gets in. "leave_vehicle" gets out, and so does special close to the ground.
+## Attack shoots, the second special boosts.
 
 @export var vehicle: StringName = &""
 @export var can_leave: bool = true
@@ -188,6 +189,11 @@ func leave(character: BFCharacter, everywhere: bool = false) -> bool:
 	return true
 
 
+## True when riders can get out right now.
+func can_get_out() -> bool:
+	return can_leave and not is_wrecked and motion.can_land(self)
+
+
 ## A free place next to the vehicle.
 func _find_exit(number: int) -> Vector3:
 	var box: AABB = def.get_bounds()
@@ -277,8 +283,12 @@ func _use_buttons(intent: BFIntent) -> void:
 	if not can_leave or _special_wait > 0.0:
 		return
 	for rider: BFCharacter in riders.duplicate():
-		if rider.get_player() != null and rider.intent.is_pressed(&"special") and leave(rider):
+		if rider.get_player() == null or not (rider.intent.is_pressed(&"special") or rider.intent.is_pressed(&"leave_vehicle")):
+			continue
+		if leave(rider):
 			return
+		if rider.intent.is_pressed(&"leave_vehicle"):
+			BFAudio.get_default().play(&"denied")
 
 
 ## Shoots with the best weapon for the target in front.

@@ -3,7 +3,7 @@ class_name BFPlayerDriver
 extends Node
 ## Turns the input of all players into character intents. Movement is relative to the camera.
 
-const ACTIONS: Array[StringName] = [&"jump", &"attack", &"special", &"special_alt", &"guard"]
+const ACTIONS: Array[StringName] = [&"jump", &"attack", &"special", &"special_alt", &"guard", &"leave_vehicle"]
 
 
 func _init() -> void:

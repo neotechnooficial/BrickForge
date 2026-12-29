@@ -70,6 +70,7 @@ func _open_characters(player: BFPlayer, character: BFCharacter) -> void:
 	var grid: BFCharacterGrid = BFCharacterGrid.new()
 	grid.player = player
 	grid.look = BFHud.find_theme()
+	grid.design = BFCharacterScreenLook.get_current()
 	grid.show_characters(character.def.id)
 	grid.chosen = func(id: StringName) -> void:
 		if BFLevel.current != null and not BFLevel.current.swap_in(player, id):

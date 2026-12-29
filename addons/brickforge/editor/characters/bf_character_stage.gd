@@ -9,6 +9,16 @@ const POSES: Array[Array] = [
 
 var view: BFEditor3DView = BFEditor3DView.new()
 var is_turning: bool = false
+## Paints on the figure while a tool is chosen. Null switches painting off.
+var brush: BFPaintBrush:
+	set(value):
+		brush = value
+		if brush != null:
+			brush.find_parts = _find_paint_parts
+			brush.mirror_space = _character.visual if _character != null else null
+
+## A part of the figure was clicked without a tool.
+signal part_clicked(part: StringName, side: StringName)
 
 var _character: BFCharacter
 var _pose: String = ""
@@ -27,10 +37,13 @@ func _ready() -> void:
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	view.yaw = 0.45
 	view.pitch = 0.18
-	view.distance = 4.6
-	view.pivot = Vector3(0.0, 1.0, 0.0)
+	# A figure may have been shown before the page was ready. Then the distance already fits.
+	if _shown_height == 0.0:
+		view.distance = 4.6
+		view.pivot = Vector3(0.0, 1.0, 0.0)
 	add_child(view)
 	view.root.add_child(_effects)
+	view.tool_input.connect(_on_input)
 	view.update_camera()
 	add_child(_controls)
 	add_child(_abilities)
@@ -70,13 +83,17 @@ func show_character(def: BFCharacterDef, variant: BFCharacterVariant = null) -> 
 	_character.visual = BFCharacterVisual.create_for(_character)
 	view.root.add_child(_character.visual)
 	_character.visual.rotation.y = facing
+	if brush != null:
+		brush.mirror_space = _character.visual
 	_apply_pose()
 	# Keeps the zoom of the user until a figure of another size is shown.
-	if not is_equal_approx(_shown_height, def.height):
-		_shown_height = def.height
-		view.distance = maxf(def.height * 2.45, 2.4)
-	view.pivot.y = def.height * 0.52
-	view.update_camera()
+	var shown_look: BFFigureAppearance = variant.appearance if variant != null and variant.appearance != null else def.appearance
+	var height: float = def.height * (shown_look.scale if shown_look != null else 1.0)
+	if not is_equal_approx(_shown_height, height):
+		_shown_height = height
+		view.distance = maxf(height * 2.45, 2.4)
+		view.pivot = Vector3.UP * height * 0.52
+		view.update_camera()
 	BFEditorUI.clear(_abilities)
 	var shown: Array[BFAbility] = def.abilities.duplicate()
 	if variant != null and not variant.abilities.is_empty():
@@ -108,8 +125,38 @@ func _apply_pose() -> void:
 	_character.visual.position.y = {"jump": 0.5, "fly": 0.8, "swim": 0.5, "climb": 0.5}.get(_pose, 0.0)
 
 
+## Parts of the shown figure that can be painted.
+func get_paint_parts() -> Dictionary[StringName, BFPaintPart]:
+	if _character == null:
+		return {}
+	return _character.visual.paint_parts
+
+
+func _find_paint_parts(_origin: Vector3, _direction: Vector3) -> Array[BFPaintPart]:
+	return get_paint_parts().values()
+
+
+func _on_input(event: InputEvent) -> void:
+	if brush == null or _character == null:
+		return
+	if event is InputEventMouseMotion:
+		brush.drag((event as InputEventMouseMotion).position)
+	elif event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		if not event.is_pressed():
+			brush.release()
+		elif brush.tool != BFPaintBrush.Tool.NONE:
+			brush.press(view, (event as InputEventMouseButton).position)
+		else:
+			var found: Array = brush.find(view.get_ray((event as InputEventMouseButton).position))
+			if not found.is_empty():
+				part_clicked.emit((found[0] as BFPaintPart).id, (found[1] as BFPaintSurface.Hit).side.id)
+
+
 func _process(delta: float) -> void:
 	if _character == null or not is_visible_in_tree():
+		return
+	# The figure holds still while somebody paints on it.
+	if brush != null and brush.is_drawing():
 		return
 	var visual: BFCharacterVisual = _character.visual
 	if is_turning:

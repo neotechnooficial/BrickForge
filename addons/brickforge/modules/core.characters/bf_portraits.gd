@@ -13,7 +13,8 @@ const AT_ONCE: int = 4
 static var _textures: Dictionary[String, ImageTexture] = {}
 ## Chosen icons as squares of a useful size.
 static var _icons: Dictionary[Texture2D, Texture2D] = {}
-static var _circle: PackedVector2Array = PackedVector2Array()
+## Roundness of the corners -> outline inside of -1 to 1.
+static var _outlines: Dictionary[float, PackedVector2Array] = {}
 static var _queue: Array[Array] = []
 static var _is_busy: bool = false
 
@@ -53,13 +54,27 @@ static func _make_square(source: Texture2D) -> Texture2D:
 	return result
 
 
-## Draws a picture that fills a circle.
-static func draw_round(canvas: CanvasItem, texture: Texture2D, center: Vector2, radius: float, tint: Color = Color.WHITE) -> void:
-	if _circle.is_empty():
+## Outline of an icon. [param corner] 1 is a circle, 0 a square.
+static func get_outline(corner: float, center: Vector2 = Vector2.ZERO, radius: float = 1.0) -> PackedVector2Array:
+	if not _outlines.has(corner):
+		var points: PackedVector2Array = PackedVector2Array()
 		for index: int in 48:
-			_circle.append(Vector2.from_angle(TAU * index / 48.0))
+			var place: Vector2 = Vector2.from_angle(TAU * (index + 0.5) / 48.0)
+			points.append(place.sign() * (1.0 - corner) + place * corner)
+		_outlines[corner] = points
+	return Transform2D(0.0, Vector2.ONE * radius, 0.0, center) * _outlines[corner]
+
+
+static func draw_ring(canvas: CanvasItem, center: Vector2, radius: float, color: Color, width: float, corner: float = 1.0) -> void:
+	var points: PackedVector2Array = get_outline(corner, center, radius)
+	points.append(points[0])
+	canvas.draw_polyline(points, color, width, true)
+
+
+## Draws a picture that fills a circle, or a square with round corners.
+static func draw_round(canvas: CanvasItem, texture: Texture2D, center: Vector2, radius: float, tint: Color = Color.WHITE, corner: float = 1.0) -> void:
 	canvas.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	canvas.draw_colored_polygon(Transform2D(0.0, Vector2.ONE * radius, 0.0, center) * _circle, tint, Transform2D(0.0, Vector2.ONE * 0.5, 0.0, Vector2.ONE * 0.5) * _circle, texture)
+	canvas.draw_colored_polygon(get_outline(corner, center, radius), tint, get_outline(corner, Vector2.ONE * 0.5, 0.5), texture)
 
 
 ## Color of the ring around the icon of a character. Transparent when there is none. [param def] can be null.
@@ -72,14 +87,17 @@ static func get_border(def: BFCharacterDef, look: BFHudTheme) -> Color:
 
 
 ## A round icon with a background and a ring. Nothing is drawn outside of [param radius].
-static func draw_badge(canvas: CanvasItem, texture: Texture2D, center: Vector2, radius: float, background: Color, border: Color, tint: Color = Color.WHITE) -> void:
+static func draw_badge(canvas: CanvasItem, texture: Texture2D, center: Vector2, radius: float, background: Color, border: Color, tint: Color = Color.WHITE, corner: float = 1.0) -> void:
 	var width: float = maxf(radius * 0.09, 1.5)
 	var inner: float = radius - width * 0.5 if border.a > 0.0 else radius
-	canvas.draw_circle(center, inner, background, true, -1.0, true)
+	if corner == 1.0:
+		canvas.draw_circle(center, inner, background, true, -1.0, true)
+	elif background.a > 0.0:
+		canvas.draw_colored_polygon(get_outline(corner, center, inner), background)
 	if texture != null:
-		draw_round(canvas, texture, center, inner, tint)
+		draw_round(canvas, texture, center, inner, tint, corner)
 	if border.a > 0.0:
-		canvas.draw_arc(center, inner, 0.0, TAU, 48, border, width, true)
+		draw_ring(canvas, center, inner, border, width, corner)
 
 
 ## The picture of a character for menus: its icon, or else its face from the front. [param look] is used for outfits.

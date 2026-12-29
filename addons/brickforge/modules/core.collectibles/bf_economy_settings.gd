@@ -16,7 +16,8 @@ extends Resource
 @export var gold_for_super_story: int = 5
 
 @export_group("Shop")
-@export var sells_characters: bool = true
+## Where players buy characters. The character screen opens in Free Play.
+@export_enum("shop", "character_screen", "both", "nowhere") var buy_characters: String = "shop"
 @export var sells_vehicles: bool = true
 @export var sells_extras: bool = true
 @export var has_buy_all: bool = true
@@ -37,6 +38,22 @@ extends Resource
 @export_range(0.0, 20.0, 0.5) var weight_vehicle: float = 0.5
 @export_range(0.0, 20.0, 0.5) var weight_extra: float = 0.5
 @export_range(0.0, 20.0, 0.5) var weight_quest: float = 1.0
+
+
+## Files made before 1.6 had a switch for the shop.
+func _set(property: StringName, value: Variant) -> bool:
+	if property != &"sells_characters":
+		return false
+	buy_characters = "shop" if value else "nowhere"
+	return true
+
+
+func sells_in_shop() -> bool:
+	return buy_characters in ["shop", "both"]
+
+
+func sells_on_character_screen() -> bool:
+	return buy_characters in ["character_screen", "both"]
 
 
 static func make_default() -> BFEconomySettings:

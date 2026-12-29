@@ -9,6 +9,8 @@ var hidden_groups: Dictionary[int, bool] = {}
 var limit: int = -1
 
 var _batches: Dictionary[String, MultiMeshInstance3D] = {}
+## Painted bricks: [part, paint].
+var _painted: Dictionary[int, Array] = {}
 
 
 func refresh() -> void:
@@ -27,6 +29,39 @@ func refresh() -> void:
 			_batches.erase(key)
 	for key: String in wanted:
 		_fill(key, wanted[key])
+	_refresh_paint(count)
+
+
+func _refresh_paint(count: int) -> void:
+	for index: int in _painted.keys():
+		if index >= count or bricks.get_paint(index) == null or hidden_groups.has(bricks.groups[index]) or StringName(bricks.get_part_id(index)) != _painted[index][2] or bricks.get_paint(index) != _painted[index][1]:
+			(_painted[index][0] as BFPaintPart).node.queue_free()
+			_painted.erase(index)
+	if bricks.paint_list.is_empty():
+		return
+	for index: int in mini(count, bricks.paints.size()):
+		if bricks.get_paint(index) != null and not hidden_groups.has(bricks.groups[index]):
+			get_paint_part(index)
+
+
+## The brick as something to paint on, or null when its part is missing.
+func get_paint_part(index: int) -> BFPaintPart:
+	var body: BFPart = bricks.get_part(index)
+	if body == null:
+		return null
+	if not _painted.has(index):
+		var holder: Node3D = Node3D.new()
+		add_child(holder)
+		var made: BFPaintPart = BFPaintPart.new(StringName(str(index)), holder, Color.WHITE, BFPaintSurface.for_part.bind(body))
+		var paint: BFBrickPaint = bricks.get_paint(index)
+		if paint != null:
+			for side: StringName in paint.sides:
+				made.set_art(side, paint.sides[side])
+		_painted[index] = [made, paint, StringName(body.id)]
+	var part: BFPaintPart = _painted[index][0]
+	part.node.transform = bricks.get_transform(index) * BFBrickBaker.get_gap(body)
+	part.color = BFBrickColors.get_color(bricks.colors[index])
+	return part
 
 
 func _fill(key: String, indices: PackedInt32Array) -> void:
@@ -47,8 +82,7 @@ func _fill(key: String, indices: PackedInt32Array) -> void:
 	var body: BFPart = BFParts.get_part(key.get_slice("|", 0))
 	var gap: Transform3D = Transform3D.IDENTITY
 	if body != null:
-		var shrink: Vector3 = Vector3.ONE - Vector3.ONE * BFBrickBaker.GAP / body.body.size.max(Vector3.ONE * 0.1)
-		gap = Transform3D(Basis.from_scale(shrink), body.body.get_center() * (Vector3.ONE - shrink))
+		gap = BFBrickBaker.get_gap(body)
 	for slot: int in indices.size():
 		target.set_instance_transform(slot, bricks.get_transform(indices[slot]) * gap)
 		target.set_instance_color(slot, BFBrickColors.get_color(bricks.colors[indices[slot]]))

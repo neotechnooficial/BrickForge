@@ -3,7 +3,7 @@ class_name BFApi
 extends RefCounted
 ## The public Module API. Modules receive it in [method BFModule._register].
 
-const BF_API_VERSION: String = "1.4.2"
+const BF_API_VERSION: String = "1.6.0"
 
 var events: BFEventBus
 var registry: BFRegistryService

@@ -1,5 +1,14 @@
 # Logic nodes
 
+**You make:** two boxes for the [Logic](../../editors/logic.md) page: a dice, and an event for "enough studs collected".  
+**Files:** `module.json`, `module.gd`, `dice_node.gd`, `when_level_up.gd`. The `module.json` is the usual one ([how](README.md#how-to-use-a-page)).
+
+**Try it when it is done:**
+1. Open the logic of a level. **Add node ▾ → Events → When Studs Were Collected** and set *Studs* to 500.
+2. **Add node ▾ → Flow → Dice**. Connect both.
+3. Connect *Lucky* and *Unlucky* with two *Show Message* boxes and play.
+
+## How it works
 A node has inputs and outputs. `_run()` is called when a signal arrives, and `go()` sends it on. Exported properties appear in the graph.
 
 ```gdscript

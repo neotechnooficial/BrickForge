@@ -1,5 +1,14 @@
 # Widgets and menu screens
 
+**You make:** a combo counter on the right side of the screen, and a menu page with tips.  
+**Files:** `module.json`, `module.gd`, `combo_widget.gd`. The `module.json` is the usual one ([how](README.md#how-to-use-a-page)).
+
+**Try it when it is done:**
+1. Run a level and hit several times in a row. The number appears by itself.
+2. **HUD & Menus → Menu screens → Pause**: add a button with the action `goto:me.tips`.
+3. Another button with `tip:Hello!` shows a message.
+
+## How it works
 A widget draws itself or builds child nodes. Exported properties appear in the HUD Creator and can follow the game with a binding.
 
 ```gdscript

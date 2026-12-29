@@ -21,6 +21,8 @@ var _play_button: Button
 
 
 func _ready() -> void:
+	# This page has its own switch.
+	view.set_camera_button_visible(false)
 	setup_page(&"cutscenes", "cutscene")
 	_make_toolbar()
 	var split: HSplitContainer = HSplitContainer.new()

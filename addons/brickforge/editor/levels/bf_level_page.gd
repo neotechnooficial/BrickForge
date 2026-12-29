@@ -39,6 +39,8 @@ var _check_panel: VBoxContainer
 var _scenery_panel: VBoxContainer
 var _status: Label
 var _heat: Node3D
+## Tools for painting on bricks.
+var _paint_holder: VBoxContainer
 var _suggest: BFSuggest = BFSuggest.new()
 ## Camera of every section: path -> [pivot, yaw, pitch, distance].
 var _cameras: Dictionary[String, Array] = {}
@@ -70,6 +72,9 @@ func _ready() -> void:
 	bricks = BFBrickTool.new()
 	bricks.mode = BFBrickTool.Mode.PLACE
 	add_child(bricks)
+	_paint_holder.visible = false
+	_paint_holder.add_child(BFPaintBar.new(bricks.brush))
+	bricks.mode_changed.connect(func() -> void: _paint_holder.visible = bricks.mode == BFBrickTool.Mode.DRAW)
 	terrain = BFTerrainTool.new()
 	add_child(terrain)
 	_part_palette.part_chosen.connect(bricks.set_part)
@@ -147,9 +152,12 @@ func _build_palettes() -> Control:
 	brick_box.add_child(BFEditorUI.row([
 		BFEditorUI.button("Select", func() -> void: bricks.set_mode(BFBrickTool.Mode.SELECT), "Esc"),
 		BFEditorUI.button("Paint", func() -> void: bricks.set_mode(BFBrickTool.Mode.PAINT)),
+		BFEditorUI.button("✎ Draw", func() -> void: bricks.set_mode(BFBrickTool.Mode.DRAW), "Paint on the surface of the bricks"),
 		BFEditorUI.button("Fill…", _ask_fill, "Fill an area with bricks"),
 		BFEditorUI.button("Make prop…", func() -> void: BFEditorUI.ask_text(self, "Name of the prop", "", make_prop), "Turn the selected bricks into a prop"),
 	]))
+	_paint_holder = VBoxContainer.new()
+	brick_box.add_child(_paint_holder)
 	_part_palette.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	brick_box.add_child(_part_palette)
 	_palettes = {Mode.OBJECTS: _object_palette, Mode.BRICKS: brick_box, Mode.SCENERY: BFEditorUI.scroll(_scenery_panel)}

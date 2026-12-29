@@ -46,9 +46,15 @@ extends Resource
 @export var torso_art: BFPrintArt
 @export var torso_back_art: BFPrintArt
 @export var legs_art: BFPrintArt
+## Paint on all other places: "part/side" -> picture, for example "head/top" or "left_arm/front".
+@export var paint: Dictionary[String, BFPrintArt] = {}
 @export_group("Size")
 @export_range(0.5, 3.0, 0.05) var scale: float = 1.0
 
+## Pictures with their own property.
+const NAMED_ART: Dictionary[String, StringName] = {
+	"head/around": &"face_art", "torso/front": &"torso_art", "torso/back": &"torso_back_art", "legs/front": &"legs_art",
+}
 const CHANGING_FACES: Array[String] = ["smile", "happy", "serious", "angry", "scared", "lips"]
 
 
@@ -66,19 +72,34 @@ func get_headgear_color() -> Color:
 	return headgear_color if headgear_color.a > 0.0 else hair
 
 
-## Textures for a side of the figure, lowest first: "torso", "torso_back", "legs" or "face".
-func get_prints(side: String) -> Array[Texture2D]:
+## Paint of a place, or null. See [member paint].
+func get_art(key: String) -> BFPrintArt:
+	return get(NAMED_ART[key]) if NAMED_ART.has(key) else paint.get(key)
+
+
+## A copy with other pictures: key -> [BFPrintArt]. Empty pictures are removed.
+func with_art(changes: Dictionary[String, BFPrintArt]) -> BFFigureAppearance:
+	var result: BFFigureAppearance = duplicate() as BFFigureAppearance
+	result.paint = paint.duplicate()
+	for key: String in changes:
+		var art: BFPrintArt = changes[key] if changes[key] != null and not changes[key].layers.is_empty() else null
+		if NAMED_ART.has(key):
+			result.set(NAMED_ART[key], art)
+		elif art != null:
+			result.paint[key] = art
+		else:
+			result.paint.erase(key)
+	return result
+
+
+## Ready-made pictures that lie below the paint. The face is not one of them, because it changes with the mood.
+func get_prints(key: String) -> Array[Texture2D]:
 	var found: Array[Texture2D] = []
-	match side:
-		"torso":
+	match key:
+		"torso/front":
 			found.append(torso_print if torso_print != null else BFFigurePrints.get_torso(torso_pattern, accent))
-			found.append(torso_art.get_texture() if torso_art != null else null)
-		"torso_back":
+		"torso/back":
 			found.append(torso_back_print)
-			found.append(torso_back_art.get_texture() if torso_back_art != null else null)
-		"legs":
+		"legs/front":
 			found.append(legs_print)
-			found.append(legs_art.get_texture() if legs_art != null else null)
-		"face":
-			found.append(face_art.get_texture() if face_art != null else null)
 	return found.filter(func(texture: Texture2D) -> bool: return texture != null)

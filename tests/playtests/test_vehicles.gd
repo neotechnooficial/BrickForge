@@ -203,3 +203,45 @@ func test_summon_pad() -> void:
 	await _bot.walk_to(pad.global_position, 0.8)
 	await _bot.tap(&"special")
 	assert_not_null(_level.find_object(&"pad_vehicle"))
+
+
+func test_leave_button() -> void:
+	_define(&"t_plane", &"core.air", {&"ceiling": 12.0})
+	_data.add(&"core.vehicle", "plane", Vector3(3, 0.2, -3), {&"vehicle": &"t_plane"})
+	await _open()
+	assert_false(BFBinding.check("player.can_leave_vehicle"))
+	var plane: BFVehicle = await _enter(&"plane")
+	await _bot.frames(30)
+	assert_true(BFBinding.check("player.can_leave_vehicle"))
+	assert_eq(BFBinding.read("player.leave_vehicle_text"), "Get out")
+	_bot.hold(&"jump", true)
+	assert_true(await _bot.wait_for(func() -> bool: return plane.body.global_position.y > 8.0, 5.0))
+	_bot.hold(&"jump", false)
+	assert_eq(BFBinding.read("player.leave_vehicle_text"), "Land to get out")
+	await _bot.tap(&"leave_vehicle")
+	assert_not_null(plane.driver, "Nobody jumps out in the air.")
+	_bot.hold(&"special", true)
+	assert_true(await _bot.wait_for(func() -> bool: return plane.body.is_on_floor(), 6.0))
+	_bot.hold(&"special", false)
+	await _bot.frames(4)
+	await _bot.tap(&"leave_vehicle")
+	assert_null(plane.driver)
+	assert_eq(_bot.character().mode, BFCharacter.Mode.NORMAL)
+
+
+func test_leave_prompt_is_on_old_layouts_too() -> void:
+	var hud: BFHud = BFHud.new()
+	add_child_autofree(hud)
+	var old: BFHudLayout = BFHudLayout.new()
+	old.context = &"vehicle"
+	for layout: BFHudLayout in [old, BFDefaultLayouts.make_hud(&"vehicle"), BFDefaultLayouts.make_hud(&"boss")] as Array[BFHudLayout]:
+		var area: Control = hud._make_area(layout, 0)
+		assert_eq(area.get_children().filter(func(child: Node) -> bool: return child is BFPromptWidget and (child as BFPromptWidget).action == &"leave_vehicle").size(), 1)
+
+
+func test_leave_button_avoids_keys_of_the_game() -> void:
+	assert_eq(BFInputBindings.get_key(&"leave_vehicle"), KEY_E)
+	var before: Dictionary[StringName, int] = BFInputBindings.project_keys
+	BFInputBindings.project_keys = {&"attack": KEY_E, &"special": KEY_F}
+	assert_eq(BFInputBindings.get_key(&"leave_vehicle"), KEY_X)
+	BFInputBindings.project_keys = before

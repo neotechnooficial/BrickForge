@@ -2,7 +2,7 @@
 class_name BFEditor3DView
 extends SubViewportContainer
 ## 3D view of the BrickForge editors. Right mouse turns, middle mouse moves, the wheel zooms.
-## Hold the right button and press W, A, S, D, Q, E to fly.
+## Hold the right button and press W, A, S, D, Q, E to fly. The free camera flies without the button and turns on the spot.
 
 ## Unhandled input for the active tool.
 signal tool_input(event: InputEvent)
@@ -15,12 +15,22 @@ var pivot: Vector3 = Vector3.UP
 var yaw: float = 0.6
 var pitch: float = 0.5
 var distance: float = 9.0
+## The camera flies through the scene instead of turning around a point.
+var is_free: bool = false
+## Speed of the free camera in meters per second. The wheel changes it.
+var fly_speed: float = 6.0
 
 var _environment: Node3D = Node3D.new()
 var _grid: MeshInstance3D
 var _lines: Dictionary[StringName, MeshInstance3D] = {}
 var _is_turning: bool = false
 var _is_panning: bool = false
+var _camera_button: Button = Button.new()
+var _hint: Label = Label.new()
+
+const FLY_KEYS: Dictionary[Key, Vector3] = {
+	KEY_W: Vector3.FORWARD, KEY_S: Vector3.BACK, KEY_A: Vector3.LEFT, KEY_D: Vector3.RIGHT, KEY_E: Vector3.UP, KEY_Q: Vector3.DOWN,
+}
 
 
 func _init() -> void:
@@ -42,6 +52,41 @@ func _init() -> void:
 	viewport.add_child(_grid)
 	set_lighting("day")
 	update_camera()
+	_camera_button.text = "Free camera"
+	_camera_button.toggle_mode = true
+	_camera_button.focus_mode = Control.FOCUS_NONE
+	_camera_button.tooltip_text = "On: W, A, S, D, Q and E fly, the right mouse button looks around, the wheel sets the speed, Shift is faster.\nOff: the camera turns around a point."
+	_camera_button.toggled.connect(set_free)
+	add_child(_camera_button)
+	_hint.modulate.a = 0.7
+	_hint.visible = false
+	add_child(_hint)
+	resized.connect(_place_button)
+	_camera_button.resized.connect(_place_button)
+
+
+func _place_button() -> void:
+	_camera_button.position = Vector2(size.x - _camera_button.size.x - 6.0, 6.0)
+	_hint.position = Vector2(10.0, 8.0)
+
+
+## Hides the button in small previews.
+func set_camera_button_visible(shown: bool) -> void:
+	_camera_button.visible = shown
+
+
+## Switches between the free camera and the one that turns around a point. The picture stays the same.
+func set_free(on: bool) -> void:
+	is_free = on
+	_camera_button.set_pressed_no_signal(on)
+	_hint.visible = on
+	_show_speed()
+	if on and is_inside_tree():
+		grab_focus()
+
+
+func _show_speed() -> void:
+	_hint.text = "WASD fly · Q/E down, up · right mouse looks · wheel: speed %.1f" % fly_speed
 
 
 func set_lighting(preset: String, fog: float = 0.0) -> void:
@@ -99,6 +144,11 @@ func _gui_input(event: InputEvent) -> void:
 			MOUSE_BUTTON_MIDDLE:
 				_is_panning = click.pressed
 			MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN:
+				if click.pressed and is_free:
+					fly_speed = clampf(fly_speed * (1.2 if click.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.2), 0.5, 80.0)
+					_show_speed()
+					accept_event()
+					return
 				if click.pressed and not (click.ctrl_pressed or click.shift_pressed):
 					distance *= 0.88 if click.button_index == MOUSE_BUTTON_WHEEL_UP else 1.14
 					update_camera()
@@ -107,28 +157,43 @@ func _gui_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion:
 		var motion: InputEventMouseMotion = event
 		if _is_turning:
-			yaw -= motion.relative.x * 0.006
-			pitch += motion.relative.y * 0.006
+			var eye: Vector3 = camera.position
+			yaw -= motion.relative.x * (0.004 if is_free else 0.006)
+			pitch += motion.relative.y * (0.004 if is_free else 0.006)
 			update_camera()
+			if is_free:
+				# Looks around on the spot.
+				pivot += eye - camera.position
+				update_camera()
 		elif _is_panning:
 			var step: float = distance * 0.0016
 			pivot += (-camera.basis.x * motion.relative.x + camera.basis.y * motion.relative.y) * step
 			update_camera()
-	if event is InputEventKey and _is_turning:
+	if event is InputEventKey and (_is_turning or (is_free and _is_fly_key(event as InputEventKey))):
 		accept_event()
 		return
 	tool_input.emit(event)
 
 
 func _process(delta: float) -> void:
-	if not _is_turning or not has_focus():
+	if not (_is_turning or is_free) or not has_focus() or Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_META):
 		return
 	var move: Vector3 = Vector3.ZERO
-	for entry: Array in [[KEY_W, Vector3.FORWARD], [KEY_S, Vector3.BACK], [KEY_A, Vector3.LEFT], [KEY_D, Vector3.RIGHT], [KEY_E, Vector3.UP], [KEY_Q, Vector3.DOWN]]:
-		if Input.is_key_pressed(entry[0] as Key):
-			move += entry[1] as Vector3
+	for key: Key in FLY_KEYS:
+		if Input.is_key_pressed(key):
+			move += FLY_KEYS[key]
+	fly(move, delta, Input.is_key_pressed(KEY_SHIFT))
+
+
+static func _is_fly_key(key: InputEventKey) -> bool:
+	return FLY_KEYS.has(key.keycode) and not key.ctrl_pressed and not key.alt_pressed and not key.meta_pressed
+
+
+## [param move] is seen from the camera: -Z is forward.
+func fly(move: Vector3, delta: float, fast: bool = false) -> void:
 	if move != Vector3.ZERO:
-		pivot += camera.basis * move * delta * maxf(distance, 4.0)
+		var speed: float = fly_speed * (3.0 if fast else 1.0) if is_free else maxf(distance, 4.0)
+		pivot += camera.basis * move * delta * speed
 		update_camera()
 
 

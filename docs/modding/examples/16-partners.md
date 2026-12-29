@@ -1,5 +1,13 @@
 # Partners
 
+**You make:** a partner that guards the place where you left it, and healers who help faster.  
+**Files:** `module.json`, `module.gd`, `guard_behavior.gd`, `healer_policy.gd`. The `module.json` is the usual one ([how](README.md#how-to-use-a-page)).
+
+**Try it when it is done:**
+1. **Project → Game → Partner Behavior**: `me.guard`. Save.
+2. Play a level and walk a few meters away. The partner stays and fights only what comes close.
+
+## How it works
 Party characters without a player follow a *partner behavior*. Choose it for the whole game in **Project → Game → Partner Behavior**, or for one
 character in **Characters → Rules**. Built in: `core.helper`, `core.peaceful` (never starts a fight) and `core.fierce` (runs at enemies far away).
 This page adds one that stays where the player left it and only fights what comes close.

@@ -1,5 +1,14 @@
 # Collectibles, currencies and extras
 
+**You make:** a comic to find, a second currency (gems for beating bosses) and an extra for the shop.  
+**Files:** `module.json`, `module.gd`, `slow_enemies.gd`. The `module.json` is the usual one ([how](README.md#how-to-use-a-page)).
+
+**Try it when it is done:**
+1. **Levels**: place a *Collectible* and choose `me.comic` as its type.
+2. **HUD & Menus**: add a text with `Gems: {gems.count}`.
+3. The extra *Sleepy Enemies* is for sale in the shop. Switch it on in the Extras menu.
+
+## How it works
 ```gdscript
 # file: slow_enemies.gd
 @tool

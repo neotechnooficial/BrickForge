@@ -1,5 +1,13 @@
 # Assets inside a module
 
+**You make:** a module that brings its own files, here an extra for the shop.  
+**Files:** `module.json`, `module.gd`, `data/fast.tres`. The `module.json` is the usual one ([how](README.md#how-to-use-a-page)).
+
+**Try it when it is done:**
+1. Switch the module on. *Double Studs* is on the page **Collectibles & Economy → Extras**.
+2. Copy `fast.tres`, change `id` and `display_name`. The second extra appears without a change in the code.
+
+## How it works
 Put scenes, pictures, sounds and resources in the module folder and load them with `path()`.
 
 ```ini

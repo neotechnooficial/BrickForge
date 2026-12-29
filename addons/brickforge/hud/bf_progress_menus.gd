@@ -63,7 +63,7 @@ static func _is_category_open(category: String) -> bool:
 	var settings: BFEconomySettings = BFEconomySettings.get_current()
 	match category:
 		"characters":
-			return settings.sells_characters
+			return settings.sells_in_shop()
 		"vehicles":
 			return settings.sells_vehicles
 		"extras":
@@ -75,11 +75,14 @@ static func _is_category_open(category: String) -> bool:
 
 static func _read_shop(_index: int) -> Variant:
 	var tabs: Array[Dictionary] = []
+	if not _is_category_open(_category):
+		var open: Array = CATEGORIES.keys().filter(_is_category_open)
+		_category = str(open[0]) if not open.is_empty() else _category
 	for category: String in CATEGORIES:
 		if _is_category_open(category):
 			tabs.append({"text": CATEGORIES[category], "action": "shop_category:" + category, "color": Color("ffd23c") if category == _category else Color.WHITE})
 	return {
-		"tabs": tabs, "items": list_shop(_category), "category": CATEGORIES.get(_category, ""),
+		"tabs": tabs, "items": list_shop(_category) if _is_category_open(_category) else [], "category": CATEGORIES.get(_category, ""),
 		"can_buy_all": BFEconomySettings.get_current().has_buy_all and _category in ["characters", "vehicles", "extras"],
 	}
 

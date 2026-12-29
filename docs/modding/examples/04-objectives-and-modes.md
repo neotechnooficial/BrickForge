@@ -1,5 +1,14 @@
 # Objectives, mini-games and game modes
 
+**You make:** a goal ("stay here for 20 seconds"), a small button game, and a level that is a race against time.  
+**Files:** `module.json`, `module.gd`, `stay_objective.gd`, `tap_game.gd`, `survival.gd`. The `module.json` is the usual one ([how](README.md#how-to-use-a-page)).
+
+**Try it when it is done:**
+1. **Goal:** *Levels → Objectives → Add*. *Kind* `me.stay`, *Target* the name of an object, *Amount* 20.
+2. **Button game:** place a *Terminal* and set *Custom Minigame* to `me.tap`.
+3. **Race against time:** place *Survival Mode* and some *Enemies* with *Respawn Seconds* 5.
+
+## How it works
 ## Objective
 An objective rule calls `report` with its progress. Levels **and quests** can use it, so this is also how you make a new kind of side quest.
 

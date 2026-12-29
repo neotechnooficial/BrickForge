@@ -155,6 +155,7 @@ func _add_preview(path: String) -> void:
 		_details.add_child(BFEditorUI.row([BFEditorUI.button("▶ Play", func() -> void: _sound.play()), BFEditorUI.button("Stop", _sound.stop), BFEditorUI.label("%.1f seconds" % (resource as AudioStream).get_length(), true)]))
 	elif resource is PackedScene:
 		var view: BFEditor3DView = BFEditor3DView.new()
+		view.set_camera_button_visible(false)
 		view.custom_minimum_size.y = 300.0 * BFEditorUI.scale()
 		view.root.add_child((resource as PackedScene).instantiate())
 		_details.add_child(view)

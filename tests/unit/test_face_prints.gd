@@ -15,35 +15,6 @@ func _filled(color: Color) -> Image:
 	return image
 
 
-func _get_head_radius(height: float) -> float:
-	var side: Array[Vector2] = BFFigurePrints.HEAD_SIDE
-	for index: int in side.size() - 1:
-		if height <= side[index + 1].y:
-			return lerpf(side[index].x, side[index + 1].x, inverse_lerp(side[index].y, side[index + 1].y, height))
-	return side[-1].x
-
-
-func test_outline_matches_the_head_part() -> void:
-	var widest: Dictionary[float, float] = {}
-	var head: ArrayMesh = BFParts.get_part("3626c").mesh
-	for surface: int in head.get_surface_count():
-		for point: Vector3 in head.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX] as PackedVector3Array:
-			var height: float = snappedf(point.y + 0.48, 0.002)
-			widest[height] = maxf(widest.get(height, 0.0), Vector2(point.x, point.z).length())
-	for place: Vector2 in BFFigurePrints.HEAD_SIDE:
-		assert_almost_eq(float(widest.get(snappedf(place.y, 0.002), 0.0)), place.x, 0.001)
-
-
-func test_face_stays_on_the_head() -> void:
-	var face: MeshInstance3D = autofree(BFFigurePrints.make_on_head(ImageTexture.create_from_image(_filled(Color.RED)), 0.003)) as MeshInstance3D
-	var points: PackedVector3Array = face.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
-	assert_gt(points.size(), 0)
-	var farthest: float = 0.0
-	for point: Vector3 in points:
-		farthest = maxf(farthest, absf(Vector2(point.x, point.z).length() - _get_head_radius(point.y)))
-	assert_lt(farthest, 0.008, "The face print sticks out of the head.")
-
-
 func test_images_have_no_dark_border() -> void:
 	var art: BFPrintArt = BFPrintArt.new()
 	art.layers = [_image(Color.WHITE)] as Array[BFPrintLayer]

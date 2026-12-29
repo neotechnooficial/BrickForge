@@ -1,5 +1,13 @@
 # Enemies and bosses
 
+**You make:** an enemy that throws things and runs away, and a boss that can only be hurt by shots at first.  
+**Files:** `module.json`, `module.gd`, `coward.gd`, `mirror_boss.gd`. The `module.json` is the usual one ([how](README.md#how-to-use-a-page)).
+
+**Try it when it is done:**
+1. **Enemies & Bosses → Enemies → New…**, set *Behavior* to `me.coward` and press **▶ Try**. Walk up to it: it runs.
+2. **Bosses**: copy a boss with two phases and choose `me.mirror` as its behavior. Blows do nothing until the second phase.
+
+## How it works
 ## Enemy AI
 `think()` runs every frame. `walk_to`, `circle`, `warn`, `strike` and `shoot` do the usual work. Values such as speed and hearts stay in the enemy
 definition, so one behavior serves many enemies.

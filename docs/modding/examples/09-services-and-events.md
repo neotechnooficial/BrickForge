@@ -1,5 +1,13 @@
 # Services and events
 
+**You make:** other rules for the whole game: low gravity, defeat for free, double studs, stronger blows and a camera from above.  
+**Files:** `module.json`, `module.gd` and one file for each rule.
+
+**Try it when it is done:**
+1. Switch the module on and play any level. You jump higher, look from above and cannot be hurt.
+2. Remove one of the lines with `replace` in `module.gd` and play again. That rule is back to normal.
+
+## How it works
 A service is a rule of the game that a module can replace. Extend the original class and change what you need.
 List the owner in `depends`, so it is loaded first.
 

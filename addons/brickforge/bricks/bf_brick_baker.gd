@@ -8,6 +8,8 @@ const FAR_DISTANCE: float = 45.0
 const CHUNK: float = 12.0
 const STUD_SIDES: int = 12
 const GAP: float = 0.014
+## Godot allows 256 surfaces in one mesh.
+const MAX_PAINT_SURFACES: int = 200
 
 class Buffer:
 	extends RefCounted
@@ -55,6 +57,8 @@ static func make_node(bricks: BFBrickSet, indices: PackedInt32Array = PackedInt3
 	for pair: Array in bake(bricks, indices):
 		var near: MeshInstance3D = MeshInstance3D.new()
 		near.mesh = pair[0]
+		if pair[1] == null:
+			near.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		root.add_child(near)
 		if use_far_mesh and pair[1] != null:
 			near.visibility_range_end = FAR_DISTANCE
@@ -78,7 +82,7 @@ static func get_chunks(bricks: BFBrickSet, indices: PackedInt32Array = PackedInt
 	return chunks
 
 
-## Returns [near mesh, far mesh] for every chunk.
+## Returns [near mesh, far mesh] for every chunk. Paint has its own meshes: [mesh, null].
 static func bake(bricks: BFBrickSet, indices: PackedInt32Array = PackedInt32Array()) -> Array[Array]:
 	if indices.is_empty():
 		indices = PackedInt32Array(range(bricks.size()))
@@ -88,6 +92,46 @@ static func bake(bricks: BFBrickSet, indices: PackedInt32Array = PackedInt32Arra
 	for cell: Vector3i in chunks:
 		var near: ArrayMesh = _merge(bricks, chunks[cell], cover, true)
 		result.append([near, _merge(bricks, chunks[cell], cover, false)])
+		result.append_array(_merge_paint(bricks, chunks[cell]))
+	return result
+
+
+## Makes a part slightly smaller, so a thin gap shows where bricks meet.
+static func get_gap(part: BFPart) -> Transform3D:
+	var shrink: Vector3 = Vector3.ONE - Vector3.ONE * GAP / part.body.size.max(Vector3.ONE * 0.1)
+	return Transform3D(Basis.from_scale(shrink), part.body.get_center() * (Vector3.ONE - shrink))
+
+
+## One surface for every painted side.
+static func _merge_paint(bricks: BFBrickSet, indices: PackedInt32Array) -> Array[Array]:
+	var result: Array[Array] = []
+	if bricks.paint_list.is_empty():
+		return result
+	var materials: Dictionary[String, ShaderMaterial] = {}
+	var mesh: ArrayMesh = null
+	for index: int in indices:
+		var paint: BFBrickPaint = bricks.get_paint(index)
+		var part: BFPart = bricks.get_part(index)
+		if paint == null or part == null:
+			continue
+		var surface: BFPaintSurface = BFPaintSurface.for_baked(part, _get_stud_mesh())
+		var place: Transform3D = bricks.get_transform(index) * get_gap(part)
+		for id: StringName in paint.sides:
+			var side: BFPaintSurface.PaintSide = surface.sides.get(id)
+			var texture: Texture2D = paint.sides[id].get_texture(side.pixels, side.area) if side != null and paint.sides[id] != null else null
+			if texture == null:
+				continue
+			if mesh == null or mesh.get_surface_count() >= MAX_PAINT_SURFACES:
+				mesh = ArrayMesh.new()
+				result.append([mesh, null])
+			var arrays: Array = surface.get_arrays(id)
+			arrays[Mesh.ARRAY_VERTEX] = place * (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array)
+			arrays[Mesh.ARRAY_NORMAL] = Transform3D(place.basis.orthonormalized(), Vector3.ZERO) * (arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array)
+			var key: String = "%s|%s|%d" % [part.id, id, texture.get_rid().get_id()]
+			if not materials.has(key):
+				materials[key] = BFPaintSurface.make_material(texture, side.area, false, BFPaintPart.ART_ORDER)
+			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			mesh.surface_set_material(mesh.get_surface_count() - 1, materials[key])
 	return result
 
 
@@ -104,9 +148,7 @@ static func _merge(bricks: BFBrickSet, indices: PackedInt32Array, cover: Diction
 			buffers[finish] = Buffer.new()
 		var buffer: Buffer = buffers[finish]
 		var tint: Color = BFBrickColors.get_color(code)
-		# Slightly smaller, so a thin gap shows where bricks meet.
-		var shrink: Vector3 = Vector3.ONE - Vector3.ONE * GAP / part.body.size.max(Vector3.ONE * 0.1)
-		var body: Transform3D = transform * Transform3D(Basis.from_scale(shrink), part.body.get_center() * (Vector3.ONE - shrink))
+		var body: Transform3D = transform * get_gap(part)
 		for surface: Array in _get_arrays(part):
 			var is_fixed: bool = surface[1]
 			var target: Buffer = buffer
@@ -160,6 +202,12 @@ static func _get_stud() -> Array:
 	_stud[Mesh.ARRAY_NORMAL] = normals
 	_stud[Mesh.ARRAY_INDEX] = indices
 	return _stud
+
+
+static func _get_stud_mesh() -> ArrayMesh:
+	var mesh: ArrayMesh = ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _get_stud())
+	return mesh
 
 
 static func _collect_solid_boxes(bricks: BFBrickSet, indices: PackedInt32Array) -> Dictionary[Vector3i, Array]:

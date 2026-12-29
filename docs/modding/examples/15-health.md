@@ -1,5 +1,13 @@
 # Health
 
+**You make:** health in percent, with more health for strong characters.  
+**Files:** `module.json`, `module.gd`, `percent_health.gd`.
+
+**Try it when it is done:**
+1. Switch the module on and start a level. The hearts are a bar with `100%`.
+2. Let an enemy hit you and watch the number.
+
+## How it works
 The game counts health in hearts or in points (**Project → Game → Health Style**). A module can count in its own way: replace the service
 `health_model`. This one uses points, shows percent, and gives characters with the tag `strong` half as much again.
 

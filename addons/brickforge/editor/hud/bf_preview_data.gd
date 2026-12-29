@@ -21,7 +21,7 @@ static func make() -> Dictionary[StringName, Variant]:
 	var maximum: int = model.from_half_hearts(8)
 	return {
 		&"player": {
-			"id": first["id"], "name": first["name"], "health": health, "max_health": maximum, "health_share": 0.625, "health_text": model.get_text(health, maximum), "is_down": false, "downed_time": 0.0, "has_downed_limit": false, "give_up_share": 0.0, "vehicle": "Rattle Racer", "portrait": first["portrait"], "party": party,
+			"id": first["id"], "name": first["name"], "health": health, "max_health": maximum, "health_share": 0.625, "health_text": model.get_text(health, maximum), "is_down": false, "downed_time": 0.0, "has_downed_limit": false, "give_up_share": 0.0, "vehicle": "Rattle Racer", "can_leave_vehicle": true, "leave_vehicle_text": "Get out", "portrait": first["portrait"], "party": party,
 			"skin": Color("f2cd37"), "hair": Color("582a12"), "number": 1, "stats": {}, "tags": first["tags"], "studs": 12340,
 		},
 		&"level": {

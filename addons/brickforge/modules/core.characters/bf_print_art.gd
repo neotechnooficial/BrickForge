@@ -10,15 +10,16 @@ const UNITS: float = 128.0
 static var _textures: Dictionary[String, ImageTexture] = {}
 
 
-func get_texture(pixels: int = 256) -> Texture2D:
+## [param pixels] is the size of one unit. [param area] is the part that is drawn, in units.
+func get_texture(pixels: int = 256, area: Rect2 = Rect2(0.0, 0.0, 1.0, 1.0)) -> Texture2D:
 	if layers.is_empty():
 		return null
-	var pieces: Array = _get_pieces()
-	var key: String = str(pixels)
-	for piece: Variant in pieces:
-		key += str(piece) if piece is String else "|%s%s%s" % [(piece as BFPrintLayer).image.get_rid().get_id(), (piece as BFPrintLayer).get_rect(), (piece as BFPrintLayer).mirror]
+	var key: String = "%d%s" % [pixels, area]
+	for piece: Array in _get_pieces():
+		var layer: BFPrintLayer = piece[1] as BFPrintLayer if piece[0] == "image" else null
+		key += str(piece) if layer == null else "|%s%s%s" % [layer.image.get_rid().get_id(), layer.get_rect(), layer.mirror]
 	if not _textures.has(key):
-		var image: Image = render(pixels)
+		var image: Image = render(pixels, area)
 		# Empty pixels are black. Without this, prints get a dark border.
 		image.fix_alpha_edges()
 		image.generate_mipmaps()
@@ -26,40 +27,79 @@ func get_texture(pixels: int = 256) -> Texture2D:
 	return _textures[key]
 
 
-func render(pixels: int) -> Image:
-	var result: Image = Image.create_empty(pixels, pixels, false, Image.FORMAT_RGBA8)
-	for piece: Variant in _get_pieces():
-		if piece is String:
-			var drawn: Image = Image.new()
-			var svg: String = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' width='128' height='128'>%s</svg>" % piece
-			if drawn.load_svg_from_string(svg, pixels / UNITS) == OK:
-				drawn.convert(Image.FORMAT_RGBA8)
-				result.blend_rect(drawn, Rect2i(0, 0, pixels, pixels), Vector2i.ZERO)
-		else:
-			_blend_image(result, piece as BFPrintLayer, pixels)
+static func get_image_size(pixels: int, area: Rect2) -> Vector2i:
+	return Vector2i((area.size * pixels).round()).clampi(1, 4096)
+
+
+func render(pixels: int, area: Rect2 = Rect2(0.0, 0.0, 1.0, 1.0)) -> Image:
+	var size: Vector2i = get_image_size(pixels, area)
+	var result: Image = Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
+	for piece: Array in _get_pieces():
+		_draw_piece(result, piece, pixels, area)
 	return result
 
 
-## Neighboring shapes share one SVG. Images stand alone.
-func _get_pieces() -> Array:
-	var result: Array = []
-	var pending: String = ""
+## Draws one more layer on a finished picture.
+static func draw_layer(target: Image, layer: BFPrintLayer, pixels: int, area: Rect2) -> void:
+	if layer.shape == "image":
+		if layer.image != null:
+			_blend_image(target, layer, pixels, area)
+	else:
+		_draw_piece(target, ["erase" if layer.erase else "draw", _draw(layer)], pixels, area)
+
+
+static func _draw_piece(target: Image, piece: Array, pixels: int, area: Rect2) -> void:
+	if piece[0] == "image":
+		_blend_image(target, piece[1] as BFPrintLayer, pixels, area)
+		return
+	var size: Vector2i = target.get_size()
+	var drawn: Image = Image.new()
+	var svg: String = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='%.4f %.4f %.4f %.4f' width='%d' height='%d' preserveAspectRatio='none'>%s</svg>" % [
+		area.position.x * UNITS, area.position.y * UNITS, area.size.x * UNITS, area.size.y * UNITS, size.x, size.y, piece[1]]
+	if drawn.load_svg_from_string(svg, 1.0) != OK:
+		return
+	drawn.convert(Image.FORMAT_RGBA8)
+	if piece[0] == "erase":
+		var empty: Image = Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
+		target.blit_rect_mask(empty, drawn, Rect2i(Vector2i.ZERO, size), Vector2i.ZERO)
+	else:
+		target.blend_rect(drawn, Rect2i(Vector2i.ZERO, size), Vector2i.ZERO)
+
+
+## A copy with one more layer. Lines with the same pen join the drawing at the top.
+func with_layer(layer: BFPrintLayer) -> BFPrintArt:
+	var result: BFPrintArt = BFPrintArt.new()
+	result.layers = layers.duplicate()
+	var top: BFPrintLayer = layers[-1] if not layers.is_empty() else null
+	if top != null and layer.shape == "drawing" and top.shape == "drawing" and top.outline == layer.outline and top.erase == layer.erase and top.mirror == layer.mirror and is_equal_approx(top.outline_width, layer.outline_width):
+		var joined: BFPrintLayer = top.duplicate() as BFPrintLayer
+		var lines: Array[PackedVector2Array] = top.lines.duplicate()
+		lines.append_array(layer.lines)
+		joined.lines = lines
+		result.layers[-1] = joined
+	else:
+		result.layers.append(layer)
+	return result
+
+
+## Neighboring shapes share one SVG: ["draw", svg]. Erasers and images stand alone: ["erase", svg], ["image", layer].
+func _get_pieces() -> Array[Array]:
+	var result: Array[Array] = []
 	for layer: BFPrintLayer in layers:
 		if layer == null:
 			continue
-		if layer.shape != "image":
-			pending += _draw(layer)
-		elif layer.image != null:
-			if not pending.is_empty():
-				result.append(pending)
-				pending = ""
-			result.append(layer)
-	if not pending.is_empty():
-		result.append(pending)
+		if layer.shape == "image":
+			if layer.image != null:
+				result.append(["image", layer])
+			continue
+		var kind: String = "erase" if layer.erase else "draw"
+		if result.is_empty() or result[-1][0] != kind:
+			result.append([kind, ""])
+		result[-1][1] += _draw(layer)
 	return result
 
 
-static func _blend_image(target: Image, layer: BFPrintLayer, pixels: int) -> void:
+static func _blend_image(target: Image, layer: BFPrintLayer, pixels: int, area: Rect2) -> void:
 	var source: Image = layer.image.get_image()
 	if source == null:
 		return
@@ -67,21 +107,22 @@ static func _blend_image(target: Image, layer: BFPrintLayer, pixels: int) -> voi
 	if source.is_compressed() and source.decompress() != OK:
 		return
 	source.convert(Image.FORMAT_RGBA8)
+	source.clear_mipmaps()
 	var size: Vector2i = Vector2i((layer.size * pixels).round()).clampi(1, pixels * 2)
 	source.fix_alpha_edges()
 	source.resize(size.x, size.y, Image.INTERPOLATE_LANCZOS)
-	target.blend_rect(source, Rect2i(Vector2i.ZERO, size), Vector2i(((layer.position - layer.size * 0.5) * pixels).round()))
+	target.blend_rect(source, Rect2i(Vector2i.ZERO, size), Vector2i(((layer.position - layer.size * 0.5 - area.position) * pixels).round()))
 	if layer.mirror:
 		source.flip_x()
 		var other: Vector2 = Vector2(1.0 - layer.position.x, layer.position.y)
-		target.blend_rect(source, Rect2i(Vector2i.ZERO, size), Vector2i(((other - layer.size * 0.5) * pixels).round()))
+		target.blend_rect(source, Rect2i(Vector2i.ZERO, size), Vector2i(((other - layer.size * 0.5 - area.position) * pixels).round()))
 
 
 static func _draw(layer: BFPrintLayer) -> String:
 	var shape: String = _get_shape(layer)
 	if shape.is_empty():
 		return ""
-	if layer.shape == "drawing":
+	if layer.shape in ["drawing", "fill"]:
 		return shape + ("<g transform='translate(128 0) scale(-1 1)'>%s</g>" % shape if layer.mirror else "")
 	var at: Vector2 = layer.position * UNITS
 	var result: String = "<g transform='translate(%.2f %.2f) rotate(%.1f)'>%s</g>" % [at.x, at.y, layer.rotation, shape]
@@ -120,6 +161,12 @@ static func _get_shape(layer: BFPrintLayer) -> String:
 				half.y, -half.x * 2.0, -half.y * 0.1, -half.x * 0.9, -half.y * 1.7, -half.y * 0.5, half.x * 0.9, -half.y * 1.7, half.x * 2.0, -half.y * 0.1, half.y, paint]
 		"drawing":
 			return _get_drawing(layer)
+		"fill":
+			var path: String = ""
+			for at: int in range(0, layer.rects.size() - 3, 4):
+				var width: float = layer.rects[at + 2] * UNITS
+				path += "M%.3f %.3fh%.3fv%.3fh%.3fz" % [layer.rects[at] * UNITS, layer.rects[at + 1] * UNITS, width, layer.rects[at + 3] * UNITS, -width]
+			return "<path d='%s' fill='#%s' fill-opacity='%.3f'/>" % [path, layer.fill.to_html(false), layer.fill.a]
 		"text":
 			return _get_text(layer, half, paint)
 		"pattern":

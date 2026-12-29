@@ -253,3 +253,111 @@ func test_every_body_knows_its_face() -> void:
 		var face: AABB = visual.get_face_box()
 		assert_between(face.get_center().y, def.height * 0.4, def.height * 1.1, "%s: at the height of the head" % body)
 		assert_almost_eq(face.get_center().x, 0.0, 0.02, "%s: in the middle" % body)
+
+
+func _sell_at(place: String) -> void:
+	var settings: BFEconomySettings = BFEconomySettings.make_default()
+	settings.buy_characters = place
+	BF.api.config.module_settings[&"core.collectibles"] = settings
+
+
+func test_buying_on_the_character_screen() -> void:
+	var before: Resource = BF.api.config.module_settings.get(&"core.collectibles")
+	_sell_at("character_screen")
+	var progress: BFProgress = BF.service(&"progress") as BFProgress
+	progress.add_studs(6000)
+	assert_eq(progress.get_unlock_text(&"characters", &"t_shop"), "Buy it on the character screen")
+	assert_false(BFProgressMenus._is_category_open("characters"), "not in the shop")
+	var grid: BFCharacterGrid = await _open()
+	grid.select(_find(grid, &"t_shop"))
+	await _release()
+	assert_true(is_instance_valid(grid), "letting the button go does not buy")
+	assert_false(progress.is_character_unlocked(&"t_shop"))
+	await _bot.tap(&"jump")
+	assert_false(progress.is_character_unlocked(&"t_shop"), "the first press only asks")
+	await _bot.tap(&"jump")
+	assert_true(progress.is_character_unlocked(&"t_shop"))
+	assert_eq(progress.get_studs(), 1000)
+	assert_eq(grid.entries[grid.selected]["id"], &"t_shop")
+	await _bot.tap(&"jump")
+	await _bot.frames(3)
+	assert_eq(_bot.character().def.id, &"t_shop", "then it can be played")
+	BF.api.config.module_settings[&"core.collectibles"] = before
+
+
+func test_too_expensive_characters_stay_locked() -> void:
+	var before: Resource = BF.api.config.module_settings.get(&"core.collectibles")
+	_sell_at("both")
+	assert_true(BFProgressMenus._is_category_open("characters"))
+	var grid: BFCharacterGrid = await _open()
+	grid.select(_find(grid, &"t_shop"))
+	grid.accept()
+	grid.accept()
+	assert_false((BF.service(&"progress") as BFProgress).is_character_unlocked(&"t_shop"))
+	grid._close()
+	_bot.hold(&"character_wheel", false)
+	BF.api.config.module_settings[&"core.collectibles"] = before
+
+
+func test_old_shop_switch_is_understood() -> void:
+	var settings: BFEconomySettings = BFEconomySettings.new()
+	settings.set(&"sells_characters", false)
+	assert_eq(settings.buy_characters, "nowhere")
+
+
+func test_every_design_fits_the_screen() -> void:
+	for index: int in 30:
+		BFTestLevel.character(StringName("t_many_%d" % index))
+	var grid: BFCharacterGrid = await _open()
+	grid.set_process(false)
+	for details: String in ["top", "bottom", "left", "right"]:
+		for columns: int in [0, 4, 12]:
+			for extent: Vector2 in [Vector2(1152, 648), Vector2(576, 648), Vector2(1512, 648)] as Array[Vector2]:
+				grid.design = BFCharacterScreenLook.new()
+				grid.design.details = details
+				grid.design.columns = columns
+				grid.design.icon_size = 200
+				grid.size = extent
+				for index: int in grid.entries.size():
+					grid.select(index)
+					grid._update_layout()
+					var cell: Rect2 = grid.get_cell_rect(index)
+					assert_true(cell.has_area() and Rect2(Vector2.ZERO, extent).encloses(cell), "%s %d %s" % [details, columns, extent])
+					assert_true(grid._icons.grow(1.0).encloses(cell) and not grid._details.grow(-1.0).intersects(cell), "%s %d %s" % [details, columns, extent])
+				if columns > 0:
+					assert_lte(grid._columns, columns)
+	grid.set_process(true)
+	await _release()
+
+
+func test_order_and_hidden_characters() -> void:
+	var design: BFCharacterScreenLook = BFCharacterScreenLook.new()
+	var make: Callable = func(id: StringName, is_unlocked: bool, is_for_sale: bool) -> Dictionary:
+		return {"id": id, "name": String(id), "is_unlocked": is_unlocked, "is_for_sale": is_for_sale}
+	var all: Array[Dictionary] = [make.call(&"c", false, false), make.call(&"b", true, false), make.call(&"a", false, true)]
+	var ids: Callable = func() -> Array: return BFCharacterGrid.arrange(all, design).map(func(entry: Dictionary) -> StringName: return entry["id"])
+	assert_eq(ids.call(), [&"c", &"b", &"a"])
+	design.sort_by = "name"
+	assert_eq(ids.call(), [&"a", &"b", &"c"])
+	design.sort_by = "unlocked_first"
+	assert_eq(ids.call(), [&"b", &"c", &"a"])
+	design.first_characters = [&"a"] as Array[StringName]
+	design.locked_icon = "hidden"
+	assert_eq(ids.call(), [&"a", &"b"])
+
+
+func test_design_page_changes_and_undoes() -> void:
+	var page: BFCharacterScreenPage = BFCharacterScreenPage.new()
+	add_child_autofree(page)
+	await _bot.frames(2)
+	assert_eq(page.grid.entries.size(), 3, "example characters")
+	page.change(&"details", "left")
+	page.change(&"icon_shape", "square")
+	await _bot.frames(2)
+	assert_eq(page.grid.design.details, "left")
+	page.history.undo()
+	assert_eq(page.design.icon_shape, "round")
+	page.reset()
+	assert_eq(page.design.details, "top")
+	page.history.undo()
+	assert_eq(page.design.details, "left")

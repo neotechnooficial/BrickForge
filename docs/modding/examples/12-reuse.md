@@ -1,5 +1,13 @@
 # Reuse in other projects
 
+**You make:** a module that also works in other projects.  
+**Files:** `module.json`, `module.gd`. The `module.json` is the usual one ([how](README.md#how-to-use-a-page)).
+
+**Try it when it is done:**
+1. Install the module in an empty project (see *Share it* below). It must load without errors.
+2. Finish a quest: the *Output* panel of Godot shows a line from the module.
+
+## How it works
 A module that follows these rules works in every project. `tools/fresh_project_test.sh` proves it for the example modules.
 
 1. **No project paths.** Use `path("data/x.tres")` and relative `preload()`. Never write `res://game/…` or `res://modules/…` in code.

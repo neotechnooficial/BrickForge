@@ -1,5 +1,13 @@
 # Saving
 
+**You make:** a diary in the saved game that counts how often each level was finished.  
+**Files:** `module.json`, `module.gd`. The `module.json` is the usual one ([how](README.md#how-to-use-a-page)).
+
+**Try it when it is done:**
+1. Run the game, finish a level and quit.
+2. In Godot: *Project → Open User Data Folder*. Open the save file with a text editor and search for `me.diary`.
+
+## How it works
 A module owns one or more sections of the save file. The kernel writes them with the game and fills in missing keys.
 Raise the version when the shape of the data changes, and convert old saves in the migrate function.
 

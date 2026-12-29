@@ -18,6 +18,8 @@ const DEFAULT_PATH: String = "res://game/game_config.tres"
 @export_group("Screens")
 ## Theme of the HUD and all menus. Empty uses the first theme of the project.
 @export var hud_theme: StringName = &""
+## Look of the character screen of Free Play, a [BFCharacterScreenLook]. Empty uses the default one.
+@export var character_screen: Resource
 ## People who made this game, for the credits screen.
 @export_multiline var credits: String = ""
 

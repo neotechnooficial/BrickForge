@@ -52,10 +52,16 @@ func _build() -> void:
 			_goal.append(1.0 if prop.groups[group - 1].starts_active else 0.0)
 		for pair: Array in _baked[prop][group]:
 			for far: int in 2:
+				if pair[far] == null:
+					continue
 				var node: MeshInstance3D = MeshInstance3D.new()
 				node.mesh = pair[far]
 				node.position = -offset
-				if far == 0:
+				if pair[1] == null:
+					# Paint is visible at every distance.
+					node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+					node.set_meta(&"paint", true)
+				elif far == 0:
 					node.visibility_range_end = BFBrickBaker.FAR_DISTANCE
 				else:
 					node.visibility_range_begin = BFBrickBaker.FAR_DISTANCE
@@ -136,7 +142,7 @@ func _make_glow(light: BFPropLight) -> StandardMaterial3D:
 	material.emission = light.color
 	material.roughness = 0.3
 	for child: Node in group_nodes[index].get_children():
-		if child is MeshInstance3D:
+		if child is MeshInstance3D and not child.has_meta(&"paint"):
 			(child as MeshInstance3D).material_override = material
 	return material
 

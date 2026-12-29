@@ -15,6 +15,9 @@ extends Resource
 @export var transforms: PackedFloat32Array = PackedFloat32Array()
 ## Bricks with the same number above 0 are selected together in the editors. May be shorter than the set.
 @export var clusters: PackedInt32Array = PackedInt32Array()
+## Paint of every brick: 0 is none, 1 is the first of [member paint_list]. May be shorter than the set.
+@export var paints: PackedInt32Array = PackedInt32Array()
+@export var paint_list: Array[BFBrickPaint] = []
 
 
 func size() -> int:
@@ -77,13 +80,17 @@ func remove(index: int) -> void:
 	transforms = transforms.slice(0, index * 12) + transforms.slice(index * 12 + 12)
 	if index < clusters.size():
 		clusters.remove_at(index)
+	if index < paints.size():
+		paints.remove_at(index)
 
 
 ## Copy with only the chosen bricks.
 func pick(indices: PackedInt32Array) -> BFBrickSet:
 	var result: BFBrickSet = BFBrickSet.new()
 	for index: int in indices:
-		result.set_cluster(result.add(get_part_id(index), colors[index], get_transform(index), groups[index]), get_cluster(index))
+		var added: int = result.add(get_part_id(index), colors[index], get_transform(index), groups[index])
+		result.set_cluster(added, get_cluster(index))
+		result.set_paint(added, get_paint(index))
 	return result
 
 
@@ -93,6 +100,7 @@ func append_set(other: BFBrickSet, offset: Transform3D = Transform3D.IDENTITY) -
 		var added: int = add(other.get_part_id(index), other.colors[index], offset * other.get_transform(index), other.groups[index])
 		if other.get_cluster(index) > 0:
 			set_cluster(added, first_cluster + other.get_cluster(index))
+		set_paint(added, other.get_paint(index))
 
 
 func get_cluster(index: int) -> int:
@@ -107,6 +115,32 @@ func set_cluster(index: int, cluster: int) -> void:
 	clusters[index] = cluster
 
 
+func get_paint(index: int) -> BFBrickPaint:
+	var number: int = paints[index] if index < paints.size() else 0
+	return paint_list[number - 1] if number > 0 and number <= paint_list.size() else null
+
+
+func set_paint(index: int, paint: BFBrickPaint) -> void:
+	if paint == get_paint(index):
+		return
+	if paints.size() <= index:
+		paints.resize(size())
+	var number: int = 0
+	if paint != null:
+		number = paint_list.find(paint) + 1
+		if number == 0:
+			paint_list.append(paint)
+			number = paint_list.size()
+	paints[index] = number
+	# Paint that no brick uses is forgotten.
+	for unused: int in range(paint_list.size(), 0, -1):
+		if not paints.has(unused):
+			paint_list.remove_at(unused - 1)
+			for at: int in paints.size():
+				if paints[at] > unused:
+					paints[at] -= 1
+
+
 func get_next_cluster() -> int:
 	var highest: int = 0
 	for cluster: int in clusters:
@@ -116,7 +150,7 @@ func get_next_cluster() -> int:
 
 ## Everything as arrays, for undo. Cheap, because Godot copies arrays only when they change.
 func get_state() -> Array:
-	return [palette.duplicate(), part_index.duplicate(), colors.duplicate(), groups.duplicate(), transforms.duplicate(), clusters.duplicate()]
+	return [palette.duplicate(), part_index.duplicate(), colors.duplicate(), groups.duplicate(), transforms.duplicate(), clusters.duplicate(), paints.duplicate(), paint_list.duplicate()]
 
 
 func set_state(state: Array) -> void:
@@ -126,6 +160,8 @@ func set_state(state: Array) -> void:
 	groups = (state[3] as PackedInt32Array).duplicate()
 	transforms = (state[4] as PackedFloat32Array).duplicate()
 	clusters = (state[5] as PackedInt32Array).duplicate()
+	paints = (state[6] as PackedInt32Array).duplicate()
+	paint_list = (state[7] as Array[BFBrickPaint]).duplicate()
 	emit_changed()
 
 

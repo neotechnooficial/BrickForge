@@ -7,6 +7,11 @@ extends Node3D
 var action: StringName
 var action_time: float = 0.0
 var action_length: float = 1.0
+## Parts that can be painted in the Character Editor.
+var paint_parts: Dictionary[StringName, BFPaintPart] = {}
+
+## Figures with the same parts share them.
+static var _surfaces: Dictionary[String, BFPaintSurface] = {}
 
 var _yaw: float = 0.0
 var _wanted_yaw: float = 0.0
@@ -24,6 +29,29 @@ static func create_for(character: BFCharacter) -> BFCharacterVisual:
 
 func build(_def: BFCharacterDef, _look: BFFigureAppearance) -> void:
 	pass
+
+
+## Makes a part of the body paintable and shows its prints and its paint.
+## [param pieces] are nodes below [param holder]. See [method BFPaintSurface.make] for [param frames] and [param arc].
+func add_paint_part(id: StringName, holder: Node3D, pieces: Array[MeshInstance3D], look: BFFigureAppearance, color: Color, keys: Dictionary[StringName, String] = {},
+		frames: Dictionary[StringName, Rect2] = {}, arc: float = 0.0, cache: String = "") -> BFPaintPart:
+	var part: BFPaintPart = BFPaintPart.new(id, holder, color, func() -> BFPaintSurface:
+		if not cache.is_empty() and _surfaces.has(cache):
+			return _surfaces[cache]
+		var meshes: Array = pieces.map(func(piece: MeshInstance3D) -> Array: return [piece.mesh, piece.transform])
+		var surface: BFPaintSurface = BFPaintSurface.make(meshes, frames, arc)
+		if not cache.is_empty():
+			_surfaces[cache] = surface
+		return surface)
+	part.keys = keys
+	paint_parts[id] = part
+	for side: StringName in BFPaintSurface.SIDES:
+		for texture: Texture2D in look.get_prints(part.get_key(side)):
+			part.add_print(side, texture)
+		var art: BFPrintArt = look.get_art(part.get_key(side))
+		if art != null:
+			part.set_art(side, art)
+	return part
 
 
 ## Moves the joints. Called every physics frame.

@@ -19,9 +19,12 @@ func _make_joints() -> void:
 
 
 func _make_parts(look: BFFigureAppearance) -> void:
-	_round(torso, 0.62, 1.15, Vector3(0.0, 0.5, 0.0), look.torso, Vector3(1.15, 1.0, 0.78))
-	_round(torso, 0.4, 0.8, Vector3(0.0, 0.05, 0.02), look.hips, Vector3(1.1, 0.7, 0.9))
-	_round(head, 0.27, 0.54, Vector3(0.0, 0.2, 0.05), look.skin, Vector3(1.05, 1.0, 1.0))
+	var chest: MeshInstance3D = _round(torso, 0.62, 1.15, Vector3(0.0, 0.5, 0.0), look.torso, Vector3(1.15, 1.0, 0.78))
+	add_paint_part(&"torso", torso, [chest], look, look.torso, {}, {&"front": Rect2(-0.38, 0.87, 0.76, 0.7), &"back": Rect2(-0.38, 0.87, 0.76, 0.7)} as Dictionary[StringName, Rect2], 0.0, "big_torso")
+	var belly: MeshInstance3D = _round(torso, 0.4, 0.8, Vector3(0.0, 0.05, 0.02), look.hips, Vector3(1.1, 0.7, 0.9))
+	add_paint_part(&"hips", torso, [belly], look, look.hips, {}, {}, 0.0, "big_hips")
+	var skull: MeshInstance3D = _round(head, 0.27, 0.54, Vector3(0.0, 0.2, 0.05), look.skin, Vector3(1.05, 1.0, 1.0))
+	add_paint_part(&"head", head, [skull], look, look.skin, {}, {&"around": Rect2(0.05, 0.4, 0.51, 0.4)} as Dictionary[StringName, Rect2], BFFigurePrints.FACE_ARC, "big_head")
 	for eye: float in [-0.1, 0.1]:
 		_box(head, Vector3(0.07, 0.07, 0.04), Vector3(eye, 0.25, 0.31), Color.BLACK)
 	_box(head, Vector3(0.38, 0.06, 0.1), Vector3(0.0, 0.34, 0.27), look.hair)
@@ -29,26 +32,25 @@ func _make_parts(look: BFFigureAppearance) -> void:
 	for side: Array in [[right_arm, right_hand, -1.0], [left_arm, left_hand, 1.0]]:
 		var arm: Node3D = side[0]
 		var sign_x: float = side[2]
-		_round(arm, 0.27, 0.62, Vector3(0.04 * sign_x, -0.18, 0.0), look.arms)
-		_round(arm, 0.22, 0.6, Vector3(0.08 * sign_x, -0.66, 0.06), look.arms)
-		_round(side[1] as Node3D, 0.25, 0.5, Vector3.ZERO, look.hands)
+		var name_of_side: String = "right" if sign_x < 0.0 else "left"
+		var upper: MeshInstance3D = _round(arm, 0.27, 0.62, Vector3(0.04 * sign_x, -0.18, 0.0), look.arms)
+		var lower: MeshInstance3D = _round(arm, 0.22, 0.6, Vector3(0.08 * sign_x, -0.66, 0.06), look.arms)
+		add_paint_part(StringName(name_of_side + "_arm"), arm, [upper], look, look.arms, {}, {}, 0.0, "big_arm" + name_of_side)
+		add_paint_part(StringName(name_of_side + "_forearm"), arm, [lower], look, look.arms, {}, {}, 0.0, "big_forearm" + name_of_side)
+		var hand: Node3D = side[1]
+		add_paint_part(StringName(name_of_side + "_hand"), hand, [_round(hand, 0.25, 0.5, Vector3.ZERO, look.hands)], look, look.hands, {}, {}, 0.0, "big_hand")
 	for leg: Node3D in [right_leg, left_leg]:
-		_round(leg, 0.26, 0.62, Vector3(0.0, -0.3, 0.0), look.legs)
+		var thigh: MeshInstance3D = _round(leg, 0.26, 0.62, Vector3(0.0, -0.3, 0.0), look.legs)
+		add_paint_part(&"right_leg" if leg == right_leg else &"left_leg", leg, [thigh], look, look.legs, {}, {}, 0.0, "big_leg")
 		_box(leg, Vector3(0.46, 0.16, 0.62), Vector3(0.0, -0.64, 0.08), look.legs.darkened(0.2))
 	# Studs on the shoulders show that this is a brick figure.
 	for stud: Vector3 in [Vector3(-0.42, 1.0, 0.0), Vector3(0.42, 1.0, 0.0)]:
 		torso.add_child(BFShape.mesh(BFShape._stud_mesh(), look.accent, stud))
 	if not look.headgear.is_empty():
 		_part(head, look.headgear, look.get_headgear_color(), Vector3(0.0, 0.5, 0.05))
-	for texture: Texture2D in look.get_prints("torso"):
-		var print_node: MeshInstance3D = BFFigurePrints.make_curved(texture, 0.63 + torso.get_child_count() * 0.0005, 0.7, 1.3)
-		print_node.scale = Vector3(1.0, 1.0, 0.8)
-		print_node.position.y = 0.52
-		_raise(print_node, torso.get_child_count())
-		torso.add_child(print_node)
 
 
-func _round(parent: Node3D, radius: float, height: float, place: Vector3, color: Color, stretch: Vector3 = Vector3.ONE) -> void:
+func _round(parent: Node3D, radius: float, height: float, place: Vector3, color: Color, stretch: Vector3 = Vector3.ONE) -> MeshInstance3D:
 	var shape: CapsuleMesh = CapsuleMesh.new()
 	shape.radius = radius
 	shape.height = maxf(height, radius * 2.0)
@@ -57,6 +59,7 @@ func _round(parent: Node3D, radius: float, height: float, place: Vector3, color:
 	var node: MeshInstance3D = BFShape.mesh(shape, color, place)
 	node.scale = stretch
 	parent.add_child(node)
+	return node
 
 
 func get_face_box() -> AABB:

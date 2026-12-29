@@ -5,7 +5,7 @@ extends BFWidget
 
 const NAMES: Dictionary[StringName, String] = {
 	&"move_up": "Move up", &"move_down": "Move down", &"move_left": "Move left", &"move_right": "Move right", &"jump": "Jump", &"attack": "Attack",
-	&"special": "Special", &"special_alt": "Tools and spells", &"guard": "Dodge and block", &"swap": "Swap character", &"character_wheel": "Choose character", &"start": "Pause",
+	&"special": "Special", &"special_alt": "Tools and spells", &"guard": "Dodge and block", &"swap": "Swap character", &"character_wheel": "Choose character", &"start": "Pause", &"leave_vehicle": "Get out of a vehicle",
 }
 
 @export_enum("keyboard", "gamepad") var device: String = "keyboard"

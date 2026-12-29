@@ -40,6 +40,7 @@ func _make_new() -> Resource:
 ## Override to show something else.
 func _make_preview() -> Control:
 	_preview = BFEditor3DView.new()
+	_preview.set_camera_button_visible(false)
 	_preview.distance = 3.0
 	_preview.pivot = Vector3.UP * 0.35
 	_preview.size_flags_horizontal = Control.SIZE_EXPAND_FILL

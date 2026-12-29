@@ -8,7 +8,10 @@ signal selection_changed
 ## Text for the status line.
 signal status_changed(text: String)
 
-enum Mode { SELECT, PLACE, PAINT }
+signal mode_changed
+
+## PAINT colors whole bricks, DRAW paints on their surface.
+enum Mode { SELECT, PLACE, PAINT, DRAW }
 
 ## Shared by all brick editors.
 static var clipboard: BFBrickSet
@@ -19,6 +22,8 @@ var view: BFEditor3DView
 var picker: BFBrickPicker
 var brick_view: BFBrickView
 var is_active: bool = true
+## Pen, bucket and other tools for the mode DRAW.
+var brush: BFPaintBrush = BFPaintBrush.new()
 
 var mode: Mode = Mode.SELECT
 var part_id: String = "3001"
@@ -44,6 +49,13 @@ var _box_start: Vector2 = Vector2.INF
 var _last_hit: BFBrickPicker.Hit
 
 
+func _init() -> void:
+	brush.color = Color("c91a09")
+	brush.tool = BFPaintBrush.Tool.PEN
+	brush.find_parts = _find_paint_parts
+	brush.painted.connect(_on_painted)
+
+
 func setup(brick_set: BFBrickSet, edit_history: BFEditHistory, target_view: BFEditor3DView) -> void:
 	bricks = brick_set
 	history = edit_history
@@ -53,6 +65,7 @@ func setup(brick_set: BFBrickSet, edit_history: BFEditHistory, target_view: BFEd
 		brick_view = BFBrickView.new()
 		view.root.add_child(brick_view)
 		view.tool_input.connect(_on_input)
+		brush.mirror_space = view.root
 	brick_view.bricks = bricks
 	selection.clear()
 	_changed()
@@ -84,6 +97,44 @@ func _restore(state: Array, selected: PackedInt32Array) -> void:
 	selection = selected
 	_changed()
 	selection_changed.emit()
+
+
+# --- Painting on the surface -------------------------------------------------------------------
+
+func _find_paint_parts(origin: Vector3, direction: Vector3) -> Array[BFPaintPart]:
+	var hit: BFBrickPicker.Hit = picker.cast(origin, direction)
+	var part: BFPaintPart = brick_view.get_paint_part(hit.brick) if hit != null else null
+	var result: Array[BFPaintPart] = []
+	if part != null:
+		result.append(part)
+	return result
+
+
+func _on_painted(changes: Dictionary[String, Array]) -> void:
+	edit("Paint on bricks", func() -> void:
+		for change: Array in changes.values():
+			var index: int = str((change[0] as BFPaintPart).id).to_int()
+			bricks.set_paint(index, BFBrickPaint.with_art(bricks.get_paint(index), change[1] as StringName, change[2] as BFPrintArt)))
+
+
+## Removes everything that was painted on the selected bricks, or on all bricks when none is selected.
+func clear_paint() -> void:
+	edit("Remove paint", func() -> void:
+		for index: int in selection if not selection.is_empty() else PackedInt32Array(range(bricks.size())):
+			bricks.set_paint(index, null))
+
+
+## Moves the selection, so that [method get_position] is this place.
+func set_position(place: Vector3) -> void:
+	var offset: Vector3 = place - get_position()
+	if not selection.is_empty() and not offset.is_zero_approx():
+		move_selection(offset)
+
+
+## The middle of the selection on X and Z, and its lowest point on Y. A brick on the ground has the height 0.
+func get_position() -> Vector3:
+	var box: AABB = get_selection_aabb()
+	return Vector3(box.get_center().x, box.position.y, box.get_center().z)
 
 
 # --- Selection ---------------------------------------------------------------------------------
@@ -268,6 +319,7 @@ func set_mode(new_mode: Mode) -> void:
 	mode = new_mode
 	stamp = null
 	_rebuild_ghost()
+	mode_changed.emit()
 
 
 func set_part(id: String) -> void:
@@ -278,6 +330,8 @@ func set_part(id: String) -> void:
 
 func set_color(code: int) -> void:
 	color = code
+	if mode == Mode.DRAW:
+		brush.set_color(BFBrickColors.get_color(code))
 	if mode == Mode.SELECT and not selection.is_empty():
 		paint(selection, code)
 	_rebuild_ghost()
@@ -288,6 +342,7 @@ func start_stamp(brick_set: BFBrickSet) -> void:
 	mode = Mode.PLACE
 	stamp = brick_set
 	_rebuild_ghost()
+	mode_changed.emit()
 
 
 func _rebuild_ghost() -> void:
@@ -361,6 +416,9 @@ func _on_input(event: InputEvent) -> void:
 
 
 func _on_press(click: InputEventMouseButton) -> void:
+	if mode == Mode.DRAW:
+		brush.press(view, click.position)
+		return
 	var hit: BFBrickPicker.Hit = hit_test(click.position)
 	match mode:
 		Mode.PLACE:
@@ -393,6 +451,9 @@ func _on_press(click: InputEventMouseButton) -> void:
 
 
 func _on_motion(motion: InputEventMouseMotion) -> void:
+	if mode == Mode.DRAW:
+		brush.drag(motion.position)
+		return
 	if mode == Mode.PLACE:
 		_last_hit = hit_test(motion.position)
 		_update_ghost()
@@ -426,6 +487,7 @@ func _drag(motion: InputEventMouseMotion) -> void:
 
 
 func _on_release(click: InputEventMouseButton) -> void:
+	brush.release()
 	if _drag_from != null:
 		_drag_from = null
 		var after: Array = bricks.get_state()

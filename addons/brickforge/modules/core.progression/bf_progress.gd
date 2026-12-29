@@ -238,9 +238,9 @@ func get_unlock_text(category: StringName, id: StringName) -> String:
 	var level_name: String = tr(level.display_name) if level != null else "?"
 	match rule.kind:
 		BFUnlockRule.Kind.BUY:
-			return tr("Buy it in the shop")
+			return _get_buy_text(category)
 		BFUnlockRule.Kind.TOKEN:
-			return tr("Buy it in the shop") if has_token(category, id) else tr("Find the token, then buy it in the shop")
+			return _get_buy_text(category) if has_token(category, id) else tr("Find the token, then buy it")
 		BFUnlockRule.Kind.STORY:
 			return tr("Finish %s") % level_name
 		BFUnlockRule.Kind.MINIKIT:
@@ -250,6 +250,18 @@ func get_unlock_text(category: StringName, id: StringName) -> String:
 		BFUnlockRule.Kind.CUSTOM:
 			return tr("Found during the adventure")
 	return ""
+
+
+func _get_buy_text(category: StringName) -> String:
+	if category == &"characters":
+		match BFEconomySettings.get_current().buy_characters:
+			"character_screen":
+				return tr("Buy it on the character screen")
+			"both":
+				return tr("Buy it in the shop or on the character screen")
+			"nowhere":
+				return tr("Found during the adventure")
+	return tr("Buy it in the shop")
 
 
 func buy(category: StringName, id: StringName) -> bool:

@@ -3,7 +3,10 @@ class_name BFCharacterPage
 extends BFContentPage
 ## The Character Editor: look, prints, abilities, combat, outfits and unlocking.
 
-const SURFACES: Array[Array] = [["Chest", &"torso_art", "torso"], ["Back", &"torso_back_art", "torso_back"], ["Legs", &"legs_art", "legs"], ["Face", &"face_art", "face"]]
+const PART_NAMES: Dictionary[StringName, String] = {
+	&"head": "Head", &"hair": "Hair or hat", &"torso": "Body", &"hips": "Hips", &"right_leg": "Right leg", &"left_leg": "Left leg", &"short_legs": "Legs",
+	&"right_arm": "Right arm", &"left_arm": "Left arm", &"right_hand": "Right hand", &"left_hand": "Left hand",
+}
 
 var stage: BFCharacterStage = BFCharacterStage.new()
 var prints: BFPrintEditor = BFPrintEditor.new()
@@ -18,7 +21,8 @@ var _ability_panel: VBoxContainer = VBoxContainer.new()
 var _rules_panel: VBoxContainer = VBoxContainer.new()
 var _outfit_panel: VBoxContainer = VBoxContainer.new()
 var _unlock_panel: VBoxContainer = VBoxContainer.new()
-var _surface: int = 0
+var _part: StringName = &"torso"
+var _side: StringName = &"front"
 var _tabs: TabContainer = TabContainer.new()
 
 
@@ -49,7 +53,11 @@ func _ready() -> void:
 	right.add_child(_tabs)
 	_print_panel.add_child(_print_top)
 	_print_panel.add_child(prints)
-	prints.art_changed.connect(func(art: BFPrintArt) -> void: change(get_look(), SURFACES[_surface][1] as StringName, art if not art.layers.is_empty() else null))
+	prints.art_changed.connect(_on_art_changed)
+	prints.brush.painted.connect(_on_painted)
+	stage.part_clicked.connect(choose_surface)
+	# Clicks on the figure only paint while the painter is open.
+	_tabs.tab_changed.connect(func(tab: int) -> void: stage.brush = prints.brush if tab == 1 else null)
 	for entry: Array in [["Figure", _figure_panel], ["Prints", _print_panel], ["Abilities", _ability_panel], ["Rules", _rules_panel], ["Outfits", _outfit_panel], ["Unlock", _unlock_panel]]:
 		var scroll: ScrollContainer = BFEditorUI.scroll(entry[1] as Control)
 		scroll.name = str(entry[0])
@@ -154,31 +162,70 @@ func _refresh_prints() -> void:
 	var look: BFFigureAppearance = get_look()
 	make_panel(_print_top, look, [], [&"face", &"torso_pattern", &"angry_face", &"scared_face", &"happy_face"] as Array[StringName])
 	_print_top.add_child(BFEditorUI.heading("Painter"))
-	var bar: HBoxContainer = HBoxContainer.new()
-	for index: int in SURFACES.size():
-		var button: Button = BFEditorUI.button(str(SURFACES[index][0]), choose_surface.bind(index))
-		button.toggle_mode = true
-		button.button_pressed = index == _surface
-		bar.add_child(button)
+	var parts: Dictionary[StringName, BFPaintPart] = stage.get_paint_parts()
+	prints.visible = not parts.is_empty()
+	if parts.is_empty():
+		_print_top.add_child(BFEditorUI.label("This body cannot be painted.", true))
+		return
+	_print_top.add_child(BFEditorUI.label("Paint on the figure or in the picture below.", true))
+	if not parts.has(_part):
+		_part = parts.keys()[0]
+	var part: BFPaintPart = parts[_part]
+	var sides: Dictionary[StringName, BFPaintSurface.PaintSide] = part.get_surface().sides
+	if not sides.has(_side):
+		_side = &"around" if sides.has(&"around") else &"front"
+	var names: PackedStringArray = PackedStringArray()
+	for id: StringName in parts:
+		names.append(PART_NAMES.get(id, String(id).capitalize()))
+	_print_top.add_child(BFEditorUI.row([BFEditorUI.label("Part"), BFEditorUI.option(names, parts.keys().find(_part), func(index: int) -> void: choose_surface(parts.keys()[index] as StringName, _side))]))
+	var bar: HFlowContainer = HFlowContainer.new()
+	for id: StringName in BFPaintSurface.SIDES:
+		if sides.has(id):
+			var button: Button = BFEditorUI.button("Face and around" if id == &"around" else String(id).capitalize(), choose_surface.bind(_part, id))
+			button.toggle_mode = true
+			button.button_pressed = id == _side
+			bar.add_child(button)
+	bar.add_child(BFEditorUI.button("Remove all paint", clear_paint, "From the whole figure"))
 	_print_top.add_child(bar)
-	var side: String = SURFACES[_surface][2]
-	var lower: Texture2D = null
-	if side == "face":
-		lower = BFFigurePrints.get_face(look.face, look.hair)
-	elif side == "torso":
-		lower = look.torso_print if look.torso_print != null else BFFigurePrints.get_torso(look.torso_pattern, look.accent)
-	elif side == "torso_back":
-		lower = look.torso_back_print
-	else:
-		lower = look.legs_print
-	var color: Color = {"face": look.skin, "legs": look.legs}.get(side, look.torso)
-	prints.edit(look.get(SURFACES[_surface][1] as StringName) as BFPrintArt, color, lower)
+	prints.edit(look.get_art(part.get_key(_side)), part.color, part.prints.get(_side, []) as Array, sides[_side], part.get_surface().get_flat_mesh(_side))
 
 
-func choose_surface(index: int) -> void:
-	_surface = index
+## Chooses what the picture of the painter shows.
+func choose_surface(part: StringName, side: StringName) -> void:
+	if part == _part and side == _side:
+		return
+	_part = part
+	_side = side
 	prints.selected = -1
 	_refresh_prints()
+
+
+func _on_art_changed(art: BFPrintArt) -> void:
+	_store_paint({stage.get_paint_parts()[_part].get_key(_side): art} as Dictionary[String, BFPrintArt])
+
+
+## Something was painted on the figure.
+func _on_painted(changes: Dictionary[String, Array]) -> void:
+	var pictures: Dictionary[String, BFPrintArt] = {}
+	for key: String in changes:
+		pictures[key] = changes[key][2]
+	var first: Array = changes.values()[0]
+	_part = (first[0] as BFPaintPart).id
+	_side = first[1]
+	prints.selected = -1
+	_store_paint(pictures)
+
+
+func clear_paint() -> void:
+	var pictures: Dictionary[String, BFPrintArt] = {}
+	for key: String in get_look().paint.keys() + BFFigureAppearance.NAMED_ART.keys():
+		pictures[key] = null
+	prints.selected = -1
+	_store_paint(pictures)
+
+
+func _store_paint(pictures: Dictionary[String, BFPrintArt]) -> void:
+	_set_look(get_look().with_art(pictures))
 
 
 # --- Abilities ---------------------------------------------------------------------------------

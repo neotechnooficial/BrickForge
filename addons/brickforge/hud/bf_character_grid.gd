@@ -4,6 +4,7 @@ extends Control
 ## The character screen of Free Play: round icons of all characters, and the selected one large above them.
 ## A short press of the button keeps it open: accept with jump or a click. Holding it also works: release to play.
 ## A padlock can be bought now, a dark shape cannot be had yet, a crossed out one is played by somebody else.
+## Projects change it with [BFCharacterScreenLook].
 
 const FIRST_WAIT: float = 0.28
 const NEXT_WAIT: float = 0.1
@@ -23,6 +24,9 @@ var selected: int = 0
 ## Called with the id when the player chooses an unlocked character.
 var chosen: Callable
 var look: BFHudTheme = BFHudTheme.new()
+var design: BFCharacterScreenLook = BFCharacterScreenLook.new()
+## In the editor: example characters, no player and no game.
+var is_preview: bool = false
 
 var _wait: float = 0.0
 var _is_moving: bool = false
@@ -34,8 +38,13 @@ var _was_clicked: bool = true
 var _first_row: int = 0
 var _mouse: Vector2 = Vector2.INF
 var _studs: Dictionary[StringName, Color] = {}
+## The character that was asked about. Accept again buys it.
+var _asked: StringName = &""
 # The layout. All lengths follow a picture of 1920 x 1080.
 var _unit: float = 1.0
+var _details: Rect2
+var _icons: Rect2
+var _is_beside: bool = false
 var _top: float = 0.0
 var _cell: float = 100.0
 var _columns: int = 1
@@ -45,12 +54,62 @@ var _shown_rows: int = 1
 
 ## Fills the screen with all characters that players can own, sorted by group.
 func show_characters(current: StringName) -> void:
-	entries = make_entries(look, player)
+	entries = arrange(make_entries(look, player), design)
 	for index: int in entries.size():
 		if entries[index]["id"] == current:
 			selected = index
+	_read_studs()
+
+
+func _read_studs() -> void:
 	for kind: Array in (BF.service(&"economy") as BFEconomy).stud_kinds:
 		_studs[kind[0]] = kind[2]
+
+
+## Shows every state of an icon with the characters of the project.
+func show_preview() -> void:
+	is_preview = true
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	var all: Array[Dictionary] = make_entries(look)
+	for index: int in all.size():
+		var is_unlocked: bool = index % 7 not in [3, 5]
+		all[index].merge({"is_unlocked": is_unlocked, "is_for_sale": index % 7 == 3, "is_taken": index == 2, "price": 50000 if index % 7 == 3 else 0, "can_pay": true, "unlock_text": "" if is_unlocked else ("Buy it here" if index % 7 == 3 else "Finish the first level")}, true)
+	entries = arrange(all, design)
+	selected = clampi(selected, 0, maxi(entries.size() - 1, 0))
+	_read_studs()
+	set_process(false)
+	set_process_input(false)
+	queue_redraw()
+
+
+func _gui_input(event: InputEvent) -> void:
+	var click: InputEventMouseButton = event as InputEventMouseButton
+	if is_preview and click != null and click.pressed and get_index_at(click.position) >= 0:
+		selected = get_index_at(click.position)
+		queue_redraw()
+
+
+## Order and visibility of the characters.
+static func arrange(all: Array[Dictionary], with_design: BFCharacterScreenLook) -> Array[Dictionary]:
+	var first: Array[Dictionary] = []
+	var rest: Array[Dictionary] = []
+	for id: StringName in with_design.first_characters:
+		for entry: Dictionary in all:
+			if entry["id"] == id and entry not in first:
+				first.append(entry)
+	for entry: Dictionary in all:
+		if entry not in first:
+			rest.append(entry)
+	if with_design.sort_by == "name":
+		rest.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return str(a["name"]).naturalnocasecmp_to(str(b["name"])) < 0)
+	elif with_design.sort_by == "unlocked_first":
+		var later: Array[Dictionary] = rest.filter(func(entry: Dictionary) -> bool: return not entry["is_unlocked"])
+		rest = rest.filter(func(entry: Dictionary) -> bool: return entry["is_unlocked"])
+		rest.append_array(later)
+	first.append_array(rest)
+	if with_design.locked_icon == "hidden":
+		return first.filter(func(entry: Dictionary) -> bool: return entry["is_unlocked"] or entry["is_for_sale"])
+	return first
 
 
 static func make_entries(theme_data: BFHudTheme, for_player: BFPlayer = null) -> Array[Dictionary]:
@@ -110,7 +169,8 @@ func _process(delta: float) -> void:
 	elif player.is_just_pressed(&"special") or (_is_open and player.is_just_pressed(action)):
 		_close()
 	elif not _is_open and not player.is_pressed(action):
-		if _held_for < TAP_SECONDS and not _has_moved:
+		# Releasing the button never buys anything.
+		if (_held_for < TAP_SECONDS and not _has_moved) or _can_buy():
 			_is_open = true
 		elif not accept():
 			_close()
@@ -124,8 +184,33 @@ func _input(event: InputEvent) -> void:
 		_close()
 
 
-## Plays the selected character. False when that is not possible; then the screen stays.
+## True when the selected character is sold on this screen.
+func _can_buy() -> bool:
+	if selected >= entries.size() or not entries[selected]["is_for_sale"]:
+		return false
+	return is_preview or BFEconomySettings.get_current().sells_on_character_screen()
+
+
+## Buys the selected character. The first press only asks.
+func _buy() -> void:
+	var id: StringName = entries[selected]["id"]
+	if design.ask_before_buying and _asked != id and entries[selected]["can_pay"]:
+		_asked = id
+		BFAudio.get_default().play(look.move_sound)
+		return
+	_asked = &""
+	if not (BF.service(&"progress") as BFProgress).buy(&"characters", id):
+		BFAudio.get_default().play(&"denied")
+		return
+	BFAudio.get_default().play(&"collect")
+	show_characters(id)
+
+
+## Plays the selected character, or buys it when it is sold here. False when the screen stays.
 func accept() -> bool:
+	if _can_buy():
+		_buy()
+		return false
 	if selected >= entries.size() or not entries[selected]["is_unlocked"] or entries[selected]["is_taken"]:
 		BFAudio.get_default().play(&"denied")
 		return false
@@ -175,6 +260,7 @@ func move(step: Vector2i) -> void:
 func select(index: int) -> void:
 	if index != selected:
 		selected = index
+		_asked = &""
 		_has_moved = true
 		BFAudio.get_default().play(look.move_sound)
 
@@ -196,16 +282,36 @@ func _read_mouse(place: Vector2) -> void:
 func _update_layout() -> void:
 	_unit = minf(size.x / 1100.0, size.y / 1080.0)
 	_top = (size.y - 1080.0 * _unit) * 0.5
+	# Narrow views, such as a split screen, have no room beside the icons.
+	_is_beside = design.details in ["left", "right"] and size.x > size.y * 1.2
+	var first: float = _top + (124.0 if design.show_studs or not design.title.is_empty() else 40.0) * _unit
+	var last: float = _top + (960.0 if design.show_buttons else 1040.0) * _unit
+	var details: float = ((148.0 if design.show_picture or design.abilities != "none" else 0.0) + (68.0 if design.show_name else 0.0)) * _unit
+	if _is_beside:
+		var beside: float = size.x * 0.32
+		var is_left: bool = design.details == "left"
+		_details = Rect2(0.0 if is_left else size.x - beside, first, beside, last - first)
+		_icons = Rect2(beside if is_left else 0.0, first, size.x - beside, last - first)
+	elif design.details == "bottom":
+		_details = Rect2(0.0, last - details, size.x, details)
+		_icons = Rect2(0.0, first, size.x, last - first - details - 30.0 * _unit)
+	else:
+		_details = Rect2(0.0, first, size.x, details)
+		_icons = Rect2(0.0, first + details, size.x, last - first - details)
 	var count: int = maxi(entries.size(), 1)
-	var width: float = minf(1600.0 * _unit, size.x - 60.0 * _unit)
-	var height: float = 620.0 * _unit
-	for extent: int in range(140, 59, -4):
+	var width: float = minf(1600.0 * _unit, _icons.size.x - 60.0 * _unit)
+	var height: float = _icons.size.y
+	for extent: int in range(design.icon_size, 59, -4):
 		_cell = extent * _unit
 		_columns = maxi(floori(width / _cell), 1)
+		if design.columns > 0:
+			if _columns < design.columns and extent > 63:
+				continue
+			_columns = mini(_columns, design.columns)
 		_rows = ceili(count / float(_columns))
 		if _rows * _cell <= height:
 			break
-	if _rows <= 4:
+	if _rows <= 4 and design.columns == 0:
 		# Rows of the same length look better than one icon alone.
 		_columns = ceili(count / float(_rows))
 	_shown_rows = clampi(floori(height / _cell), 1, _rows)
@@ -226,8 +332,8 @@ func get_cell_rect(index: int) -> Rect2:
 	var row: int = index / _columns
 	if row < _first_row or row >= _first_row + _shown_rows:
 		return Rect2()
-	var left: float = (size.x - _count_in_row(row) * _cell) * 0.5
-	var first: float = _top + 340.0 * _unit + (620.0 * _unit - _shown_rows * _cell) * 0.35
+	var left: float = _icons.position.x + (_icons.size.x - _count_in_row(row) * _cell) * 0.5
+	var first: float = _icons.position.y + (_icons.size.y - _shown_rows * _cell) * 0.35
 	return Rect2(Vector2(left + index % _columns * _cell, first + (row - _first_row) * _cell), Vector2.ONE * _cell)
 
 
@@ -242,22 +348,48 @@ func get_index_at(place: Vector2) -> int:
 # --- Drawing -----------------------------------------------------------------------------------
 
 func _draw() -> void:
-	if entries.is_empty() or player == null:
+	if entries.is_empty() or (player == null and not is_preview):
 		return
 	_update_layout()
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0.0, 0.0, 0.0, 0.9))
-	_draw_studs()
+	if design.background_picture != null:
+		_draw_cover(design.background_picture)
+	draw_rect(Rect2(Vector2.ZERO, size), design.background)
+	if not design.title.is_empty():
+		var is_alone: bool = not design.show_studs
+		_text(Rect2(size.x * (0.05 if not is_alone else 0.2), _top + 24.0 * _unit, size.x * (0.25 if not is_alone else 0.6), 76.0 * _unit), tr(design.title), 44, _color(design.name_color, look.text_color), true, is_alone)
+	if design.show_studs:
+		_draw_studs()
 	_draw_selected()
 	for index: int in entries.size():
 		if index != selected and get_cell_rect(index).has_area():
-			_draw_entry(entries[index], get_cell_rect(index).get_center(), _cell * 0.45, entries[index]["border"] as Color)
-	_draw_ring(entries[selected], get_cell_rect(selected).get_center(), _cell * 0.64)
+			var own: BFCharacterDef = BF.api.content.get_item(&"characters", entries[index]["id"] as StringName) as BFCharacterDef
+			var border: Color = entries[index]["border"]
+			if design.own_colors and own != null and own.icon_border == "theme":
+				border = design.border_color
+			_draw_entry(entries[index], get_cell_rect(index).get_center(), _get_radius(), border)
+	_draw_ring(entries[selected], get_cell_rect(selected).get_center(), _get_radius() * design.selected_scale)
 	_draw_arrows()
-	_draw_prompts()
+	if design.show_buttons:
+		_draw_prompts()
+
+
+func _get_radius() -> float:
+	return _cell * 0.5 * (1.0 - design.icon_gap)
+
+
+func _color(own: Color, of_theme: Color) -> Color:
+	return own if design.own_colors else of_theme
+
+
+## Fills the screen without stretching the picture.
+func _draw_cover(picture: Texture2D) -> void:
+	var extent: Vector2 = picture.get_size()
+	var part: Vector2 = size / maxf(size.x / extent.x, size.y / extent.y)
+	draw_texture_rect_region(picture, Rect2(Vector2.ZERO, size), Rect2((extent - part) * 0.5, part))
 
 
 func _draw_studs() -> void:
-	var amount: String = BFBinding.group_digits((BF.service(&"progress") as BFProgress).get_studs())
+	var amount: String = BFBinding.group_digits(250000 if is_preview else (BF.service(&"progress") as BFProgress).get_studs())
 	var gold: Color = _studs.get(&"gold", look.accent)
 	var middle: Vector2 = Vector2(size.x * 0.5, _top + 62.0 * _unit)
 	var half: float = _measure(amount, 56) * 0.5
@@ -285,22 +417,44 @@ static func get_stud_picture(color: Color, from_side: bool) -> Texture2D:
 
 func _draw_selected() -> void:
 	var entry: Dictionary = entries[selected]
-	var middle: Vector2 = Vector2(size.x * 0.5, _top + 196.0 * _unit)
-	_draw_ring(entry, middle, 72.0 * _unit, true)
-	_text(Rect2(20.0 * _unit, _top + 272.0 * _unit, size.x - 40.0 * _unit, 58.0 * _unit), str(entry["name"]), 46, look.text_color, true, true)
-	var left: float = middle.x + 124.0 * _unit
+	var has_picture: bool = design.show_picture
+	var radius: float = (130.0 if _is_beside else 72.0) * _unit
+	var middle: Vector2 = Vector2(_details.get_center().x, _details.position.y + radius)
+	if _is_beside:
+		middle.y += 40.0 * _unit
+	if has_picture:
+		_draw_ring(entry, middle, radius, true)
+	var text_color: Color = _color(design.text_color, look.text_color)
+	var ability_color: Color = _color(design.ability_color, look.accent)
+	var below: float = middle.y + radius + 4.0 * _unit if has_picture or (not _is_beside and design.abilities != "none") else _details.position.y
+	if design.show_name:
+		_text(Rect2(_details.position.x + 20.0 * _unit, below, _details.size.x - 40.0 * _unit, 58.0 * _unit), str(entry["name"]), 46, _color(design.name_color, look.text_color), true, true)
+	# Beside the picture, or below the name.
+	var left: float = middle.x + 124.0 * _unit if has_picture else _details.get_center().x - 330.0 * _unit
 	var width: float = minf(size.x - left - 20.0 * _unit, 660.0 * _unit)
-	var line: Rect2 = Rect2(left, _top + 144.0 * _unit, width, 32.0 * _unit)
+	var line: Rect2 = Rect2(left, middle.y - 52.0 * _unit, width, 32.0 * _unit)
+	if _is_beside:
+		left = _details.position.x + 40.0 * _unit
+		width = _details.size.x - 80.0 * _unit
+		line = Rect2(left, below + (90.0 if design.show_name else 24.0) * _unit, width, 32.0 * _unit)
 	if entry["is_taken"]:
 		_text(line, "*" + tr("Another player is using this character"), 25, TOO_EXPENSIVE)
 		return
 	if not entry["is_unlocked"]:
-		_text(line, "*" + str(entry["unlock_text"]), 25, look.text_color)
+		var how: String = str(entry["unlock_text"])
+		if _can_buy():
+			how = tr("Press again to buy") if _asked == entry["id"] else tr("Buy it here")
+		_text(line, "*" + how, 25, ability_color if _asked == entry["id"] else text_color)
 		if entry["price"] > 0:
 			_draw_stud(Vector2(left + 24.0 * _unit, line.position.y + 66.0 * _unit), 48.0 * _unit, _studs.get(&"gold", look.accent) as Color, false)
 			_text(Rect2(left + 56.0 * _unit, line.position.y + 44.0 * _unit, width - 56.0 * _unit, 44.0 * _unit), BFBinding.group_digits(entry["price"] as int), 38, AFFORDABLE if entry["can_pay"] else TOO_EXPENSIVE)
 		return
+	if design.abilities == "none":
+		return
 	var abilities: Array[PackedStringArray] = entry["abilities"]
+	if _is_beside:
+		_draw_abilities_below(abilities, line, ability_color, text_color)
+		return
 	# Up to three lines stay beside the middle of the icon.
 	line.position.y -= maxf(minf(abilities.size(), MOST_LINES) - 3.0, 0.0) * 18.0 * _unit
 	for index: int in mini(abilities.size(), MOST_LINES):
@@ -308,34 +462,65 @@ func _draw_selected() -> void:
 			var others: PackedStringArray = PackedStringArray()
 			for ability: PackedStringArray in abilities.slice(index):
 				others.append(ability[0])
-			_text(line, "*" + ", ".join(others), 25, look.accent)
+			_text(line, "*" + ", ".join(others), 25, ability_color)
 			return
 		var title: String = "*" + abilities[index][0]
-		_text(line, title, 25, look.accent)
+		_text(line, title, 25, ability_color)
 		var used: float = _measure(title + "  ", 25)
-		if width - used > 80.0 * _unit:
-			_text(Rect2(line.position + Vector2(used, 0.0), Vector2(width - used, line.size.y)), abilities[index][1], 25, look.text_color)
+		if width - used > 80.0 * _unit and design.abilities == "full":
+			_text(Rect2(line.position + Vector2(used, 0.0), Vector2(width - used, line.size.y)), abilities[index][1], 25, text_color)
 		line.position.y += 36.0 * _unit
+
+
+## Every ability gets its own lines, until the column is full.
+func _draw_abilities_below(abilities: Array[PackedStringArray], line: Rect2, title_color: Color, text_color: Color) -> void:
+	for ability: PackedStringArray in abilities:
+		var lines: PackedStringArray = PackedStringArray()
+		if design.abilities == "full" and not ability[1].is_empty():
+			var words: PackedStringArray = ability[1].split(" ", false)
+			for word: String in words:
+				if lines.is_empty() or _measure(lines[-1] + " " + word, 22) > line.size.x:
+					lines.append(word)
+				else:
+					lines[-1] += " " + word
+		if line.position.y + (lines.size() + 1) * 32.0 * _unit > _details.end.y:
+			return
+		_text(line, ability[0], 27, title_color)
+		for text: String in lines:
+			line.position.y += 30.0 * _unit
+			_text(line, text, 22, text_color)
+		line.position.y += 44.0 * _unit
 
 
 ## The selected icon: larger, always in full color when shown on top, with the colored ring.
 func _draw_ring(entry: Dictionary, center: Vector2, radius: float, in_color: bool = false) -> void:
-	if in_color:
-		BFPortraits.draw_badge(self, entry["icon"] as Texture2D, center, radius * 0.94, Color.BLACK, Color.TRANSPARENT)
+	var corner: float = design.get_corner()
+	if in_color and (entry["is_unlocked"] or design.locked_icon != "question_mark" or entry["is_for_sale"]):
+		BFPortraits.draw_badge(self, entry["icon"] as Texture2D, center, radius * 0.94, design.icon_background, Color.TRANSPARENT, Color.WHITE, corner)
 	else:
 		_draw_entry(entry, center, radius * 0.94, Color.TRANSPARENT)
-	var color: Color = look.icon_selected_color
+	var color: Color = _color(design.selected_color, look.icon_selected_color)
+	if corner < 1.0:
+		BFPortraits.draw_ring(self, center, radius * 0.95, color, radius * 0.07, corner)
+		BFPortraits.draw_ring(self, center, radius * 1.03, color.lightened(0.25), radius * 0.05, corner)
+		return
 	draw_arc(center, radius * 0.95, 0.0, TAU, 64, color, radius * 0.07, true)
 	for part: int in 4:
 		draw_arc(center, radius * 1.01, TAU * part / 4.0 + 0.14, TAU * (part + 1) / 4.0 - 0.14, 20, color.lightened(0.25), radius * 0.06, true)
 
 
 func _draw_entry(entry: Dictionary, center: Vector2, radius: float, border: Color) -> void:
-	if entry["is_for_sale"]:
-		BFPortraits.draw_badge(self, null, center, radius, Color(0.02, 0.02, 0.03), border)
+	var corner: float = design.get_corner()
+	var style: String = "" if entry["is_unlocked"] else (design.for_sale_icon if entry["is_for_sale"] else design.locked_icon)
+	var picture: Texture2D = entry["icon"] if style not in ["padlock", "question_mark"] else null
+	var tint: Color = SHAPE if style == "dark_shape" else (Color(0.5, 0.5, 0.5) if style == "picture" else Color.WHITE)
+	BFPortraits.draw_badge(self, picture, center, radius, design.icon_background, TAKEN if entry["is_taken"] else border, tint, corner)
+	if style == "padlock":
 		_draw_lock(center, radius)
-		return
-	BFPortraits.draw_badge(self, entry["icon"] as Texture2D, center, radius, Color(0.02, 0.02, 0.03), TAKEN if entry["is_taken"] else border, Color.WHITE if entry["is_unlocked"] else SHAPE)
+	elif style == "question_mark":
+		var letters: int = maxi(roundi(radius * 1.2), 9)
+		var font: Font = _get_font(true)
+		draw_string(font, center + Vector2(-radius, (font.get_ascent(letters) - font.get_descent(letters)) * 0.5), "?", HORIZONTAL_ALIGNMENT_CENTER, radius * 2.0, letters, Color(1.0, 1.0, 1.0, 0.6))
 	if entry["is_taken"]:
 		var edge: Vector2 = Vector2.from_angle(PI * 0.25) * radius * 0.92
 		draw_line(center - edge, center + edge, TAKEN, radius * 0.1, true)
@@ -354,9 +539,9 @@ func _draw_lock(center: Vector2, radius: float) -> void:
 func _draw_arrows() -> void:
 	for direction: int in [-1, 1] as Array[int]:
 		if (_first_row > 0) if direction < 0 else (_first_row + _shown_rows < _rows):
-			var middle: Vector2 = Vector2(size.x * 0.5, _top + (338.0 if direction < 0 else 966.0) * _unit)
+			var middle: Vector2 = Vector2(_icons.get_center().x, _icons.position.y - 2.0 * _unit if direction < 0 else _icons.end.y + 6.0 * _unit)
 			var wide: Vector2 = Vector2(16.0 * _unit, 0.0)
-			draw_colored_polygon([middle - wide, middle + wide, middle + Vector2(0.0, 12.0 * direction * _unit)], look.icon_selected_color)
+			draw_colored_polygon([middle - wide, middle + wide, middle + Vector2(0.0, 12.0 * direction * _unit)], _color(design.selected_color, look.icon_selected_color))
 
 
 func _draw_prompts() -> void:
@@ -364,10 +549,12 @@ func _draw_prompts() -> void:
 	var letters: int = maxi(roundi(32.0 * _unit), 9)
 	var line: float = _top + 1008.0 * _unit
 	var side: float = size.x * 0.06
-	var cancel: StringName = &"start" if player.device == BFPlayer.KEYBOARD else &"special"
-	BFPromptWidget.draw_prompt(self, Vector2(side, line), height, cancel, player.device, tr("Cancel"), _get_font(), letters)
-	var width: float = BFPromptWidget.get_prompt_width(height, &"jump", player.device, tr("Accept"), _get_font(), letters)
-	BFPromptWidget.draw_prompt(self, Vector2(size.x - side - width, line), height, &"jump", player.device, tr("Accept"), _get_font(), letters)
+	var device: int = player.device if player != null else BFPlayer.KEYBOARD
+	var cancel: StringName = &"start" if device == BFPlayer.KEYBOARD else &"special"
+	var accept_text: String = tr("Buy") if _can_buy() else tr("Accept")
+	BFPromptWidget.draw_prompt(self, Vector2(side, line), height, cancel, device, tr("Cancel"), _get_font(), letters)
+	var width: float = BFPromptWidget.get_prompt_width(height, &"jump", device, accept_text, _get_font(), letters)
+	BFPromptWidget.draw_prompt(self, Vector2(size.x - side - width, line), height, &"jump", device, accept_text, _get_font(), letters)
 
 
 func _get_font(is_title: bool = false) -> Font:
@@ -377,7 +564,7 @@ func _get_font(is_title: bool = false) -> Font:
 
 
 func _get_letters(points: int) -> int:
-	return maxi(roundi(points * _unit), 9)
+	return maxi(roundi(points * _unit * design.text_scale), 9)
 
 
 func _measure(text: String, points: int) -> float:

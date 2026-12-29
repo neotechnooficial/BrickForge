@@ -17,13 +17,9 @@ const FACES: Dictionary[String, String] = {
 	"lips": "<path d='M50 90 Q58 82 64 87 Q70 82 78 90 Q64 102 50 90Z' fill='#b3202c'/><path d='M34 46 L28 41 M94 46 L100 41' {line}/>",
 	"skull": "<ellipse cx='42' cy='56' rx='15' ry='17' fill='#111'/><ellipse cx='86' cy='56' rx='15' ry='17' fill='#111'/><path d='M60 78 L64 68 L68 78Z' fill='#111'/><path d='M34 96 H94 M44 88 V104 M56 88 V104 M72 88 V104 M84 88 V104' {line}/>",
 }
-## Side of the head (part 3626c) as radius and height above the neck, from the chin up.
-const HEAD_SIDE: Array[Vector2] = [
-	Vector2(0.1983, 0.066), Vector2(0.2307, 0.084), Vector2(0.2524, 0.11), Vector2(0.26, 0.14), Vector2(0.26, 0.4), Vector2(0.2524, 0.43),
-]
-## Height of the lower and upper edge of a face print.
+## Height of the lower and upper edge of a face, above the neck.
 const FACE_EDGES: Vector2 = Vector2(0.055, 0.415)
-## Width of a face print around the head, in radians.
+## Width of a face around the head, in radians.
 const FACE_ARC: float = 1.9
 const TORSOS: Dictionary[String, String] = {
 	"none": "",
@@ -74,81 +70,3 @@ static func _make(shapes: String, accent: Color) -> Texture2D:
 		image.generate_mipmaps()
 		_textures[svg] = ImageTexture.create_from_image(image)
 	return _textures[svg]
-
-
-static func make_decal_material(texture: Texture2D) -> StandardMaterial3D:
-	var material: StandardMaterial3D = StandardMaterial3D.new()
-	material.albedo_texture = texture
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.roughness = 0.35
-	# Otherwise the edges show a line from the opposite side of the picture.
-	material.texture_repeat = false
-	material.render_priority = 1
-	return material
-
-
-## Bent surface in front of a round head. [param arc] is in radians.
-static func make_curved(texture: Texture2D, radius: float, height: float, arc: float) -> MeshInstance3D:
-	var tool: SurfaceTool = SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
-	for step: int in 13:
-		var part: float = step / 12.0
-		var angle: float = (part - 0.5) * arc
-		var outward: Vector3 = Vector3(sin(angle), 0.0, cos(angle))
-		for top: float in [0.0, 1.0]:
-			tool.set_normal(outward)
-			tool.set_uv(Vector2(part, 1.0 - top))
-			tool.add_vertex(outward * radius + Vector3.UP * (top - 0.5) * height)
-	return _finish(tool, texture)
-
-
-## Face print that follows the round chin and forehead. [param lift] is the distance to the head.
-static func make_on_head(texture: Texture2D, lift: float) -> MeshInstance3D:
-	var tool: SurfaceTool = SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	const COLUMNS: int = 24
-	var rows: int = HEAD_SIDE.size()
-	for row: int in rows:
-		var place: Vector2 = HEAD_SIDE[row]
-		var along: Vector2 = HEAD_SIDE[mini(row + 1, rows - 1)] - HEAD_SIDE[maxi(row - 1, 0)]
-		if place.y > FACE_EDGES.y:
-			var before: Vector2 = HEAD_SIDE[row - 1]
-			place = before.lerp(place, (FACE_EDGES.y - before.y) / (place.y - before.y))
-		var out: Vector2 = Vector2(along.y, -along.x).normalized()
-		for column: int in COLUMNS + 1:
-			var part: float = float(column) / COLUMNS
-			var around: Vector3 = Vector3.BACK.rotated(Vector3.UP, (part - 0.5) * FACE_ARC)
-			tool.set_normal(around * out.x + Vector3.UP * out.y)
-			tool.set_uv(Vector2(part, inverse_lerp(FACE_EDGES.y, FACE_EDGES.x, place.y)))
-			tool.add_vertex(around * (place.x + out.x * lift) + Vector3.UP * (place.y + out.y * lift))
-	for row: int in rows - 1:
-		for column: int in COLUMNS:
-			var corner: int = row * (COLUMNS + 1) + column
-			for index: int in [0, COLUMNS + 1, 1, 1, COLUMNS + 1, COLUMNS + 2]:
-				tool.add_index(corner + index)
-	return _finish(tool, texture)
-
-
-## Flat surface that is wider at the bottom, for a torso.
-## [param part_of_texture] chooses a strip of the texture, from left to right.
-static func make_flat(texture: Texture2D, top_width: float, bottom_width: float, height: float, part_of_texture: Vector2 = Vector2(0.0, 1.0)) -> MeshInstance3D:
-	var tool: SurfaceTool = SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
-	for step: int in 5:
-		var part: float = step / 4.0
-		var half: float = lerpf(bottom_width, top_width, part) * 0.5
-		for side: float in [-1.0, 1.0]:
-			tool.set_normal(Vector3.BACK)
-			tool.set_uv(Vector2(lerpf(part_of_texture.x, part_of_texture.y, 0.5 + side * half / bottom_width), 1.0 - part))
-			tool.add_vertex(Vector3(side * half, part * height, 0.0))
-	return _finish(tool, texture)
-
-
-static func _finish(tool: SurfaceTool, texture: Texture2D) -> MeshInstance3D:
-	var node: MeshInstance3D = MeshInstance3D.new()
-	node.mesh = tool.commit()
-	var material: StandardMaterial3D = make_decal_material(texture)
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	node.material_override = material
-	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	return node

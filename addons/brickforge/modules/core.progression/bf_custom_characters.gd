@@ -77,6 +77,12 @@ static func _get_donor(recipe: Dictionary, part: StringName) -> BFCharacterDef:
 	return def if def != null else BFCharacterDef.new()
 
 
+static func _copy_paint(to: BFFigureAppearance, from: BFFigureAppearance, parts: PackedStringArray) -> void:
+	for key: String in from.paint:
+		if key.get_slice("/", 0) in parts:
+			to.paint[key] = from.paint[key]
+
+
 ## Tags come from the outfit, powers and way of fighting from the items.
 static func make_def(recipe: Dictionary, id: StringName) -> BFCharacterDef:
 	var def: BFCharacterDef = BFCharacterDef.new()
@@ -98,6 +104,10 @@ static func make_def(recipe: Dictionary, id: StringName) -> BFCharacterDef:
 	var legs: BFFigureAppearance = _get_donor(recipe, &"legs").appearance
 	for property: StringName in [&"legs", &"hips", &"legs_print", &"legs_art"] as Array[StringName]:
 		look.set(property, legs.get(property))
+	_copy_paint(look, hat, ["hair"])
+	_copy_paint(look, face, ["head"])
+	_copy_paint(look, body_owner.appearance, ["torso", "right_arm", "left_arm", "right_forearm", "left_forearm", "right_hand", "left_hand"])
+	_copy_paint(look, legs, ["hips", "right_leg", "left_leg"])
 	var hands_owner: BFCharacterDef = _get_donor(recipe, &"hands")
 	look.right_hand = hands_owner.appearance.right_hand
 	look.left_hand = hands_owner.appearance.left_hand

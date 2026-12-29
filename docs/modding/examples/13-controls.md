@@ -1,5 +1,14 @@
 # Controls
 
+**You make:** a new button, *Hook*, on the right mouse button and the right trigger, and a power that uses it.  
+**Files:** `module.json`, `module.gd`, `hook.gd`. The `module.json` is the usual one ([how](README.md#how-to-use-a-page)).
+
+**Try it when it is done:**
+1. **Project → Controls**: the new action *Hook* is in the list.
+2. **Characters → Abilities → Add ▾ → Hook**. Save and press **▶ Try**.
+3. Press the right mouse button. The hero jumps forward.
+
+## How it works
 A game or module can add its own actions. They work with keys, **mouse buttons**, gamepad buttons and triggers.
 
 ```gdscript

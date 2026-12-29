@@ -71,39 +71,33 @@ func _make_joints() -> void:
 
 
 func _make_parts(look: BFFigureAppearance) -> void:
-	_part(torso, "973", look.torso, Vector3(0.0, NECK_HEIGHT, 0.0))
+	_paint(&"torso", torso, "973", _part(torso, "973", look.torso, Vector3(0.0, NECK_HEIGHT, 0.0)), look, look.torso, {}, {
+		&"front": Rect2(-0.37, 0.63, 0.74, 0.63), &"back": Rect2(-0.37, 0.63, 0.74, 0.63)} as Dictionary[StringName, Rect2])
+	# One picture goes over both legs.
+	var shared: Dictionary[StringName, String] = {&"front": "legs/front"}
 	if look.short_legs:
-		_part(body, "41879a", look.legs, Vector3.ZERO)
 		body.position.y = SHORT_HIP_HEIGHT
-		for texture: Texture2D in look.get_prints("legs"):
-			_print(body, texture, 0.74, 0.42, Vector3(0.0, -0.5, 0.205))
+		_paint(&"short_legs", body, "41879a", _part(body, "41879a", look.legs, Vector3.ZERO), look, look.legs, shared, {&"front": Rect2(-0.37, -0.08, 0.74, 0.42)} as Dictionary[StringName, Rect2])
 	else:
-		_part(body, "3815b", look.hips, Vector3.ZERO)
-		_part(right_leg, "3816b", look.legs, Vector3.ZERO)
-		_part(left_leg, "3817b", look.legs, Vector3.ZERO)
-		for texture: Texture2D in look.get_prints("legs"):
-			_print(right_leg, texture, 0.37, 0.5, Vector3(-0.195, -0.54, 0.205), Vector2(0.0, 0.5))
-			_print(left_leg, texture, 0.37, 0.5, Vector3(0.195, -0.54, 0.205), Vector2(0.5, 1.0))
+		_paint(&"hips", body, "3815b", _part(body, "3815b", look.hips, Vector3.ZERO), look, look.hips)
+		var frame: Dictionary[StringName, Rect2] = {&"front": Rect2(-0.37, -0.04, 0.74, 0.5)}
+		_paint(&"right_leg", right_leg, "3816b", _part(right_leg, "3816b", look.legs, Vector3.ZERO), look, look.legs, shared, frame)
+		_paint(&"left_leg", left_leg, "3817b", _part(left_leg, "3817b", look.legs, Vector3.ZERO), look, look.legs, shared, frame)
 	hip_height = body.position.y
-	for side: Array in [[right_arm, right_hand, -1.0, "3818"], [left_arm, left_hand, 1.0, "3819"]]:
+	for side: Array in [[right_arm, right_hand, -1.0, "3818", "right"], [left_arm, left_hand, 1.0, "3819", "left"]]:
 		var tilt: Basis = Basis(Vector3.BACK, deg_to_rad(9.782) * float(side[2]))
-		_part(side[0] as Node3D, side[3] as String, look.arms, Vector3.ZERO, tilt)
+		var arm: Node3D = side[0]
+		_paint(StringName(str(side[4]) + "_arm"), arm, str(side[3]), _part(arm, str(side[3]), look.arms, Vector3.ZERO, tilt), look, look.arms)
 		var hand: Node3D = side[1]
 		hand.transform = Transform3D(tilt, Vector3.ZERO) * Transform3D(Basis(Vector3.RIGHT, deg_to_rad(45.0)), Vector3(0.1 * float(side[2]), -0.38, 0.2))
-		_part(hand, "3820", look.hands, Vector3.ZERO)
-	_part(head, "3626c", look.skin, Vector3(0.0, 0.48, 0.0))
-	_face = BFFigurePrints.make_on_head(BFFigurePrints.get_face(look.face, look.hair), 0.003)
-	head.add_child(_face)
-	for texture: Texture2D in look.get_prints("face"):
-		var art: MeshInstance3D = BFFigurePrints.make_on_head(texture, 0.0035)
-		_raise(art, 2)
-		head.add_child(art)
+		_paint(StringName(str(side[4]) + "_hand"), hand, "3820", _part(hand, "3820", look.hands, Vector3.ZERO), look, look.hands)
+	var skull: MeshInstance3D = _part(head, "3626c", look.skin, Vector3(0.0, 0.48, 0.0))
+	var edges: Vector2 = BFFigurePrints.FACE_EDGES
+	var face: BFPaintPart = add_paint_part(&"head", head, [skull], look, look.skin, {}, {
+		&"around": Rect2(0.0, edges.y, 0.26 * BFFigurePrints.FACE_ARC, edges.y - edges.x)} as Dictionary[StringName, Rect2], BFFigurePrints.FACE_ARC, "3626c")
+	_face = face.add_print(&"around", BFFigurePrints.get_face(look.face, look.hair))
 	if not look.headgear.is_empty():
-		_part(head, look.headgear, look.get_headgear_color(), Vector3(0.0, 0.48, 0.0))
-	for texture: Texture2D in look.get_prints("torso"):
-		_print(torso, texture, 0.74, 0.63, Vector3(0.0, 0.0, 0.2015), Vector2(0.0, 1.0), 0.56)
-	for texture: Texture2D in look.get_prints("torso_back"):
-		_print(torso, texture, 0.74, 0.63, Vector3(0.0, 0.0, -0.2015), Vector2(0.0, 1.0), 0.56).rotation.y = PI
+		_paint(&"hair", head, look.headgear, _part(head, look.headgear, look.get_headgear_color(), Vector3(0.0, 0.48, 0.0)), look, look.get_headgear_color())
 	# The grip is in front of the hand.
 	if not look.right_hand.is_empty():
 		_part(right_hand, look.right_hand, look.item_color, GRIP)
@@ -117,21 +111,8 @@ func _make_parts(look: BFFigureAppearance) -> void:
 		_part(torso, look.neck, look.accent, Vector3(0.0, NECK_HEIGHT, 0.0))
 
 
-var _print_count: int = 0
-
-
-func _print(parent: Node3D, texture: Texture2D, width: float, height: float, place: Vector3, strip: Vector2 = Vector2(0.0, 1.0), top_width: float = -1.0) -> MeshInstance3D:
-	var node: MeshInstance3D = BFFigurePrints.make_flat(texture, top_width if top_width > 0.0 else width, width, height, strip)
-	_print_count += 1
-	node.position = place + Vector3(0.0, 0.0, signf(place.z) * 0.0004 * _print_count)
-	_raise(node, 1 + _print_count)
-	parent.add_child(node)
-	return node
-
-
-## Later prints are drawn over earlier ones.
-static func _raise(node: MeshInstance3D, order: int) -> void:
-	(node.material_override as StandardMaterial3D).render_priority = order
+func _paint(id: StringName, holder: Node3D, part: String, node: MeshInstance3D, look: BFFigureAppearance, color: Color, keys: Dictionary[StringName, String] = {}, frames: Dictionary[StringName, Rect2] = {}) -> void:
+	add_paint_part(id, holder, [node], look, color, keys, frames, 0.0, "%s|%s" % [id, part])
 
 
 ## Wings and tail.
@@ -150,7 +131,7 @@ func set_mood(mood: String) -> void:
 	if mood == _mood or _face == null:
 		return
 	_mood = mood
-	(_face.material_override as StandardMaterial3D).albedo_texture = BFFigurePrints.get_face(_look.get_face(mood), _look.hair)
+	(_face.material_override as ShaderMaterial).set_shader_parameter(&"art", BFFigurePrints.get_face(_look.get_face(mood), _look.hair))
 
 
 func _find_mood(character: BFCharacter) -> String:

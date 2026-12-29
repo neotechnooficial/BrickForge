@@ -17,6 +17,8 @@ rm -rf "$fresh"; mkdir -p "$fresh/addons" "$fresh/tests/playtests" "$fresh/tools
 : > "$fresh/.brickforge_fresh_test"; : > "$fresh/incoming/.gdignore"
 
 echo "== pack"
+# New classes are only known after an import.
+"$godot" --headless --path "$project" --import >/dev/null 2>&1
 "$godot" --headless --path "$project" res://tools/fresh/pack.tscn -- "$(native "$fresh/incoming")" | grep '^#'
 
 # The addon and nothing else. GUT and the test helpers are only needed for the tests.
@@ -39,4 +41,8 @@ for id in example.leveling example.time_freeze example.clockwork_boss; do
 	diff -r -x '*.uid' "$project/modules/$id" "$fresh/modules/$id" || { echo "$id was changed"; exit 1; }
 	echo "# $id is unchanged"
 done
-"$godot" --headless --fixed-fps 60 --path "$fresh" -s res://addons/gut/gut_cmdln.gd -gconfig= -gdir=res://modules,res://tools/fresh -ginclude_subdirs -gexit -gdisable_colors
+# A test file with a mistake is only skipped by GUT. Here that is a failure.
+log="$fresh/tests.log"
+"$godot" --headless --fixed-fps 60 --path "$fresh" -s res://addons/gut/gut_cmdln.gd -gconfig= -gdir=res://modules,res://tools/fresh -ginclude_subdirs -gexit -gdisable_colors > "$log" 2>&1 || { cat "$log"; exit 1; }
+cat "$log"
+if grep -q "Ignoring script" "$log"; then echo "A test file could not be loaded."; exit 1; fi
